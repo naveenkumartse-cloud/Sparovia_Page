@@ -1,0 +1,599 @@
+---
+/**
+ * The Sparovia actor rig.
+ *
+ * One construction, three people, independently controllable parts:
+ * head rotation, eye direction, eyelids, brows, mouth, two-segment arms, legs
+ * and a prop. Poses are state classes, not separate drawings, so a character
+ * can move between them in a timeline.
+ *
+ * Motion is additive: idle life (breath, blink, weight) is CSS; one-off
+ * gestures are class-driven and timed by the scene that requests them.
+ */
+interface Props {
+  role: 'owner' | 'team' | 'visitor';
+  pose?: 'idle' | 'point' | 'working' | 'reviewing' | 'approving' | 'discovering' | 'browsing' | 'enquiry' | 'reach' | 'press' | 'walk';
+  look?: 'front' | 'left' | 'right' | 'down' | 'up';
+  mood?: 'neutral' | 'focused' | 'pleased' | 'thinking';
+  /** Idle life: breathing and blinking. Off for static illustrations. */
+  motion?: boolean;
+  label?: string;
+  class?: string;
+  /** Rendered width in px. Height follows the 200 x 340 viewBox. */
+  width?: number;
+}
+
+const {
+  role,
+  pose = 'idle',
+  look,
+  mood = 'neutral',
+  motion = false,
+  label,
+  class: className = '',
+  width = 200,
+} = Astro.props;
+
+const readingPose = pose === 'reviewing' || pose === 'browsing' || pose === 'enquiry';
+const gaze = look ?? (readingPose ? 'down' : 'front');
+
+const p = {
+  owner: {
+    skin: '#F0C6A6',
+    skinShade: '#DCA87F',
+    hair: '#2A2433',
+    hairLight: '#3B3448',
+    top: '#FFFFFF',
+    topShade: '#E8EDF7',
+    accent: '#315FEA',
+    trousers: '#1C2A4A',
+    shoes: '#101A2E',
+  },
+  team: {
+    skin: '#C98E66',
+    skinShade: '#B07450',
+    hair: '#33241F',
+    hairLight: '#463027',
+    top: '#1E2B4A',
+    topShade: '#16203a',
+    accent: '#C206C9',
+    trousers: '#2C3A57',
+    shoes: '#111A2B',
+  },
+  visitor: {
+    skin: '#E7B389',
+    skinShade: '#D29B73',
+    hair: '#1B2436',
+    hairLight: '#2A3550',
+    top: '#E9EFFA',
+    topShade: '#D3DEF3',
+    accent: '#315FEA',
+    trousers: '#3A4A66',
+    shoes: '#1A2436',
+  },
+} as const;
+
+const c = p[role];
+const height = Math.round((width * 340) / 200);
+---
+
+<svg
+  class:list={['actor', `actor--${role}`, `pose-${pose}`, `look-${gaze}`, `mood-${mood}`, motion && 'has-life', className]}
+  viewBox="0 0 200 340"
+  width={width}
+  height={height}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  data-actor={role}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <ellipse class="actor__shadow" cx="100" cy="330" rx="50" ry="7" fill="#172033" opacity="0.13"></ellipse>
+
+  <g class="actor__body">
+    <!-- neck, behind the collar -->
+    <rect x="90" y="96" width="20" height="26" rx="9" fill={c.skinShade}></rect>
+
+    <!-- legs -->
+    <g transform="translate(88 224)">
+      <g class="leg leg--a">
+        <rect x="-9" y="0" width="18" height="88" rx="8" fill={c.trousers}></rect>
+        <rect x="-14" y="84" width="28" height="15" rx="7" fill={c.shoes}></rect>
+      </g>
+    </g>
+    <g transform="translate(112 224)">
+      <g class="leg leg--b">
+        <rect x="-9" y="0" width="18" height="88" rx="8" fill={c.trousers}></rect>
+        <rect x="-14" y="84" width="28" height="15" rx="7" fill={c.shoes}></rect>
+      </g>
+    </g>
+
+    <!-- torso -->
+    <path
+      class="actor__torso"
+      d="M74 126c0-7 5-12 12-14l14-3 14 3c7 2 12 7 12 14l4 86c0 9-7 16-16 16H86c-9 0-16-7-16-16l4-86Z"
+      fill={c.top}
+    ></path>
+    <path
+      d="M100 109v109h18c9 0 16-7 16-16l-4-86c0-7-5-12-12-14l-18-4v11Z"
+      fill={c.topShade}
+      opacity="0.5"
+    ></path>
+
+    <!-- role-specific clothing -->
+    {role === 'owner' && (
+      <g>
+        <path d="M100 120l-13 13 13 12 13-12-13-13Z" fill="#F7F9FE"></path>
+        <path d="M100 145l-4 4v57h8v-57l-4-4Z" fill={c.topShade}></path>
+        <path d="M79 142h42v70c0 6-5 11-11 11H90c-6 0-11-5-11-11v-70Z" fill={c.accent}></path>
+        <path d="M88 158h24v3.4H88zM88 167h16v3.4H88z" fill="#FFFFFF" opacity="0.7"></path>
+        <path d="M122 148v42" stroke="#244ED6" stroke-width="1.6" opacity="0.8"></path>
+        <rect x="120" y="60" width="4" height="18" rx="2" fill="#E2B45A" transform="rotate(14 122 69)"></rect>
+      </g>
+    )}
+
+    {role === 'team' && (
+      <g>
+        <path d="M100 119l-12 12 12 11 12-11-12-12Z" fill="#F3F6FA"></path>
+        <path d="M84 150h9v58h-9z" fill={c.topShade} opacity="0.55"></path>
+        <rect x="112" y="158" width="14" height="19" rx="2.5" fill="#F7F9FE" stroke="#CBD5E1" stroke-width="1"></rect>
+        <rect x="115" y="162" width="8" height="2" rx="1" fill={c.accent}></rect>
+        <rect x="115" y="166" width="5.5" height="2" rx="1" fill="#CBD5E1"></rect>
+        <path d="M79 206h42" stroke="#101A2E" stroke-width="4" opacity="0.25"></path>
+      </g>
+    )}
+
+    {role === 'visitor' && (
+      <g>
+        <path d="M100 118l-14 16 14 13 14-13-14-16Z" fill="#FFFFFF"></path>
+        <path d="M100 147v64" stroke={c.topShade} stroke-width="1.4"></path>
+        <!-- shoulder bag -->
+        <path d="M124 130l-22 48" stroke="#B9855B" stroke-width="3.4" stroke-linecap="round"></path>
+        <rect x="112" y="176" width="26" height="24" rx="4" fill="#C08F62"></rect>
+        <path d="M112 184h26" stroke="#A97A50" stroke-width="1.6"></path>
+      </g>
+    )}
+
+    <!-- arms: shoulder translate, then CSS rotation -->
+    <g transform="translate(74 134)">
+      <g class="arm arm--a">
+        <path d="M0 2L-7 52" stroke={c.top} stroke-width="15" stroke-linecap="round" fill="none"></path>
+        <g transform="translate(-7 52)">
+          <g class="fore fore--a">
+            <path d="M0 0L-2 38" stroke={c.topShade} stroke-width="13" stroke-linecap="round" fill="none"></path>
+            <circle cx="-2" cy="40" r="7.4" fill={c.skin}></circle>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <g transform="translate(126 134)">
+      <g class="arm arm--b">
+        <path d="M0 2L7 52" stroke={c.topShade} stroke-width="15" stroke-linecap="round" fill="none"></path>
+        <g transform="translate(7 52)">
+          <g class="fore fore--b">
+            <path d="M0 0L2 38" stroke={c.topShade} stroke-width="13" stroke-linecap="round" fill="none"></path>
+            <circle cx="2" cy="40" r="7.4" fill={c.skin}></circle>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- props sit in the hands -->
+    <g class="prop prop--folder">
+      <path d="M74 176h22v-4l24 0v4h16v28H74Z" fill="#315FEA"></path>
+      <path d="M74 184h62v20H74Z" fill="#244ED6" opacity="0.5"></path>
+      <rect x="80" y="189" width="30" height="3.4" rx="1.7" fill="#FFFFFF" opacity="0.75"></rect>
+    </g>
+    <g class="prop prop--sheet">
+      <rect x="62" y="176" width="72" height="34" rx="1.5" fill="#FFFFFF" stroke="#C2B49C" stroke-width="1.2" transform="rotate(-3 98 193)"></rect>
+      <path d="M72 186h48M72 194h36M72 202h42" stroke="#C6D0DF" stroke-width="2" transform="rotate(-3 98 193)"></path>
+    </g>
+    <g class="prop prop--phone">
+      <rect x="104" y="170" width="22" height="30" rx="3.4" fill="#1B2333"></rect>
+      <rect x="107" y="174" width="16" height="22" rx="1.6" fill="#7DA2FF"></rect>
+    </g>
+
+    <!-- head -->
+    <g class="head">
+      <circle cx="70" cy="74" r="6.2" fill={c.skinShade}></circle>
+      <circle cx="130" cy="74" r="6.2" fill={c.skinShade}></circle>
+
+      <path
+        d="M100 27c17 0 29 11 29 28v20c0 17-12 28-29 28s-29-11-29-28V55c0-17 12-28 29-28Z"
+        fill={c.skin}
+      ></path>
+
+      {role === 'visitor' && (
+        <path
+          d="M66 58c0-22 15-36 34-36s34 14 34 36v26c0 20-6 34-10 40-4-22-3-42-2-56-10 6-24 8-40 6-6 10-6 30-6 50-8-8-10-22-10-40V58Z"
+          fill={c.hair}
+        ></path>
+      )}
+
+      {role === 'owner' && (
+        <path
+          d="M71 56c0-19 12-31 29-31s29 12 29 31c-6-11-16-17-29-17s-23 6-29 17Z"
+          fill={c.hair}
+        ></path>
+      )}
+
+      {role === 'team' && (
+        <g>
+          <circle cx="132" cy="42" r="12" fill={c.hair}></circle>
+          <path
+            d="M71 58c0-20 12-33 29-33 18 0 30 13 30 33-7-12-18-18-30-18-13 0-23 6-29 18Z"
+            fill={c.hair}
+          ></path>
+        </g>
+      )}
+
+      {role === 'visitor' && (
+        <path d="M74 50c8-9 18-13 30-13 10 0 20 4 26 11-9-3-20-4-29-3-11 1-20 3-27 5Z" fill={c.hairLight} opacity="0.7"></path>
+      )}
+
+      <!-- brows -->
+      <g class="brows" fill="none" stroke={c.hair} stroke-width="2.6" stroke-linecap="round">
+        <path class="brow brow--a" d="M82 62c4-3 9-3 13-1"></path>
+        <path class="brow brow--b" d="M118 61c4-2 9-1 12 2"></path>
+      </g>
+
+      <!-- eyes -->
+      <g class="eyes">
+        <ellipse cx="86" cy="73" rx="5.6" ry="4.8" fill="#FFFFFF"></ellipse>
+        <ellipse cx="114" cy="73" rx="5.6" ry="4.8" fill="#FFFFFF"></ellipse>
+        <g class="pupils" fill="#1B2333">
+          <circle cx="86" cy="73.4" r="2.8"></circle>
+          <circle cx="114" cy="73.4" r="2.8"></circle>
+        </g>
+        <g class="glints" fill="#FFFFFF" opacity="0.85">
+          <circle cx="87.4" cy="72" r="0.9"></circle>
+          <circle cx="115.4" cy="72" r="0.9"></circle>
+        </g>
+        <g class="lids" fill={c.skin}>
+          <rect x="79.6" y="67.4" width="12.8" height="11" rx="4"></rect>
+          <rect x="107.6" y="67.4" width="12.8" height="11" rx="4"></rect>
+        </g>
+      </g>
+
+      <!-- glasses: the team member only -->
+      {role === 'team' && (
+        <g class="glasses" fill="none" stroke="#7C8CA6" stroke-width="1.2" opacity="0.85">
+          <rect x="79" y="67" width="14.5" height="12" rx="4"></rect>
+          <rect x="106.5" y="67" width="14.5" height="12" rx="4"></rect>
+          <path d="M93.5 72h13M79 71l-6 2M121 71l6 2"></path>
+        </g>
+      )}
+
+      <!-- nose + mouth -->
+      <path d="M100 77.5c2.6 3.4 2.4 6.2-1 7.4" stroke={c.skinShade} stroke-width="1.9" stroke-linecap="round" fill="none"></path>
+      <path class="mouth mouth--neutral" d="M93 92c4.4 3.6 9.6 3.6 14 0" stroke="#8A4B3C" stroke-width="2.3" stroke-linecap="round" fill="none"></path>
+      <path class="mouth mouth--pleased" d="M92 91c5.4 5.4 11.6 5.4 16 0" stroke="#8A4B3C" stroke-width="2.3" stroke-linecap="round" fill="none"></path>
+      <path class="mouth mouth--focused" d="M94 92h12" stroke="#8A4B3C" stroke-width="2.3" stroke-linecap="round" fill="none"></path>
+      <path class="mouth mouth--thinking" d="M93 92c3 1.4 6 1 8-1" stroke="#8A4B3C" stroke-width="2.3" stroke-linecap="round" fill="none"></path>
+
+      <ellipse cx="82" cy="86" rx="5.4" ry="3.2" fill="#D97A6A" opacity="0.16"></ellipse>
+      <ellipse cx="118" cy="86" rx="5.4" ry="3.2" fill="#D97A6A" opacity="0.16"></ellipse>
+    </g>
+  </g>
+</svg>
+
+<style>
+  .actor {
+    display: block;
+    overflow: visible;
+    --arm-a: 5deg;
+    --arm-b: -5deg;
+    --fore-a: -4deg;
+    --fore-b: 4deg;
+    --leg-a: 0deg;
+    --leg-b: 0deg;
+    --head: 0deg;
+    --look-x: 0px;
+    --look-y: 0px;
+    --brow-y: 0px;
+    --body-y: 0px;
+  }
+
+  .actor__body {
+    transform: translateY(var(--body-y));
+    transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .head {
+    transform-box: view-box;
+    transform-origin: 100px 112px;
+    transform: rotate(var(--head));
+    transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .arm {
+    transform: rotate(var(--arm-a));
+    transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .arm--b {
+    transform: rotate(var(--arm-b));
+  }
+
+  .fore {
+    transform: rotate(var(--fore-a));
+    transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .fore--b {
+    transform: rotate(var(--fore-b));
+  }
+
+  .leg--a {
+    transform: rotate(var(--leg-a));
+    transform-origin: 0 0;
+    transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .leg--b {
+    transform: rotate(var(--leg-b));
+    transform-origin: 0 0;
+    transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .pupils {
+    transform: translate(var(--look-x), var(--look-y));
+    transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .brows {
+    transform: translateY(var(--brow-y));
+    transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .brow {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .mood-focused .brow--a {
+    transform: translateY(-1.5px) rotate(9deg);
+  }
+
+  .mood-focused .brow--b {
+    transform: translateY(-1.5px) rotate(-9deg);
+  }
+
+  .mood-thinking .brow--a {
+    transform: translateY(-3px) rotate(4deg);
+  }
+
+  .mood-thinking .brow--b {
+    transform: translateY(1px) rotate(-12deg);
+  }
+
+  .mood-pleased .brow--a {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+
+  .mood-pleased .brow--b {
+    transform: translateY(-2px) rotate(4deg);
+  }
+
+  .mouth {
+    display: none;
+  }
+
+  .mood-neutral .mouth--neutral,
+  .mood-focused .mouth--focused,
+  .mood-pleased .mouth--pleased,
+  .mood-thinking .mouth--thinking {
+    display: block;
+  }
+
+  /* ---------- looking ---------- */
+
+  .look-left {
+    --look-x: -1.7px;
+    --head: -3deg;
+  }
+
+  .look-right {
+    --look-x: 1.7px;
+    --head: 3deg;
+  }
+
+  .look-down {
+    --look-y: 1.6px;
+    --head: 4deg;
+  }
+
+  .look-up {
+    --look-y: -1.4px;
+    --head: -4deg;
+  }
+
+  /* ---------- poses ---------- */
+
+  .pose-point {
+    --arm-a: 8deg;
+    --arm-b: -62deg;
+    --fore-b: -8deg;
+    --head: -3deg;
+  }
+
+  .pose-working {
+    --arm-a: 30deg;
+    --arm-b: -30deg;
+    --fore-a: -118deg;
+    --fore-b: 118deg;
+  }
+
+  .pose-reviewing {
+    --arm-a: 26deg;
+    --arm-b: -4deg;
+    --fore-a: -110deg;
+    --fore-b: 6deg;
+  }
+
+  .pose-approving {
+    --arm-a: 14deg;
+    --arm-b: -22deg;
+    --fore-a: -70deg;
+    --fore-b: 64deg;
+    --head: -2deg;
+  }
+
+  .pose-discovering {
+    --arm-a: 6deg;
+    --arm-b: -46deg;
+    --fore-b: -30deg;
+    --head: -3deg;
+  }
+
+  .pose-browsing {
+    --arm-a: 20deg;
+    --arm-b: -20deg;
+    --fore-a: -104deg;
+    --fore-b: 104deg;
+  }
+
+  .pose-enquiry {
+    --arm-a: 20deg;
+    --arm-b: -26deg;
+    --fore-a: -104deg;
+    --fore-b: -92deg;
+  }
+
+  .pose-reach {
+    --arm-a: 44deg;
+    --arm-b: -44deg;
+    --fore-a: -70deg;
+    --fore-b: 70deg;
+  }
+
+  .pose-press {
+    --arm-a: 8deg;
+    --arm-b: -8deg;
+    --fore-b: -76deg;
+  }
+
+  .pose-walk {
+    --arm-a: 12deg;
+    --arm-b: -12deg;
+    --fore-a: -14deg;
+    --fore-b: 14deg;
+    --leg-a: 9deg;
+    --leg-b: -9deg;
+  }
+
+  /* ---------- props ---------- */
+
+  .prop {
+    display: none;
+  }
+
+  .pose-working .prop--folder,
+  .pose-reviewing .prop--sheet,
+  .pose-browsing .prop--phone,
+  .pose-enquiry .prop--phone {
+    display: block;
+  }
+
+  .pose-enquiry .prop--phone {
+    transform: translate(6px, -6px);
+  }
+
+  /* ---------- idle life: breath, blink, weight ---------- */
+
+  .has-life .actor__body {
+    animation: actor-breathe 7s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+
+  .has-life .lids {
+    transform-box: fill-box;
+    transform-origin: top;
+    animation: actor-blink 6.4s steps(1, end) infinite;
+  }
+
+  .has-life .pupils {
+    animation: actor-drift 9s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+
+  @keyframes actor-breathe {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-2px);
+    }
+  }
+
+  @keyframes actor-blink {
+    0%,
+    92% {
+      transform: scaleY(0);
+    }
+    93%,
+    95.5% {
+      transform: scaleY(1);
+    }
+    96%,
+    100% {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes actor-drift {
+    0%,
+    38%,
+    100% {
+      transform: translate(var(--look-x), var(--look-y));
+    }
+    44%,
+    52% {
+      transform: translate(calc(var(--look-x) + 0.8px), var(--look-y));
+    }
+    58%,
+    66% {
+      transform: translate(calc(var(--look-x) - 0.6px), calc(var(--look-y) + 0.3px));
+    }
+  }
+
+  /* One-off gestures requested by the scene. */
+  .actor.is-gesturing .arm--b {
+    animation: actor-gesture 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .actor.is-nodding .head {
+    animation: actor-nod 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  @keyframes actor-gesture {
+    0%,
+    100% {
+      transform: rotate(var(--arm-b));
+    }
+    40% {
+      transform: rotate(calc(var(--arm-b) - 12deg));
+    }
+  }
+
+  @keyframes actor-nod {
+    0%,
+    100% {
+      transform: rotate(var(--head));
+    }
+    35% {
+      transform: rotate(calc(var(--head) + 4deg));
+    }
+    70% {
+      transform: rotate(calc(var(--head) + 1deg));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .actor * {
+      animation: none !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+</style>

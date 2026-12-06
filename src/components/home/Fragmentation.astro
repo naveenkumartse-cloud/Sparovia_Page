@@ -1,0 +1,210 @@
+---
+import Character from '../ui/Character.astro';
+
+const fragments = [
+  { label: 'Identity', value: 'Name, tone, description', pos: 'a' },
+  { label: 'Services', value: 'What you offer', pos: 'b' },
+  { label: 'Contact', value: 'Phone, email, address', pos: 'c' },
+  { label: 'Content', value: 'Website sections', pos: 'd' },
+  { label: 'Media', value: 'Photos and variants', pos: 'e' },
+  { label: 'Enquiries', value: 'An inbox', pos: 'f' },
+];
+---
+<section class="section" id="story" aria-labelledby="fragmentation-title">
+  <div class="shell frag-grid">
+    <div class="frag-copy" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__index">01</span> The starting point</p>
+      <h2 id="fragmentation-title" class="h2">Your business isn't fragmented. <em>Your tools are.</em></h2>
+      <p class="lede">
+        Your identity lives in one place. Service descriptions in another. Images
+        in a folder, contact details in a signature, enquiries in an inbox. Nothing
+        is wrong with your business — the information simply has no shared home.
+      </p>
+      <ul class="frag-points">
+        <li><span class="frag-points__mark" aria-hidden="true">→</span> The same description gets rewritten for every surface.</li>
+        <li><span class="frag-points__mark" aria-hidden="true">→</span> Content drifts away from what you actually offer.</li>
+        <li><span class="frag-points__mark" aria-hidden="true">→</span> Every new tool asks you to explain yourself again.</li>
+      </ul>
+    </div>
+
+    <div class="frag-visual" data-reveal style="--reveal-delay:120ms">
+      <div class="frag-stage">
+        {fragments.map((f) => (
+          <div class:list={['frag-card', `frag-card--${f.pos}`]}>
+            <span class="frag-card__label">{f.label}</span>
+            <span class="frag-card__value">{f.value}</span>
+          </div>
+        ))}
+        <svg class="frag-links" viewBox="0 0 420 420" aria-hidden="true">
+          <path d="M92 96C150 140 160 190 208 208" />
+          <path d="M330 100C280 140 268 182 216 208" />
+          <path d="M78 292C130 268 170 236 210 214" />
+          <path d="M344 286C292 266 254 238 214 214" />
+          <path d="M208 330C210 288 210 244 211 216" />
+          <path d="M110 214C160 210 180 212 210 212" stroke-dasharray="4 5" />
+        </svg>
+        <div class="frag-character">
+          <Character
+            role="owner"
+            pose="idle"
+            width={190}
+            motion
+            label="Illustration: a business owner surrounded by disconnected pieces of business information."
+          />
+        </div>
+        <div class="frag-question">
+          <span class="mono-label">Where does it all live?</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .frag-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .h2 {
+    margin-top: 1.1rem;
+    max-width: 16ch;
+  }
+
+  .frag-copy .lede {
+    margin-top: 1.3rem;
+    max-width: 48ch;
+  }
+
+  .frag-points {
+    margin-top: 1.8rem;
+    display: grid;
+    gap: 0.6rem;
+    max-width: 50ch;
+  }
+
+  .frag-points li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .frag-points__mark {
+    color: var(--cobalt);
+  }
+
+  .frag-note {
+    margin-top: 1.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    max-width: 46ch;
+  }
+
+  .frag-stage {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    max-width: 520px;
+    margin-inline: auto;
+    background: var(--mist);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+  }
+
+  .frag-links {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #b9c9e4;
+    stroke-width: 1.4;
+    stroke-dasharray: 5 6;
+  }
+
+  .frag-card {
+    position: absolute;
+    z-index: 2;
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-s);
+    padding: 0.6rem 0.7rem;
+    display: grid;
+    gap: 0.15rem;
+    box-shadow: var(--shadow-sm);
+    min-width: 108px;
+  }
+
+  .frag-card__label {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+  }
+
+  .frag-card__value {
+    font-size: 0.74rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .frag-card--a { top: 9%; left: 5%; transform: rotate(-3deg); }
+  .frag-card--b { top: 10%; right: 4%; transform: rotate(2.5deg); }
+  .frag-card--c { bottom: 12%; left: 4%; transform: rotate(2deg); }
+  .frag-card--d { bottom: 10%; right: 3%; transform: rotate(-2deg); }
+  .frag-card--e { top: 44%; left: 2%; transform: rotate(-1deg); }
+  .frag-card--f { bottom: 44%; right: 2%; transform: rotate(1.5deg); }
+
+  .frag-character {
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    width: 168px;
+    transform: translateX(-50%);
+    z-index: 3;
+  }
+
+  .frag-question {
+    position: absolute;
+    top: 34%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-2deg);
+    z-index: 4;
+    background: var(--stage);
+    color: #fff;
+    padding: 0.45rem 0.7rem;
+    border-radius: var(--radius-s);
+    white-space: nowrap;
+  }
+
+  .frag-question .mono-label {
+    color: #b9c9e4;
+    font-size: 0.6rem;
+  }
+
+  @media (max-width: 900px) {
+    .frag-grid {
+      grid-template-columns: 1fr;
+    }
+    .frag-stage {
+      max-width: 460px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .frag-card {
+      min-width: 96px;
+      padding: 0.5rem 0.55rem;
+    }
+    .frag-card__value {
+      font-size: 0.68rem;
+    }
+    .frag-character {
+      width: 148px;
+    }
+  }
+</style>

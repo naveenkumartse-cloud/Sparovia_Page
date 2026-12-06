@@ -1,0 +1,1073 @@
+---
+/**
+ * The miniature business world.
+ *
+ * One shared environment reused across the homepage hero and the About page.
+ * It shows the product idea as objects in a single room: scattered notes,
+ * an approved record on the desk, the surfaces that read it, and a visitor
+ * arriving at the shopfront. Characters are placed inside the environment at a
+ * consistent scale with a floor line, never floating over it.
+ *
+ * variant="hero"    the full journey, inputs → record → surfaces → visitor
+ * variant="about"   the shopfront view: one approved picture, used by the people
+ *                   who work in it
+ */
+import Character from '../ui/Character.astro';
+
+interface Props {
+  variant?: 'hero' | 'about';
+  class?: string;
+}
+
+const { variant = 'hero', class: className = '' } = Astro.props;
+
+const surfaces = [
+  { icon: 'site', title: 'Website', note: 'Pages, contact', state: 'Live' },
+  { icon: 'content', title: 'Content', note: 'Headings, copy', state: 'Draft' },
+  { icon: 'media', title: 'Media', note: 'Originals kept', state: 'Reviewed' },
+];
+---
+
+<div
+  class:list={['mini', `mini--${variant}`, className]}
+  role="img"
+  aria-label={
+    variant === 'hero'
+      ? 'Miniature business scene: scattered notes become one approved record on a desk; website, content and media read from it; a visitor arrives and sends an enquiry.'
+      : 'Miniature business scene: a shopfront and workshop where one approved record of the business is used by the owner, the team and the visitor.'
+  }
+>
+  <div class="mini__ground" aria-hidden="true"></div>
+
+  {variant === 'hero' ? (
+    <>
+      <svg class="mini__wires" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M258 250H300" />
+        <path d="M556 232C592 232 600 186 634 180" />
+        <path d="M556 250C592 250 602 250 634 250" />
+        <path d="M556 268C592 268 600 316 634 322" />
+        <path d="M938 250H978" />
+      </svg>
+
+      <div class="mini__zone zone-inputs">
+        <span class="zone__tag">Scattered notes</span>
+        <div class="note note--a"><span>Notes app</span><i></i><i></i></div>
+        <div class="note note--b"><span>Old website</span><i></i></div>
+        <div class="note note--c"><span>Photo folder</span><i></i><i></i></div>
+      </div>
+
+      <div class="mini__zone zone-desk">
+        <span class="zone__tag">Approved once</span>
+        <div class="desk">
+          <div class="desk__top"></div>
+          <div class="desk__leg desk__leg--l"></div>
+          <div class="desk__leg desk__leg--r"></div>
+          <div class="record-card">
+            <div class="record-card__head">
+              <span>Business Context</span>
+              <span class="record-card__ok">Approved</span>
+            </div>
+            <dl>
+              <div><dt>Identity</dt><dd>Joinery studio</dd></div>
+              <div><dt>Services</dt><dd>Kitchens · Wardrobes</dd></div>
+              <div><dt>Claims</dt><dd>Only what is supported</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="figure figure--owner">
+          <Character role="owner" pose="point" gaze="right" width={96} motion />
+        </div>
+      </div>
+
+      <div class="mini__zone zone-surfaces">
+        <span class="zone__tag">Every surface reads it</span>
+        <ul class="surface-objects">
+          {surfaces.map((surface) => (
+            <li class="object">
+              <span class="object__icon" aria-hidden="true">
+                {surface.icon === 'site' && (
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
+                    <path d="M2.5 8.5h19M6 6.2h.01M8.6 6.2h.01" />
+                  </svg>
+                )}
+                {surface.icon === 'content' && (
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5 3.5h9l5 5v12H5z" />
+                    <path d="M14 3.5v5h5M8 12.5h8M8 16h5" />
+                  </svg>
+                )}
+                {surface.icon === 'media' && (
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+                    <circle cx="8.5" cy="10" r="1.6" />
+                    <path d="M4 17l5.5-5 4.5 4 2.5-2 3.5 3" />
+                  </svg>
+                )}
+              </span>
+              <span class="object__text">
+                <strong>{surface.title}</strong>
+                <span>{surface.note}</span>
+              </span>
+              <span class="object__state">{surface.state}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="mini__zone zone-visitor">
+        <span class="zone__tag">A real person</span>
+        <div class="shopfront">
+          <span class="shopfront__glass"></span>
+          <span class="shopfront__light"></span>
+        </div>
+        <div class="figure figure--visitor">
+          <Character role="visitor" pose="enquiry" width={86} motion />
+        </div>
+        <div class="bubble">
+          <span class="bubble__dot" aria-hidden="true"></span>
+          <span>Enquiry</span>
+        </div>
+      </div>
+
+      <p class="mini__caption">
+        <span class="mini__caption-key">Sample record</span>
+        One approved record, drawn once and reused. Nothing here is a live account.
+      </p>
+    </>
+  ) : (
+    <>
+      <div class="mini__zone about-arch">
+        <span class="zone__tag">The business, from outside</span>
+        <div class="arch">
+          <div class="arch__sign"><span>Your business</span></div>
+          <div class="arch__window">
+            <span class="arch__frame"></span>
+            <span class="arch__shelf"></span>
+            <span class="arch__glow"></span>
+            <span class="arch__counter"></span>
+            <span class="arch__lamp arch__lamp--a"></span>
+            <span class="arch__lamp arch__lamp--b"></span>
+          </div>
+          <div class="arch__door">
+            <span class="arch__handle"></span>
+          </div>
+          <div class="arch__step"></div>
+        </div>
+        <div class="figure figure--about-owner">
+          <Character role="owner" pose="approving" width={112} motion />
+        </div>
+        <div class="figure figure--about-visitor">
+          <Character role="visitor" pose="discovering" width={104} motion />
+        </div>
+        <div class="about-marks">
+          <div class="mark mark--a"><span>Identity</span></div>
+          <div class="mark mark--b"><span>Services</span></div>
+          <div class="mark mark--c"><span>Content</span></div>
+          <div class="mark mark--d"><span>Enquiries</span></div>
+        </div>
+        <p class="mini__caption">
+          <span class="mini__caption-key">One source</span>
+          The same approved picture of the business, wherever someone meets it.
+        </p>
+      </div>
+    </>
+  )}
+</div>
+
+<style>
+  .mini {
+    --scene: #eef3fa;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-l);
+    background:
+      radial-gradient(90% 120% at 22% 0%, #fbfdff 0%, rgba(251, 253, 255, 0) 58%),
+      linear-gradient(180deg, #f6f9ff 0%, var(--scene) 62%, #e6eef9 100%);
+    isolation: isolate;
+  }
+
+  .mini--hero {
+    aspect-ratio: 1200 / 500;
+    min-height: 320px;
+  }
+
+  .mini--about {
+    aspect-ratio: 16 / 10;
+  }
+
+  /* The ground: a hairline floor, so every object stands on the same plane. */
+  .mini__ground {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(168, 187, 219, 0.34) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(168, 187, 219, 0.24) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(105% 90% at 50% 55%, #000 30%, transparent 92%);
+    opacity: 0.7;
+  }
+
+  .mini::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 17%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #c3d2e8 12%, #c3d2e8 88%, transparent);
+  }
+
+  .mini__wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #9db2d6;
+    stroke-width: 1;
+    stroke-dasharray: 3 5;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.85;
+  }
+
+  .mini__zone {
+    position: absolute;
+    z-index: 2;
+  }
+
+  .zone__tag {
+    position: absolute;
+    top: -1.75rem;
+    left: 0;
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7f90ad;
+    white-space: nowrap;
+  }
+
+  /* ---------- scattered notes ---------- */
+
+  .zone-inputs {
+    left: 2.5%;
+    top: 30%;
+    width: 20%;
+    height: 42%;
+  }
+
+  .note {
+    position: absolute;
+    display: grid;
+    gap: 0.34rem;
+    padding: 0.55rem 0.6rem;
+    background: #fff;
+    border: 1px dashed #b9c8de;
+    border-radius: 5px;
+    box-shadow: 0 8px 16px -12px rgba(23, 32, 51, 0.45);
+  }
+
+  .note span {
+    font-size: 0.7rem;
+    letter-spacing: 0.02em;
+    color: #55657d;
+  }
+
+  .note i {
+    display: block;
+    height: 3px;
+    border-radius: 2px;
+    background: #dbe3ee;
+  }
+
+  .note i:last-child {
+    width: 62%;
+  }
+
+  .note--a {
+    left: 0;
+    top: 0;
+    width: 84%;
+    transform: rotate(-4deg);
+  }
+
+  .note--b {
+    left: 12%;
+    top: 38%;
+    width: 78%;
+    transform: rotate(2.5deg);
+  }
+
+  .note--c {
+    left: 2%;
+    top: 74%;
+    width: 86%;
+    transform: rotate(-1.5deg);
+  }
+
+  /* ---------- the desk and the record ---------- */
+
+  .zone-desk {
+    left: 26%;
+    top: 12%;
+    bottom: 17%;
+    width: 22%;
+  }
+
+  .desk {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 30%;
+    z-index: 2;
+  }
+
+  .desk__top {
+    position: absolute;
+    left: -6%;
+    right: -6%;
+    top: 0;
+    height: 10px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #e2eaf5, #c9d5e6);
+    border-bottom: 1px solid #b7c5da;
+    box-shadow: 0 6px 10px -8px rgba(23, 32, 51, 0.5);
+  }
+
+  .desk__leg {
+    position: absolute;
+    top: 10px;
+    bottom: 0;
+    width: 6px;
+    background: linear-gradient(90deg, #cdd8e8, #b9c7db);
+  }
+
+  .desk__leg--l {
+    left: 4%;
+  }
+
+  .desk__leg--r {
+    right: 4%;
+  }
+
+  .record-card {
+    position: absolute;
+    left: 22%;
+    right: -6%;
+    bottom: calc(100% - 2px);
+    z-index: 2;
+    background: #fff;
+    border: 1px solid #c9d6e9;
+    border-radius: 7px;
+    box-shadow: 0 18px 28px -22px rgba(23, 32, 51, 0.5);
+    padding: 0.5rem 0.6rem 0.45rem;
+  }
+
+  .record-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: #33415c;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid #e8edf5;
+  }
+
+  .record-card__ok {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-size: 0.58rem;
+    font-weight: 500;
+    color: #15803d;
+    background: #eaf7ef;
+    border: 1px solid rgba(21, 128, 61, 0.25);
+    border-radius: 999px;
+    padding: 0.03rem 0.28rem;
+    white-space: nowrap;
+  }
+
+  .record-card__ok::before {
+    content: '';
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .record-card dl {
+    display: grid;
+    margin: 0;
+  }
+
+  .record-card dl > div {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.05rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid #eef2f8;
+  }
+
+  .record-card dl > div:last-child {
+    border-bottom: 0;
+  }
+
+  .record-card dt {
+    font-size: 0.52rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #93a1b8;
+  }
+
+  .record-card dd {
+    margin: 0;
+    font-size: 0.68rem;
+    line-height: 1.3;
+    color: #22304a;
+  }
+
+  .figure {
+    position: absolute;
+    z-index: 3;
+    filter: drop-shadow(0 10px 14px rgba(23, 32, 51, 0.14));
+  }
+
+  .figure :global(.character) {
+    width: 100%;
+  }
+
+  /* The owner stands on the ground line, behind the desk. */
+  .figure--owner {
+    left: -30%;
+    bottom: 0;
+    width: 58%;
+    z-index: 1;
+  }
+
+  /* ---------- the surfaces ---------- */
+
+  .zone-surfaces {
+    left: 52.5%;
+    top: 17%;
+    width: 26%;
+    height: 66%;
+  }
+
+  .surface-objects {
+    display: grid;
+    gap: 0.5rem;
+    align-content: center;
+    height: 100%;
+  }
+
+  .object {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 0.6rem;
+    background: #fff;
+    border: 1px solid #d3dde9;
+    border-radius: 7px;
+    box-shadow: 0 12px 22px -20px rgba(23, 32, 51, 0.55);
+  }
+
+  .object__icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background: var(--cobalt-tint);
+    color: var(--cobalt);
+  }
+
+  .object__icon svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .object__text {
+    display: grid;
+    min-width: 0;
+  }
+
+  .object__text strong {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #22304a;
+  }
+
+  .object__text span {
+    font-size: 0.66rem;
+    color: #8795ac;
+  }
+
+  .object__state {
+    font-size: 0.56rem;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    border: 1px solid #e1e7ef;
+    border-radius: 999px;
+    padding: 0.05rem 0.3rem;
+    background: #fbfcff;
+    white-space: nowrap;
+  }
+
+  /* ---------- the visitor at the shopfront ---------- */
+
+  .zone-visitor {
+    left: 82%;
+    bottom: 17%;
+    height: 58%;
+    width: 15%;
+  }
+
+  .shopfront {
+    position: absolute;
+    inset: 0 0 12% 0;
+    border: 1px solid #c9d6e9;
+    border-bottom: 0;
+    border-radius: 46px 46px 4px 4px;
+    background: linear-gradient(180deg, #fdfefe, #e9f0f9);
+    overflow: hidden;
+  }
+
+  .shopfront__glass {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(115deg, rgba(255, 255, 255, 0.85) 0 26%, transparent 26.5% 52%, rgba(255, 255, 255, 0.6) 52.5% 62%, transparent 62.5%);
+  }
+
+  .shopfront__light {
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: 0;
+    height: 46%;
+    background: linear-gradient(180deg, rgba(49, 95, 234, 0.06), rgba(49, 95, 234, 0.14));
+    border-top: 1px solid rgba(49, 95, 234, 0.16);
+  }
+
+  .figure--visitor {
+    left: 50%;
+    bottom: 0;
+    width: 72%;
+    transform: translateX(-38%);
+  }
+
+  .bubble {
+    position: absolute;
+    top: 2%;
+    right: -8%;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: #fff;
+    border: 1px solid #c9d6e9;
+    border-radius: 999px;
+    padding: 0.16rem 0.38rem;
+    font-size: 0.6rem;
+    font-weight: 550;
+    color: #22304a;
+    box-shadow: 0 8px 16px -12px rgba(23, 32, 51, 0.6);
+  }
+
+  .bubble__dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--cobalt);
+  }
+
+  .mini__caption {
+    position: absolute;
+    left: 2.5%;
+    right: 2.5%;
+    bottom: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.7rem;
+    font-size: 0.66rem;
+    color: #7f90ad;
+    z-index: 4;
+  }
+
+  .mini__caption-key {
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cobalt);
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(49, 95, 234, 0.24);
+    border-radius: 999px;
+    padding: 0.08rem 0.36rem;
+  }
+
+  /* ---------- about: the shopfront view ---------- */
+
+  .about-arch {
+    inset: 0;
+  }
+
+  .arch {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 20%;
+    top: 10%;
+  }
+
+  .arch__sign {
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    top: 0;
+    height: 12%;
+    display: grid;
+    place-items: center;
+    background: #172033;
+    border-radius: 4px;
+  }
+
+  .arch__sign span {
+    font-family: var(--font-serif);
+    font-size: clamp(0.7rem, 1.5vw, 1.1rem);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #f4f7ff;
+  }
+
+  .arch__window {
+    position: absolute;
+    left: 0;
+    right: 34%;
+    top: 18%;
+    bottom: 0;
+    border: 1px solid #c2d0e3;
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+    background: linear-gradient(160deg, #f7fbff, #dce8f6);
+    overflow: hidden;
+  }
+
+  .arch__frame {
+    position: absolute;
+    inset: 14%;
+    border: 1px solid #c9d8ea;
+    border-radius: 3px;
+    z-index: 1;
+  }
+
+  /* Mullions turn the pale panel into a shop window. */
+  .arch__window::before {
+    content: '';
+    position: absolute;
+    left: 33%;
+    right: 33%;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid #cfdcec;
+    border-right: 1px solid #cfdcec;
+  }
+
+  .arch__window::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 54%;
+    height: 1px;
+    background: #cfdcec;
+  }
+
+  .arch__shelf {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 30%;
+    height: 4px;
+    background: #c6d4e6;
+    border-radius: 2px;
+    z-index: 1;
+  }
+
+  .arch__shelf::before,
+  .arch__shelf::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    width: 18%;
+    background: #dbe5f2;
+    border: 1px solid #c9d7e8;
+    border-radius: 2px 2px 0 0;
+  }
+
+  .arch__shelf::before {
+    left: 6%;
+    height: 20px;
+  }
+
+  .arch__shelf::after {
+    right: 8%;
+    height: 14px;
+  }
+
+  .arch__glow {
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    bottom: 0;
+    height: 46%;
+    background: linear-gradient(180deg, rgba(246, 231, 200, 0.55), rgba(246, 231, 200, 0.14));
+  }
+
+  /* A counter and two pendant lights give the window an interior. */
+  .arch__counter {
+    position: absolute;
+    left: 8%;
+    width: 34%;
+    bottom: 0;
+    height: 18%;
+    background: linear-gradient(180deg, #f2ede2, #e2d9c9);
+    border-top: 2px solid #cbbfa9;
+    border-radius: 2px 2px 0 0;
+  }
+
+  .arch__lamp {
+    position: absolute;
+    top: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f3d9a4;
+    box-shadow: 0 0 0 1px rgba(203, 184, 143, 0.6);
+  }
+
+  .arch__lamp::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: 1px;
+    height: 26px;
+    background: #c8d5e5;
+    transform: translateX(-50%);
+  }
+
+  .arch__lamp--a {
+    left: 26%;
+  }
+
+  .arch__lamp--b {
+    left: 54%;
+  }
+
+  .arch__door {
+    position: absolute;
+    right: 4%;
+    bottom: 0;
+    width: 24%;
+    height: 62%;
+    border: 1px solid #c2d0e3;
+    border-bottom: 0;
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(180deg, #dfe9f5, #cddcec);
+  }
+
+  .arch__handle {
+    position: absolute;
+    left: 12%;
+    top: 48%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #b9a06a;
+  }
+
+  .arch__step {
+    position: absolute;
+    left: -4%;
+    right: -4%;
+    bottom: -6%;
+    height: 6px;
+    background: #d6e0ee;
+    border-radius: 3px;
+  }
+
+  .figure--about-owner {
+    left: 20%;
+    bottom: 12%;
+    width: 17%;
+  }
+
+  .figure--about-visitor {
+    right: 20%;
+    bottom: 12%;
+    width: 16%;
+  }
+
+  .about-marks {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .mark {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    background: #fff;
+    border: 1px solid #cbd8e9;
+    border-radius: 999px;
+    padding: 0.16rem 0.45rem;
+    font-size: 0.56rem;
+    color: #46566f;
+    box-shadow: 0 10px 18px -16px rgba(23, 32, 51, 0.5);
+  }
+
+  .mark::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--cobalt);
+    flex: none;
+  }
+
+  .mark--a {
+    left: 4%;
+    top: 6%;
+  }
+
+  .mark--b {
+    left: 1%;
+    top: 38%;
+  }
+
+  .mark--c {
+    right: 3%;
+    top: 8%;
+  }
+
+  .mark--d {
+    right: 1%;
+    bottom: 26%;
+  }
+
+  .mini--about .mini__caption {
+    left: 50%;
+    right: auto;
+    bottom: 0.75rem;
+    transform: translateX(-50%);
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 0.62rem;
+  }
+
+  /* ---------- compact: the scene becomes a short vertical story ---------- */
+
+  @media (max-width: 820px) {
+    .mini--hero,
+    .mini--about {
+      aspect-ratio: auto;
+      min-height: 0;
+    }
+
+    .mini__wires,
+    .mini__ground,
+    .zone-inputs,
+    .zone__tag,
+    .mini::after {
+      display: none;
+    }
+
+    .mini--hero {
+      display: grid;
+      gap: 0.7rem;
+      padding: 0.85rem 0.85rem 2.4rem;
+    }
+
+    .mini__zone {
+      position: static;
+      width: auto;
+      height: auto;
+    }
+
+    .zone-desk {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      align-items: end;
+      gap: 0.5rem;
+    }
+
+    .desk {
+      position: static;
+      height: auto;
+      display: contents;
+    }
+
+    .desk__top,
+    .desk__leg {
+      display: none;
+    }
+
+    .record-card {
+      position: static;
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .figure--owner {
+      position: static;
+      grid-column: 1;
+      grid-row: 1;
+      width: 100%;
+      align-self: end;
+    }
+
+    .zone-surfaces {
+      grid-row: 2;
+    }
+
+    .surface-objects {
+      grid-template-columns: 1fr;
+    }
+
+    .zone-visitor {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      align-items: center;
+      gap: 0.55rem;
+      grid-row: 3;
+    }
+
+    .shopfront {
+      display: none;
+    }
+
+    .figure--visitor {
+      position: static;
+      width: 100%;
+      transform: none;
+    }
+
+    .bubble {
+      position: static;
+      justify-self: start;
+    }
+
+    .mini__caption {
+      position: static;
+      padding: 0 0.15rem;
+    }
+
+    /* about */
+    .mini--about {
+      padding: 0.85rem 0.85rem 3.2rem;
+    }
+
+    .about-arch {
+      position: static;
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) 74px;
+      align-items: end;
+      gap: 0.4rem;
+      min-height: 210px;
+    }
+
+    .arch {
+      position: relative;
+      inset: auto;
+      grid-column: 2;
+      height: 190px;
+    }
+
+    .figure--about-owner,
+    .figure--about-visitor {
+      position: static;
+      width: 100%;
+      align-self: end;
+    }
+
+    .figure--about-owner {
+      grid-column: 1;
+    }
+
+    .figure--about-visitor {
+      grid-column: 3;
+    }
+
+    .about-marks {
+      display: none;
+    }
+
+    .mini--about .mini__caption {
+      position: absolute;
+      left: 0.85rem;
+      right: 0.85rem;
+      transform: none;
+      white-space: normal;
+      text-align: left;
+      justify-content: flex-start;
+    }
+  }
+
+  /* Tablet: two columns instead of one very wide stack. */
+  @media (min-width: 600px) and (max-width: 820px) {
+    .mini--hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+      column-gap: 1rem;
+    }
+
+    .zone-desk {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .zone-surfaces {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .zone-visitor {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .mini--hero .mini__caption {
+      grid-column: 1 / -1;
+      grid-row: 3;
+    }
+
+    .surface-objects {
+      gap: 0.4rem;
+    }
+
+    .object {
+      padding: 0.45rem 0.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .figure {
+      filter: none;
+    }
+  }
+</style>

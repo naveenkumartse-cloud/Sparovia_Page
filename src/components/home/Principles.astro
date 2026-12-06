@@ -1,0 +1,137 @@
+---
+const principles = [
+  {
+    title: 'Business Context First',
+    text: 'Approved business information is the factual basis for everything else.',
+  },
+  {
+    title: 'No source, no fact',
+    text: 'No invented awards, results or customers. Missing information stays missing.',
+  },
+  {
+    title: 'Human control',
+    text: 'Accept, edit or reject a suggestion. AI never publishes for you.',
+  },
+  {
+    title: 'Controlled experiences',
+    text: 'Supported structure keeps a site coherent as it changes.',
+  },
+  {
+    title: 'Deliberate publishing',
+    text: 'Draft and public are separated by a decision, not a side effect.',
+  },
+  {
+    title: 'Genuine enquiries',
+    text: 'A real form submission is a lead. A click that leaves your site is not.',
+  },
+];
+---
+<section class="section section--mist" aria-labelledby="principles-title">
+  <div class="shell">
+    <div class="principles-head" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__index">08</span> How it works, in principle</p>
+      <h2 id="principles-title" class="h2">The constraints are <em>the product.</em></h2>
+      <p class="lede">
+        Sparovia is deliberately not an autonomous website generator. These six
+        rules shape what the platform will and will not do.
+      </p>
+    </div>
+
+    <ol class="principles">
+      {principles.map((p, i) => (
+        <li class="principle" data-reveal style={`--reveal-delay:${(i % 3) * 70}ms`}>
+          <span class="principle__num">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .principles-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
+    gap: 1.5rem clamp(2rem, 5vw, 5rem);
+    align-items: end;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .principles-head .eyebrow {
+    grid-column: 1 / -1;
+  }
+
+  .principles-head .h2 {
+    max-width: 15ch;
+  }
+
+  .principles-head .lede {
+    padding-bottom: 0.4rem;
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .principle {
+    padding: 1.5rem clamp(1rem, 2vw, 1.8rem) 1.6rem;
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+
+  .principle:nth-child(3n) {
+    border-right: 0;
+  }
+
+  .principle__num {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--cobalt);
+  }
+
+  .principle h3 {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin: 0.55rem 0 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .principle p {
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 36ch;
+  }
+
+  @media (max-width: 900px) {
+    .principles-head {
+      grid-template-columns: 1fr;
+    }
+    .principles-head .h2 {
+      max-width: none;
+    }
+    .principles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .principle:nth-child(3n) {
+      border-right: 1px solid var(--line);
+    }
+    .principle:nth-child(2n) {
+      border-right: 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .principles {
+      grid-template-columns: 1fr;
+    }
+    .principle,
+    .principle:nth-child(3n) {
+      border-right: 0;
+    }
+  }
+</style>

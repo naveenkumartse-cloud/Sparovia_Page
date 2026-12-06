@@ -1,0 +1,173 @@
+---
+import Logo from '../ui/Logo.astro';
+
+const path = Astro.url.pathname;
+const links = [
+  { href: '/product', label: 'Product' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+const isActive = (href: string) =>
+  href === '/product' ? path.startsWith('/product') : path === href;
+---
+<header class="site-header" data-header>
+  <div class="shell header-inner">
+    <Logo height={38} />
+
+    <nav class="nav-desktop" aria-label="Primary">
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <details class="nav-mobile">
+      <summary aria-label="Open navigation menu">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </summary>
+      <div class="nav-mobile__panel">
+        <nav aria-label="Mobile">
+          <ul>
+            {links.map((link) => (
+              <li><a href={link.href} aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid transparent;
+    backdrop-filter: saturate(140%) blur(10px);
+    transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+  }
+
+  .site-header.is-scrolled {
+    border-bottom-color: var(--line);
+    background: rgba(255, 255, 255, 0.96);
+  }
+
+  .header-inner {
+    min-height: var(--header-h);
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    justify-content: space-between;
+  }
+
+  .nav-desktop ul {
+    display: flex;
+    align-items: center;
+    gap: 1.7rem;
+  }
+
+  .nav-desktop a {
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-decoration: none;
+    padding-block: 0.4rem;
+    border-bottom: 1px solid transparent;
+    transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
+  }
+
+  .nav-desktop a:hover,
+  .nav-desktop a[aria-current='page'] {
+    color: var(--ink);
+    border-bottom-color: var(--cobalt);
+  }
+
+  .nav-mobile {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .nav-desktop {
+      display: none;
+    }
+
+    .nav-mobile {
+      display: block;
+      position: static;
+    }
+
+    .nav-mobile summary {
+      list-style: none;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-content: center;
+      gap: 5px;
+      cursor: pointer;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-s);
+      background: #fff;
+    }
+
+    .nav-mobile summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .menu-bar {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: var(--ink);
+      transition: transform 0.2s var(--ease);
+    }
+
+    .nav-mobile[open] summary .menu-bar:first-child {
+      transform: translateY(3.25px) rotate(45deg);
+    }
+
+    .nav-mobile[open] summary .menu-bar:last-child {
+      transform: translateY(-3.25px) rotate(-45deg);
+    }
+
+    .nav-mobile__panel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: var(--header-h);
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      box-shadow: var(--shadow-md);
+      padding: 0.5rem var(--gutter) 1.25rem;
+    }
+
+    .nav-mobile__panel ul {
+      display: grid;
+    }
+
+    .nav-mobile__panel a {
+      display: block;
+      padding: 0.85rem 0.25rem;
+      font-size: 1.02rem;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-mobile__panel li:last-child a {
+      border-bottom: 0;
+    }
+
+    .nav-mobile__panel a[aria-current='page'] {
+      color: var(--cobalt);
+    }
+  }
+</style>

@@ -1,0 +1,546 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About"
+  description="Sparovia is a Business Experience Platform built on Business Context First, for small businesses that want a consistent digital presence with human control."
+  path="/about"
+>
+  <section class="about-hero" aria-labelledby="about-title">
+    <div class="shell about-hero__grid">
+      <div class="about-hero__copy">
+        <p class="eyebrow"><span class="eyebrow__index">About</span> Business Experience Platform</p>
+        <h1 id="about-title" class="display">
+          A business shouldn't have to explain itself to <em>every tool it uses.</em>
+        </h1>
+        <p class="lede">
+          One approved foundation, reused with care. That is the whole idea — and
+          the reason the platform behaves the way it does.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/product">Explore the product</a>
+          <a class="btn btn--ghost" href="/contact">Talk to us</a>
+        </div>
+      </div>
+
+      <div class="convergence" data-convergence aria-label="Illustration: scattered fragments of business information assembling into one approved structure" role="img">
+        <div class="convergence__spine" aria-hidden="true"></div>
+        <div class="fragment fragment--paper" aria-hidden="true">
+          <span class="mono-label">A note</span>
+          <span class="fragment__line"></span>
+          <span class="fragment__line fragment__line--short"></span>
+        </div>
+        <div class="fragment fragment--services" aria-hidden="true">
+          <span class="mono-label">Services</span>
+          <span class="fragment__line"></span>
+          <span class="fragment__line"></span>
+        </div>
+        <div class="fragment fragment--photo" aria-hidden="true"></div>
+        <div class="fragment fragment--contact" aria-hidden="true">
+          <span class="mono-label">Contact</span>
+          <span class="fragment__line fragment__line--short"></span>
+        </div>
+        <div class="fragment fragment--rule" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="distance-title">
+    <div class="shell distance">
+      <div class="distance__copy" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__index">01</span> The distance between tools</p>
+        <h2 id="distance-title" class="h2">Information fragments. <em>Then it costs you.</em></h2>
+        <p class="lede">
+          A service description gets rewritten for every surface. Contact details
+          drift between a signature and a page. Images multiply without a source.
+          Content stops matching what the business actually offers.
+        </p>
+        <p class="body-sm">
+          None of this is a failure of effort. It is what happens when information
+          has no shared home — and when every new tool asks the business to
+          explain itself again.
+        </p>
+      </div>
+      <div class="distance__visual" data-reveal style="--reveal-delay:120ms">
+        <div class="distance__card">
+          <span class="mono-label">The idea, in one line</span>
+          <p>Establish the facts once. Reuse them deliberately.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" aria-labelledby="hold-title">
+    <div class="shell">
+      <div class="hold-head" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__index">02</span> What we hold to</p>
+        <h2 id="hold-title" class="h2">Four beliefs that shape the platform.</h2>
+      </div>
+      <ol class="hold-list">
+        <li data-reveal>
+          <h3>The business is the source</h3>
+          <p>Approved business information is the factual basis for everything else.</p>
+        </li>
+        <li data-reveal style="--reveal-delay:60ms">
+          <h3>Assistance needs restraint</h3>
+          <p>AI is useful when it works inside approved facts and leaves the final decision with a person.</p>
+        </li>
+        <li data-reveal style="--reveal-delay:120ms">
+          <h3>Publishing is a promise</h3>
+          <p>What a customer reads should be something the business chose to make public.</p>
+        </li>
+        <li data-reveal style="--reveal-delay:180ms">
+          <h3>Enquiries are people</h3>
+          <p>A form submission is a person asking to be contacted. A click that leaves the site is not.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="reflect-title">
+    <div class="shell reflect">
+      <div class="reflect__copy" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__index">03</span> How the product reflects it</p>
+        <h2 id="reflect-title" class="h2">The same idea, <em>in the system.</em></h2>
+        <p class="lede">
+          Context, review and publishing are not abstract values here. They are
+          the structure of the product.
+        </p>
+      </div>
+      <ul class="reflect__index" data-reveal style="--reveal-delay:100ms">
+        <li><a href="/product#context">Business Context <span aria-hidden="true">→</span></a></li>
+        <li><a href="/product#review">Human review <span aria-hidden="true">→</span></a></li>
+        <li><a href="/product#publish">Deliberate publishing <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="shell about-foot">
+      <div>
+        <h2 class="h3">A quieter kind of platform</h2>
+        <p>
+          Sparovia would rather show you how it thinks than claim results it
+          cannot support.
+        </p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/pricing">See plans</a>
+        <a class="btn btn--ghost" href="/contact">Contact</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const initConvergence = () => {
+    const el = document.querySelector<HTMLElement>('[data-convergence]');
+    if (!el) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      el.classList.add('is-assembled');
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            el.classList.add('is-assembled');
+            io.unobserve(el);
+          }
+        }
+      },
+      { threshold: 0.3 }
+    );
+    io.observe(el);
+    window.setTimeout(() => el.classList.add('is-assembled'), 1800);
+  };
+  document.addEventListener('astro:page-load', initConvergence);
+</script>
+
+<style>
+  .about-hero {
+    padding-block: clamp(2rem, 1.4rem + 2.6vw, 3.5rem) clamp(2rem, 3vw, 3rem);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .about-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+  }
+
+  .about-hero__copy .display {
+    max-width: 16ch;
+    margin-top: 0.9rem;
+  }
+
+  .about-hero__copy .lede {
+    margin-top: 1.1rem;
+    max-width: 44ch;
+  }
+
+  .about-hero__copy .btn-row {
+    margin-top: 1.35rem;
+  }
+
+  /* ---------- convergence composition ---------- */
+  .convergence {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    max-width: 420px;
+    margin-inline: auto;
+    background: var(--mist);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .convergence__spine {
+    position: absolute;
+    left: 50%;
+    top: 14%;
+    bottom: 14%;
+    width: 2px;
+    transform: translateX(-50%) scaleY(0);
+    transform-origin: top;
+    background: var(--cobalt);
+    transition: transform 1.2s var(--ease-out);
+    z-index: 2;
+  }
+
+  .convergence.is-assembled .convergence__spine {
+    transform: translateX(-50%) scaleY(1);
+  }
+
+  .fragment {
+    position: absolute;
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-s);
+    box-shadow: var(--shadow-sm);
+    transition: transform 1s var(--ease-out), opacity 0.7s var(--ease-out);
+    z-index: 3;
+  }
+
+  .fragment--paper {
+    width: 42%;
+    height: 16%;
+    top: 16%;
+    left: 12%;
+    padding: 0.5rem 0.6rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .fragment--paper .mono-label {
+    font-size: 0.55rem;
+  }
+
+  .fragment__line {
+    display: block;
+    height: 6px;
+    background: var(--line-strong);
+    border-radius: 3px;
+  }
+
+  .fragment__line--short {
+    width: 60%;
+  }
+
+  .fragment--services {
+    width: 34%;
+    height: 20%;
+    top: 18%;
+    right: 10%;
+    padding: 0.5rem 0.6rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .fragment--services .mono-label {
+    font-size: 0.55rem;
+  }
+
+  .fragment--photo {
+    width: 38%;
+    height: 22%;
+    top: 44%;
+    left: 14%;
+    background: linear-gradient(135deg, #d8c7a9 0%, #b79c74 100%);
+  }
+
+  .fragment--contact {
+    width: 34%;
+    height: 14%;
+    top: 46%;
+    right: 12%;
+    padding: 0.5rem 0.6rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .fragment--contact .mono-label {
+    font-size: 0.55rem;
+  }
+
+  .fragment--rule {
+    width: 60%;
+    height: 2px;
+    bottom: 18%;
+    left: 20%;
+    background: var(--cobalt);
+    border: 0;
+    box-shadow: none;
+  }
+
+  /* unassembled state */
+  .convergence:not(.is-assembled) .fragment--paper {
+    transform: translate(-18px, -12px) rotate(-4deg);
+    opacity: 0.85;
+  }
+  .convergence:not(.is-assembled) .fragment--services {
+    transform: translate(20px, -16px) rotate(3deg);
+    opacity: 0.85;
+  }
+  .convergence:not(.is-assembled) .fragment--photo {
+    transform: translate(-22px, 10px) rotate(-2deg);
+    opacity: 0.85;
+  }
+  .convergence:not(.is-assembled) .fragment--contact {
+    transform: translate(18px, 14px) rotate(2deg);
+    opacity: 0.85;
+  }
+  .convergence:not(.is-assembled) .fragment--rule {
+    transform: translate(0, 18px) scaleX(0.6);
+    opacity: 0.7;
+  }
+
+  /* assembled state */
+  .convergence.is-assembled .fragment--paper {
+    transform: translate(0, 0) rotate(0);
+  }
+  .convergence.is-assembled .fragment--services {
+    transform: translate(0, 0) rotate(0);
+  }
+  .convergence.is-assembled .fragment--photo {
+    transform: translate(0, 0) rotate(0);
+  }
+  .convergence.is-assembled .fragment--contact {
+    transform: translate(0, 0) rotate(0);
+  }
+  .convergence.is-assembled .fragment--rule {
+    transform: translate(0, 0) scaleX(1);
+  }
+
+  /* final composed vertical arrangement */
+  .convergence.is-assembled .fragment--paper {
+    top: 12%;
+    left: 24%;
+  }
+  .convergence.is-assembled .fragment--services {
+    top: 26%;
+    right: 24%;
+  }
+  .convergence.is-assembled .fragment--photo {
+    top: 40%;
+    left: 24%;
+  }
+  .convergence.is-assembled .fragment--contact {
+    top: 54%;
+    right: 24%;
+  }
+  .convergence.is-assembled .fragment--rule {
+    top: 70%;
+    left: 20%;
+  }
+
+  @media (max-width: 900px) {
+    .about-hero__grid {
+      grid-template-columns: 1fr;
+    }
+    .convergence {
+      max-width: 360px;
+    }
+  }
+
+  /* ---------- distance ---------- */
+  .distance {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: center;
+  }
+
+  .distance__copy .h2 {
+    max-width: 18ch;
+    margin-top: 0.9rem;
+  }
+
+  .distance__copy .lede {
+    margin-top: 1.1rem;
+    max-width: 52ch;
+  }
+
+  .distance__copy .body-sm {
+    margin-top: 1rem;
+    max-width: 52ch;
+  }
+
+  .distance__card {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-l);
+    padding: 1.5rem;
+    background: var(--paper);
+  }
+
+  .distance__card .mono-label {
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+
+  .distance__card p {
+    font-family: var(--font-serif);
+    font-size: var(--step-2);
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  @media (max-width: 900px) {
+    .distance {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- hold ---------- */
+  .hold-head {
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .hold-head .h2 {
+    max-width: 18ch;
+    margin-top: 0.7rem;
+  }
+
+  .hold-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .hold-list li {
+    padding: 1.3rem 1.4rem 1.4rem 0;
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+
+  .hold-list li:nth-child(2n) {
+    border-right: 0;
+    padding-left: 1.4rem;
+  }
+
+  .hold-list h3 {
+    font-size: 1rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .hold-list p {
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 40ch;
+  }
+
+  @media (max-width: 640px) {
+    .hold-list {
+      grid-template-columns: 1fr;
+    }
+    .hold-list li,
+    .hold-list li:nth-child(2n) {
+      border-right: 0;
+      padding-left: 0;
+    }
+  }
+
+  /* ---------- reflect ---------- */
+  .reflect {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  .reflect__copy .h2 {
+    max-width: 18ch;
+    margin-top: 0.9rem;
+  }
+
+  .reflect__copy .lede {
+    margin-top: 1rem;
+    max-width: 48ch;
+  }
+
+  .reflect__index {
+    display: grid;
+    gap: 0.5rem;
+    border-top: 1px solid var(--line-strong);
+    padding-top: 1rem;
+  }
+
+  .reflect__index li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .reflect__index li a:hover {
+    color: var(--cobalt);
+  }
+
+  @media (max-width: 900px) {
+    .reflect {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- foot ---------- */
+  .about-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .about-foot .h3 {
+    margin-bottom: 0.3rem;
+  }
+
+  .about-foot p {
+    color: var(--ink-soft);
+    max-width: 46ch;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .convergence .fragment,
+    .convergence__spine {
+      transition: none;
+    }
+    .convergence:not(.is-assembled) .fragment,
+    .convergence:not(.is-assembled) .fragment--rule {
+      transform: none;
+      opacity: 1;
+    }
+  }
+</style>

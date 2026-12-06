@@ -1,0 +1,425 @@
+---
+import Character from '../ui/Character.astro';
+
+const original =
+  'We do kitchens and bathrooms. Call us for a quote. We have been working locally for a while and can help with most jobs.';
+const suggestion =
+  'We design and install kitchens and fitted bathrooms for local homes — one team from first measurement through to final fitting.';
+---
+<section class="section section--mist" id="ai" aria-labelledby="ai-title">
+  <div class="shell ai-grid">
+    <div class="ai-copy" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__index">04</span> Contextual assistance</p>
+      <h2 id="ai-title" class="h2">A suggestion is a proposal.<br /><em>You make the decision.</em></h2>
+      <p class="lede">
+        Sparovia can suggest clearer wording using your approved business context.
+        You read it, edit it, accept it or reject it. Accepting changes a draft.
+        Publishing is a separate action, taken deliberately.
+      </p>
+      <ol class="flow" aria-label="The content workflow">
+        <li>Original content</li>
+        <li>AI suggestion</li>
+        <li>Human review</li>
+        <li>Accept into draft</li>
+        <li>Explicit publish</li>
+      </ol>
+      <p class="note">
+        A written example — no live model is called. Nothing is sent anywhere.
+      </p>
+      <div class="ai-character" data-ai-character>
+        <Character
+          role="team"
+          pose="reviewing"
+          width={188}
+          motion
+          label="Illustration: a team member reviewing a content suggestion."
+        />
+      </div>
+    </div>
+
+    <div class="ai-demo card card--raise" data-ai-demo data-state="idle" data-reveal style="--reveal-delay:100ms">
+      <header class="ai-demo__head">
+        <div>
+          <p class="mono-label">Service description</p>
+          <p class="ai-demo__section">Website · About section</p>
+        </div>
+        <span class="chip" data-draft-chip>Draft</span>
+      </header>
+
+      <div class="draft">
+        <p class="draft__label mono-label">Draft content</p>
+        <p class="draft__text" data-draft-text>{original}</p>
+      </div>
+
+      <div class="ai-actions">
+        <button type="button" class="btn btn--primary btn--sm" data-ai-suggest>
+          Suggest an improvement
+        </button>
+        <span class="ai-grounded"><span class="dot" aria-hidden="true"></span> Grounded in approved context</span>
+      </div>
+
+      <div class="suggestion" data-suggestion hidden>
+        <div class="suggestion__head">
+          <span class="chip chip--ai">Suggestion — not published</span>
+          <span class="note">Review required</span>
+        </div>
+        <p class="suggestion__text">{suggestion}</p>
+        <div class="suggestion__actions">
+          <button type="button" class="btn btn--primary btn--sm" data-ai-accept>Accept into draft</button>
+          <button type="button" class="btn btn--ghost btn--sm" data-ai-reject>Reject</button>
+        </div>
+      </div>
+
+      <div class="ai-publish">
+        <div class="ai-publish__state">
+          <span class="ai-publish__dot" aria-hidden="true"></span>
+          <span data-publish-state>Draft has no changes to publish</span>
+        </div>
+        <button type="button" class="btn btn--sm" data-ai-publish disabled>
+          Publish draft
+        </button>
+      </div>
+
+      <p class="ai-status" data-ai-status role="status" aria-live="polite">
+        Draft ready for review.
+      </p>
+      <p class="note ai-disclaimer">
+        A sample interaction. Nothing is saved or published.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ai-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: start;
+  }
+
+  .ai-copy .h2 {
+    margin-top: 1.1rem;
+    max-width: 16ch;
+  }
+
+  .ai-copy .lede {
+    margin-top: 1.3rem;
+    font-size: var(--step-0);
+    max-width: 44ch;
+  }
+
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.8rem;
+    counter-reset: flow;
+  }
+
+  .flow li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.28rem 0.6rem;
+  }
+
+  .flow li::before {
+    counter-increment: flow;
+    content: counter(flow);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--cobalt);
+  }
+
+  .ai-copy .note {
+    margin-top: 1.4rem;
+    max-width: 42ch;
+  }
+
+  .ai-character {
+    width: 176px;
+    margin-top: 1.5rem;
+    margin-left: -0.5rem;
+  }
+
+  .ai-demo {
+    padding: clamp(1.15rem, 2.5vw, 1.75rem);
+    display: grid;
+    gap: 1rem;
+    border-color: var(--line-strong);
+  }
+
+  .ai-demo__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ai-demo__section {
+    font-size: 0.8rem;
+    font-weight: 550;
+    margin-top: 0.15rem;
+  }
+
+  .draft {
+    background: #fcfdff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1rem;
+  }
+
+  .draft__text {
+    margin-top: 0.4rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .ai-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem 1rem;
+  }
+
+  .ai-grounded {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+  }
+
+  .ai-grounded .dot {
+    background: var(--ai);
+    width: 6px;
+    height: 6px;
+  }
+
+  .suggestion {
+    border: 1px solid rgba(194, 6, 201, 0.28);
+    background: var(--ai-tint);
+    border-radius: var(--radius);
+    padding: 0.9rem 1rem;
+    animation: suggestion-in 0.35s var(--ease-out);
+  }
+
+  .suggestion[hidden] {
+    display: none;
+  }
+
+  .suggestion__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .suggestion__text {
+    margin-top: 0.55rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  .suggestion__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+  }
+
+  .ai-publish {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .ai-publish__state {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+  }
+
+  .ai-publish__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--line-strong);
+    flex: none;
+  }
+
+  .ai-demo[data-state='accepted'] .ai-publish__dot {
+    background: var(--warning);
+  }
+
+  .ai-demo[data-state='published'] .ai-publish__dot {
+    background: var(--success);
+  }
+
+  .ai-demo[data-state='accepted'] [data-draft-chip] {
+    border-color: rgba(180, 83, 9, 0.3);
+    background: var(--warning-tint);
+    color: var(--warning);
+  }
+
+  .ai-demo[data-state='published'] [data-draft-chip] {
+    border-color: rgba(21, 128, 61, 0.3);
+    background: var(--success-tint);
+    color: var(--success);
+  }
+
+  .ai-status {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--cobalt);
+    min-height: 1.4em;
+  }
+
+  .ai-demo[data-state='published'] .ai-status {
+    color: var(--success);
+  }
+
+  .ai-disclaimer {
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--line);
+  }
+
+  @keyframes suggestion-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .ai-grid {
+      grid-template-columns: 1fr;
+    }
+    .ai-copy .h2 {
+      max-width: none;
+    }
+    .ai-character {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  type DemoState = 'idle' | 'suggested' | 'accepted' | 'published';
+
+  const root = document.querySelector<HTMLElement>('[data-ai-demo]');
+  if (root) {
+    const suggestion = root.querySelector<HTMLElement>('[data-suggestion]');
+    const draft = root.querySelector<HTMLElement>('[data-draft-text]');
+    const status = root.querySelector<HTMLElement>('[data-ai-status]');
+    const publishState = root.querySelector<HTMLElement>('[data-publish-state]');
+    const publishBtn = root.querySelector<HTMLButtonElement>('[data-ai-publish]');
+    const suggestBtn = root.querySelector<HTMLButtonElement>('[data-ai-suggest]');
+    const acceptBtn = root.querySelector<HTMLButtonElement>('[data-ai-accept]');
+    const rejectBtn = root.querySelector<HTMLButtonElement>('[data-ai-reject]');
+    const chip = root.querySelector<HTMLElement>('[data-draft-chip]');
+    const figure = document.querySelector<Element>('[data-ai-character] .character');
+
+    // A short, event-driven nod — not another loop.
+    const react = () => {
+      if (!figure) return;
+      figure.classList.remove('is-reacting');
+      void figure.getBoundingClientRect();
+      figure.classList.add('is-reacting');
+      window.setTimeout(() => figure.classList.remove('is-reacting'), 900);
+    };
+
+    const original = draft?.textContent?.trim() ?? '';
+    const proposed = suggestion?.querySelector<HTMLElement>('.suggestion__text')?.textContent?.trim() ?? '';
+
+    const setState = (state: DemoState) => {
+      root.dataset.state = state;
+
+      if (suggestion) suggestion.hidden = state !== 'suggested';
+
+      if (status) {
+        status.textContent =
+          state === 'idle'
+            ? 'Draft ready for review.'
+            : state === 'suggested'
+              ? 'Suggestion ready. Review before accepting.'
+              : state === 'accepted'
+                ? 'Draft updated. Nothing is public yet.'
+                : 'Published in this demonstration. Draft and public state are now aligned.';
+      }
+
+      if (publishState) {
+        publishState.textContent =
+          state === 'idle'
+            ? 'Draft has no changes to publish'
+            : state === 'suggested'
+              ? 'Suggestion not applied — draft unchanged'
+              : state === 'accepted'
+                ? 'Draft changed — not published'
+                : 'Published';
+      }
+
+      if (publishBtn) {
+        publishBtn.disabled = state !== 'accepted';
+        publishBtn.textContent = state === 'published' ? 'Published' : 'Publish draft';
+      }
+
+      if (suggestBtn) {
+        suggestBtn.disabled = state === 'suggested' || state === 'accepted' || state === 'published';
+        suggestBtn.textContent = state === 'idle' ? 'Suggest an improvement' : 'Suggestion reviewed';
+      }
+
+      if (chip) chip.textContent = state === 'published' ? 'Published' : 'Draft';
+
+      if (draft) {
+        draft.textContent = state === 'accepted' || state === 'published' ? proposed : original;
+      }
+
+      if (acceptBtn) acceptBtn.disabled = state !== 'suggested';
+      if (rejectBtn) rejectBtn.disabled = state !== 'suggested';
+    };
+
+    suggestBtn?.addEventListener('click', () => setState('suggested'));
+    acceptBtn?.addEventListener('click', () => {
+      setState('accepted');
+      react();
+    });
+    rejectBtn?.addEventListener('click', () => {
+      setState('idle');
+      if (status) status.textContent = 'Suggestion rejected. The draft is unchanged.';
+      if (suggestBtn) {
+        suggestBtn.disabled = false;
+        suggestBtn.textContent = 'Suggest an improvement';
+      }
+    });
+    publishBtn?.addEventListener('click', () => {
+      if (root.dataset.state === 'accepted') {
+        setState('published');
+        react();
+      }
+    });
+
+    setState('idle');
+  }
+</script>

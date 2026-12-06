@@ -1,0 +1,148 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  /** Home page uses the bare product name in the title. */
+  isHome?: boolean;
+  noindex?: boolean;
+}
+
+const { title, description, path, isHome = false, noindex = false } = Astro.props;
+const site = Astro.site;
+const canonical = site ? new URL(path, site).href : undefined;
+const ogImage = site ? new URL('/og.jpg', site).href : undefined;
+const pageTitle = isHome ? title : `${title} — Sparovia`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#315FEA" />
+    <ClientRouter />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sparovia" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content="1200" />}
+    {ogImage && <meta property="og:image:height" content="630" />}
+    {ogImage && <meta property="og:image:alt" content="Sparovia — Business Experience Platform" />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+
+    <link
+      rel="preload"
+      as="image"
+      href="/brand/sparovia-logo-480.webp"
+      imagesrcset="/brand/sparovia-logo-480.webp 480w, /brand/sparovia-logo-960.webp 960w"
+      imagesizes="160px"
+    />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Safety net: if the reveal module fails to load, never leave content hidden.
+      window.setTimeout(function () {
+        if (document.documentElement.dataset.reveal !== 'ready') {
+          document.querySelectorAll('[data-reveal]').forEach(function (el) {
+            el.classList.add('is-revealed');
+          });
+        }
+      }, 1200);
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Purposeful, native-scroll reveal. Content is always visible without JS.
+      // Re-runs on every client-side navigation via astro:page-load.
+      let __revealIO: IntersectionObserver | null = null;
+      let __revealScroll: (() => void) | null = null;
+      let __headerScroll: (() => void) | null = null;
+
+      const initPage = () => {
+        // cleanup previous
+        if (__revealIO) { __revealIO.disconnect(); __revealIO = null; }
+        if (__revealScroll) { window.removeEventListener('scroll', __revealScroll); __revealScroll = null; }
+        if (__headerScroll) { window.removeEventListener('scroll', __headerScroll); __headerScroll = null; }
+
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+        if (reduced.matches || !('IntersectionObserver' in window)) {
+          targets.forEach((el) => el.classList.add('is-revealed'));
+        } else {
+          const io = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-revealed');
+                  io.unobserve(entry.target);
+                }
+              }
+            },
+            { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
+          );
+          targets.forEach((el) => io.observe(el));
+          __revealIO = io;
+        }
+        document.documentElement.dataset.reveal = 'ready';
+
+        const revealInView = () => {
+          targets.forEach((el) => {
+            if (el.classList.contains('is-revealed')) return;
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
+              el.classList.add('is-revealed');
+            }
+          });
+        };
+        __revealScroll = revealInView;
+        window.addEventListener('scroll', revealInView, { passive: true });
+        window.setTimeout(revealInView, 900);
+        window.setTimeout(revealInView, 2200);
+
+        const header = document.querySelector<HTMLElement>('[data-header]');
+        if (header) {
+          const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+          onScroll();
+          __headerScroll = onScroll;
+          window.addEventListener('scroll', onScroll, { passive: true });
+        }
+
+        // Close the native mobile menu after navigation.
+        document.querySelectorAll<HTMLAnchorElement>('.nav-mobile a').forEach((link) => {
+          link.addEventListener('click', () => {
+            const details = link.closest('details');
+            if (details) details.removeAttribute('open');
+          });
+        });
+      };
+
+      document.addEventListener('astro:page-load', initPage);
+    </script>
+  </body>
+</html>

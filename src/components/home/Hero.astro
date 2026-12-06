@@ -1,0 +1,421 @@
+---
+import Workshop from '../illustrations/Workshop.astro';
+
+const stages = [
+  {
+    n: 1,
+    label: 'Context',
+    caption:
+      'The owner\'s notes, services and photographs become one approved record of the business.',
+  },
+  {
+    n: 2,
+    label: 'Connect',
+    caption:
+      'The website, content, images and enquiries all read from that record — so they cannot drift apart.',
+  },
+  {
+    n: 3,
+    label: 'Suggest',
+    caption:
+      'A suggestion is proposed against the approved facts. The owner decides what is accepted.',
+  },
+  {
+    n: 4,
+    label: 'Publish',
+    caption:
+      'Accepted work becomes a draft. Draft and published stay separate until the owner presses publish.',
+  },
+  {
+    n: 5,
+    label: 'Enquiry',
+    caption:
+      'A visitor reads the published experience and sends an enquiry. It arrives as a lead — a click is not a lead.',
+  },
+];
+
+const figures = [
+  {
+    owner: { pose: 'reviewing', look: 'down', mood: 'focused' },
+    team: { pose: 'working', look: 'right', mood: 'focused' },
+    visitor: { pose: 'browsing', look: 'left', mood: 'neutral' },
+  },
+  {
+    owner: { pose: 'point', look: 'right', mood: 'pleased' },
+    team: { pose: 'idle', look: 'left', mood: 'pleased' },
+    visitor: { pose: 'browsing', look: 'left', mood: 'pleased' },
+  },
+  {
+    owner: { pose: 'reviewing', look: 'down', mood: 'thinking' },
+    team: { pose: 'working', look: 'right', mood: 'pleased' },
+    visitor: { pose: 'browsing', look: 'left', mood: 'neutral' },
+  },
+  {
+    owner: { pose: 'press', look: 'right', mood: 'focused' },
+    team: { pose: 'idle', look: 'right', mood: 'pleased' },
+    visitor: { pose: 'discovering', look: 'left', mood: 'neutral' },
+  },
+  {
+    owner: { pose: 'approving', look: 'right', mood: 'pleased' },
+    team: { pose: 'idle', look: 'right', mood: 'pleased' },
+    visitor: { pose: 'enquiry', look: 'left', mood: 'pleased' },
+  },
+];
+---
+
+<section class="hero" aria-labelledby="hero-title" role="main">
+  <div class="shell hero-grid">
+    <!-- Left column: text content -->
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow"><span class="eyebrow__index">Sparovia</span> The living business</p>
+      <h1 id="hero-title" class="display hero-title">
+        Your business,<br /><em>understood once.</em><br />Used everywhere.
+      </h1>
+      <p class="lede hero-lede">
+        One approved record of who you are, what you offer and how you sound — the
+        source for your website, content, images and enquiries.
+      </p>
+      <div class="btn-row hero-actions">
+        <a class="btn btn--primary" href="#story">
+          See how it works <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn--ghost" href="/pricing">See plans</a>
+      </div>
+    </div>
+
+    <!-- Right column: workshop scene with 5-stage auto-play -->
+    <div class="hero-scene" data-story-world>
+      <div class="hero-scene-inner">
+        <Workshop mode="hero" stage={1} owner={figures[0].owner as any} team={figures[0].team as any} visitor={figures[0].visitor as any} />
+      </div>
+
+      <p class="hero-caption is-revealed" data-caption aria-live="polite" aria-atomic="true">
+        {stages[0].caption}
+      </p>
+    </div>
+  </div>
+
+  
+</section>
+
+<script>
+  type Figure = { pose: string; look: string; mood: string };
+  type StageData = { n: number; caption: string; owner: Figure; team: Figure; visitor: Figure };
+
+  const stages: StageData[] = [
+    { n: 1, caption: 'The owner\'s notes, services and photographs become one approved record of the business.', owner: { pose: 'reviewing', look: 'down', mood: 'focused' }, team: { pose: 'working', look: 'right', mood: 'focused' }, visitor: { pose: 'browsing', look: 'left', mood: 'neutral' } },
+    { n: 2, caption: 'The website, content, images and enquiries all read from that record — so they cannot drift apart.', owner: { pose: 'point', look: 'right', mood: 'pleased' }, team: { pose: 'idle', look: 'left', mood: 'pleased' }, visitor: { pose: 'browsing', look: 'left', mood: 'neutral' } },
+    { n: 3, caption: 'A suggestion is proposed against the approved facts. The owner decides what is accepted.', owner: { pose: 'reviewing', look: 'down', mood: 'thinking' }, team: { pose: 'working', look: 'right', mood: 'pleased' }, visitor: { pose: 'browsing', look: 'left', mood: 'neutral' } },
+    { n: 4, caption: 'Accepted work becomes a draft. Draft and published stay separate until the owner presses publish.', owner: { pose: 'press', look: 'right', mood: 'focused' }, team: { pose: 'idle', look: 'right', mood: 'pleased' }, visitor: { pose: 'discovering', look: 'left', mood: 'neutral' } },
+    { n: 5, caption: 'A visitor reads the published experience and sends an enquiry. It arrives as a lead — a click is not a lead.', owner: { pose: 'approving', look: 'right', mood: 'pleased' }, team: { pose: 'idle', look: 'right', mood: 'pleased' }, visitor: { pose: 'enquiry', look: 'left', mood: 'pleased' } },
+  ];
+
+  const initHero = () => {
+    const root = document.querySelector<HTMLElement>('[data-story-world]');
+    if (!root) return;
+    const world = root.querySelector<HTMLElement>('[data-world]');
+    const caption = root.querySelector<HTMLElement>('[data-caption]');
+    if (!world || !caption) return;
+
+    const actors: Record<string, SVGElement | null> = {
+      owner: world?.querySelector<SVGElement>('[data-actor="owner"] .actor') ?? null,
+      team: world?.querySelector<SVGElement>('[data-actor="team"] .actor') ?? null,
+      visitor: world?.querySelector<SVGElement>('[data-actor="visitor"] .actor') ?? null,
+    };
+
+    const pose = (el: SVGElement | null, next: Figure) => {
+      if (!el) return;
+      Array.from(el.classList).forEach((c) => {
+        if (/^(pose|look|mood)-/.test(c)) el.classList.remove(c);
+      });
+      el.classList.add('pose-' + next.pose, 'look-' + next.look, 'mood-' + next.mood);
+    };
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = reduced ? 5 : 1;
+    let previousStage = current;
+    let timer: number | null = null;
+    let isFirstRender = true;
+
+    // Helper to split caption into words and animate
+    const setCaption = (text: string, animate: boolean) => {
+      if (!caption) return;
+      const words = text.split(' ');
+      caption.innerHTML = words
+        .map((w, i) => `<span class="caption-word" style="--word-index:${i}">${w}</span>`)
+        .join(' ');
+      if (animate && !reduced) {
+        caption.classList.remove('is-revealed');
+        void caption.offsetHeight;
+        caption.classList.add('is-revealed');
+      } else {
+        caption.classList.add('is-revealed');
+      }
+    };
+
+    const stopTimer = () => {
+      if (timer !== null) {
+        window.clearTimeout(timer);
+        timer = null;
+      }
+    };
+
+    const render = (n: number) => {
+      const stage = stages.find((s) => s.n === n);
+      if (!stage || !world) return;
+      const shouldAnimate = !isFirstRender && previousStage !== n;
+      previousStage = current;
+      current = n;
+      world.dataset.stage = String(n);
+      world.setAttribute('data-stage', String(n));
+      isFirstRender = false;
+      setCaption(stage.caption, shouldAnimate);
+      pose(actors.owner, stage.owner);
+      pose(actors.team, stage.team);
+      pose(actors.visitor, stage.visitor);
+    };
+
+    const schedule = () => {
+      stopTimer();
+      if (reduced) return;
+      if (current >= 5) {
+        // loop back to stage 1 for continuous auto-play
+        current = 0;
+      }
+      timer = window.setTimeout(() => {
+        render(current + 1);
+        schedule();
+      }, 3800);
+    };
+
+    // Auto-play starts on page load and loops continuously
+    if (!reduced) {
+      render(current);
+      schedule();
+    } else {
+      render(5);
+    }
+  };
+
+  document.addEventListener('astro:page-load', initHero);
+</script>
+
+<style>
+  .hero {
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: center;
+    padding-block: clamp(3rem, 1.8rem + 3vw, 5rem);
+  }
+
+  .hero-copy {
+    min-width: 0;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 0.8rem;
+  }
+
+  .hero-title {
+    max-width: 14ch;
+    font-size: clamp(2.3rem, 1.4rem + 3.6vw, 4.6rem);
+    text-wrap: balance;
+    margin-top: 0.9rem;
+  }
+
+  .hero-lede {
+    margin-top: 1.1rem;
+    max-width: 46ch;
+    font-size: var(--step-0);
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    margin-top: 1.35rem;
+  }
+
+  .hero-scene {
+    position: relative;
+    min-width: 0;
+  }
+
+  .hero-scene-inner {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-l);
+    background: var(--paper);
+    box-shadow: var(--shadow-lg);
+    aspect-ratio: 16 / 10;
+    min-height: 380px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .hero-scene-inner :global(.world) {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .hero-caption {
+    margin-top: 0.8rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--ink);
+    font-weight: 500;
+    max-width: 100%;
+    min-height: 2.8em;
+    padding: 0.5rem 0.8rem;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  .hero-caption .caption-word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(8px) rotateX(-10deg);
+    transform-origin: bottom center;
+    animation: none;
+  }
+
+
+
+  .hero-caption.is-revealed .caption-word {
+    animation: caption-word-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    animation-delay: calc(var(--word-index) * 0.04s);
+  }
+
+  @keyframes caption-word-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px) rotateX(-10deg);
+      filter: blur(2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) rotateX(0);
+      filter: blur(0);
+    }
+  }
+
+
+  .stage-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 38px;
+    padding: 0.4rem 0.75rem 0.4rem 0.45rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.18s var(--ease), color 0.18s var(--ease), border-color 0.18s var(--ease);
+  }
+
+  .stage-btn__n {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.9em;
+    height: 1.55em;
+    border-radius: 999px;
+    background: var(--mist);
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    transition: background 0.18s var(--ease), color 0.18s var(--ease);
+  }
+
+  .stage-btn:hover {
+    border-color: var(--ink-faint);
+    color: var(--ink);
+  }
+
+  .stage-btn[aria-pressed='true'] {
+    background: var(--cobalt);
+    border-color: var(--cobalt);
+    color: #fff;
+  }
+
+  .stage-btn[aria-pressed='true'] .stage-btn__n {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+
+  .play {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 38px;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 550;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .play:hover {
+    background: var(--mist);
+  }
+
+  .play__icon {
+    width: 0;
+    height: 0;
+    border-left: 7px solid currentColor;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+  }
+
+  .play[aria-pressed='true'] .play__icon {
+    width: 8px;
+    height: 10px;
+    border: 0;
+    border-left: 3px solid currentColor;
+    border-right: 3px solid currentColor;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .hero-copy {
+      text-align: center;
+    }
+    .hero-actions {
+      justify-content: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .world * {
+      animation: none !important;
+      transition-duration: 0.001ms !important;
+    }
+    .hero-caption,
+    .hero-caption .caption-word {
+      animation: none !important;
+      transition: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  }
+</style>

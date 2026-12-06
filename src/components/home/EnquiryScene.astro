@@ -1,0 +1,383 @@
+---
+import Character from '../ui/Character.astro';
+---
+<section class="section" id="enquiries" aria-labelledby="enquiry-title">
+  <div class="shell enquiry-grid">
+    <div class="enquiry-copy" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__index">07</span> Genuine enquiries</p>
+      <h2 id="enquiry-title" class="h2">An enquiry is a person.<br /><em>Not a click.</em></h2>
+      <p class="lede">
+        When someone fills in a form on your site, that is a person asking to hear
+        from you — and it becomes a real lead. A social click is not an enquiry.
+        Sparovia keeps that distinction intact.
+      </p>
+      <ul class="enquiry-points">
+        <li><span aria-hidden="true">✓</span> Website form submissions become website leads.</li>
+        <li><span aria-hidden="true">✓</span> Inbound WhatsApp where you have connected and verified it.</li>
+        <li><span aria-hidden="true">✕</span> Outbound messages and social clicks are not leads.</li>
+      </ul>
+      <p class="note">
+        Send the sample enquiry below to see the whole path. This page stores nothing.
+      </p>
+    </div>
+
+    <div class="enquiry-visual" data-enquiry-demo data-reveal style="--reveal-delay:120ms">
+      <div class="site-card">
+        <header class="site-card__head">
+          <span class="site-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="mono-label">Your business website</span>
+        </header>
+        <div class="site-card__body">
+          <p class="site-card__eyebrow">Contact</p>
+          <p class="site-card__title">Tell us about your project</p>
+          <div class="fake-field"><span>Name</span><span>Website visitor</span></div>
+          <div class="fake-field"><span>Message</span><span>Is the oak finish available?</span></div>
+          <button type="button" class="btn btn--primary btn--sm" data-enquiry-send>
+            Send sample enquiry
+          </button>
+          <p class="site-card__note">A sample form. Nothing leaves this page.</p>
+        </div>
+        <div class="site-card__character" data-enquiry-character>
+          <Character
+            role="visitor"
+            pose="enquiry"
+            width={146}
+            motion
+            label="Illustration: a website visitor submitting an enquiry from their phone."
+          />
+        </div>
+      </div>
+
+      <div class="arrow-flow" aria-hidden="true">
+        <span></span><span class="arrow-flow__label">Genuine form submission</span><span></span>
+      </div>
+
+      <div class="leads-card">
+        <header class="leads-card__head">
+          <span class="mono-label">Leads</span>
+          <span class="chip" data-leads-count>0 new</span>
+        </header>
+        <p class="leads-empty" data-leads-empty>
+          No enquiries yet. An outbound click would not appear here either.
+        </p>
+        <div class="lead" data-lead hidden>
+          <div class="lead__top">
+            <span class="lead__source">Website form</span>
+            <span class="chip chip--ok">New</span>
+          </div>
+          <p class="lead__subject">Is the oak finish available?</p>
+          <p class="lead__meta">1 genuine enquiry · sample record</p>
+        </div>
+        <button type="button" class="leads-reset" data-enquiry-reset hidden>Start again</button>
+      </div>
+      <p class="enquiry-status sr-only" data-enquiry-status role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .enquiry-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .enquiry-copy .h2 {
+    margin-top: 1.1rem;
+    max-width: 14ch;
+  }
+
+  .enquiry-copy .lede {
+    margin-top: 1.3rem;
+    font-size: var(--step-0);
+    max-width: 45ch;
+  }
+
+  .enquiry-points {
+    margin-top: 1.6rem;
+    display: grid;
+    gap: 0.5rem;
+    max-width: 46ch;
+  }
+
+  .enquiry-points li {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  .enquiry-points li span {
+    color: var(--cobalt);
+  }
+
+  .enquiry-points li:last-child span {
+    color: var(--ink-faint);
+  }
+
+  .enquiry-copy .note {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    max-width: 44ch;
+  }
+
+  .enquiry-visual {
+    display: grid;
+    gap: 0.6rem;
+    max-width: 460px;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .site-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+
+  .site-card__head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid var(--line);
+    background: var(--mist);
+  }
+
+  .site-card__dots {
+    display: flex;
+    gap: 4px;
+  }
+
+  .site-card__dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .site-card__body {
+    padding: 1.1rem 1.15rem 1rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .site-card__eyebrow {
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cobalt);
+  }
+
+  .site-card__title {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    line-height: 1.1;
+    margin-bottom: 0.3rem;
+  }
+
+  .fake-field {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    padding: 0.5rem 0.6rem;
+    font-size: 0.74rem;
+    color: var(--ink);
+    background: #fcfdff;
+  }
+
+  .fake-field span:first-child {
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    padding-top: 0.1rem;
+  }
+
+  .site-card__body .btn {
+    justify-self: start;
+    margin-top: 0.35rem;
+  }
+
+  .site-card__note {
+    font-size: 0.66rem;
+    color: var(--ink-faint);
+  }
+
+  .site-card__character {
+    position: absolute;
+    right: -0.75rem;
+    bottom: -1rem;
+    width: 148px;
+    filter: drop-shadow(0 12px 16px rgba(23, 32, 51, 0.12));
+  }
+
+  .arrow-flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.6rem;
+    padding-inline: 1.2rem;
+    color: var(--ink-faint);
+  }
+
+  .arrow-flow span:first-child,
+  .arrow-flow span:last-child {
+    height: 1px;
+    background: var(--line-strong);
+  }
+
+  .arrow-flow__label {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .leads-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: 0.85rem 1rem 1rem;
+  }
+
+  .leads-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .leads-empty {
+    font-size: 0.76rem;
+    color: var(--ink-faint);
+    padding-top: 0.7rem;
+    line-height: 1.5;
+  }
+
+  .lead {
+    margin-top: 0.7rem;
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--cobalt);
+    border-radius: var(--radius-s);
+    padding: 0.65rem 0.75rem;
+    animation: lead-in 0.35s var(--ease-out);
+  }
+
+  .lead__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .lead__source {
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+  }
+
+  .lead__subject {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 550;
+    color: var(--ink);
+  }
+
+  .lead__meta {
+    font-size: 0.68rem;
+    color: var(--ink-faint);
+    margin-top: 0.15rem;
+  }
+
+  .leads-reset {
+    margin-top: 0.75rem;
+    border: 0;
+    background: none;
+    padding: 0;
+    font-size: 0.7rem;
+    color: var(--cobalt);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  @keyframes lead-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .enquiry-grid {
+      grid-template-columns: 1fr;
+    }
+    .enquiry-copy .h2 {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 460px) {
+    .site-card__character {
+      width: 112px;
+    }
+    .site-card__body {
+      padding-right: 5.5rem;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-enquiry-demo]');
+  if (root) {
+    const send = root.querySelector<HTMLButtonElement>('[data-enquiry-send]');
+    const lead = root.querySelector<HTMLElement>('[data-lead]');
+    const empty = root.querySelector<HTMLElement>('[data-leads-empty]');
+    const count = root.querySelector<HTMLElement>('[data-leads-count]');
+    const reset = root.querySelector<HTMLButtonElement>('[data-enquiry-reset]');
+    const status = root.querySelector<HTMLElement>('[data-enquiry-status]');
+    const figure = root.querySelector<Element>('[data-enquiry-character] .character');
+
+    const react = () => {
+      if (!figure) return;
+      figure.classList.remove('is-reacting');
+      void figure.getBoundingClientRect();
+      figure.classList.add('is-reacting');
+      window.setTimeout(() => figure.classList.remove('is-reacting'), 900);
+    };
+
+    send?.addEventListener('click', () => {
+      if (lead) lead.hidden = false;
+      if (empty) empty.hidden = true;
+      if (count) count.textContent = '1 new';
+      if (reset) reset.hidden = false;
+      if (send) send.disabled = true;
+      if (status) status.textContent = 'Sample website enquiry added to the leads panel.';
+      react();
+    });
+
+    reset?.addEventListener('click', () => {
+      if (lead) lead.hidden = true;
+      if (empty) empty.hidden = false;
+      if (count) count.textContent = '0 new';
+      if (reset) reset.hidden = true;
+      if (send) send.disabled = false;
+      if (status) status.textContent = 'Sample enquiry cleared.';
+    });
+  }
+</script>

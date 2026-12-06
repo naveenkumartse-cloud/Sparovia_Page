@@ -1,0 +1,8 @@
+
+> sparovia-website@1.0.0 preview
+> astro preview --host 127.0.0.1 --port 4324
+
+Port 4324 is in use, trying another one...
+Port 4325 is in use, trying another one...
+[42m[1m astro [22m[49m [32mv6.4.8[39m [2mready in[22m 28 [2mms[22m
+[2m┃[22m Local    [36mhttp://127.0.0.1:4326/[39m

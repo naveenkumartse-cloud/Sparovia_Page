@@ -1,0 +1,3 @@
+# Sparovia official website
+User-agent: *
+Allow: /

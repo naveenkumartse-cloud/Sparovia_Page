@@ -1,0 +1,195 @@
+---
+const workflows = [
+  {
+    title: 'Website Project',
+    text: 'A structured business website built from supported sections, not arbitrary code.',
+    guard: 'Controlled structure',
+  },
+  {
+    title: 'Landing Page Project',
+    text: 'One focused page for a service, offer or campaign — same approved facts.',
+    guard: 'Same source of truth',
+  },
+  {
+    title: 'Visual Builder',
+    text: 'Governed components and layout rules keep every page coherent as it changes.',
+    guard: 'No broken layouts',
+  },
+  {
+    title: 'CMS',
+    text: 'Edit the fields your pages actually use, without touching code.',
+    guard: 'Only supported sections',
+  },
+  {
+    title: 'Image Studio',
+    text: 'Improve clarity, sharpness and scale. Originals are always kept separately.',
+    guard: 'Improve quality, not reality',
+  },
+  {
+    title: 'Contextual AI',
+    text: 'Wording suggestions grounded in your approved facts. Accept, edit or reject.',
+    guard: 'Suggestions, never facts',
+  },
+  {
+    title: 'Publishing',
+    text: 'Drafts stay private. Going live is a separate action you take.',
+    guard: 'Draft is not published',
+  },
+  {
+    title: 'Leads',
+    text: 'A real website enquiry becomes a lead, with nothing invented alongside it.',
+    guard: 'Clicks are not leads',
+  },
+];
+---
+<section class="section" id="workflows" aria-labelledby="workflows-title">
+  <div class="shell">
+    <div class="workflows-head" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="eyebrow__index">03</span> Connected workflows</p>
+        <h2 id="workflows-title" class="h2">One context.<br /><em>Connected, supported workflows.</em></h2>
+      </div>
+      <p class="lede">
+        Every supported workflow reads the same approved understanding of your
+        business. Change a fact once and it stops disagreeing with itself.
+      </p>
+    </div>
+
+    <div class="context-spine" data-reveal>
+      <span class="context-spine__core">
+        <span class="dot" aria-hidden="true"></span> Business Context
+      </span>
+      <span class="context-spine__line" aria-hidden="true"></span>
+      <span class="context-spine__label mono-label">Read by every workflow below</span>
+    </div>
+
+    <ol class="workflow-grid">
+      {workflows.map((item, i) => (
+        <li class="workflow" data-reveal style={`--reveal-delay:${(i % 4) * 60}ms`}>
+          <span class="workflow__index">{String(i + 1).padStart(2, '0')}</span>
+          <div class="workflow__body">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <p class="workflow__guard"><span aria-hidden="true">↳</span> {item.guard}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <p class="workflows-foot note" data-reveal>
+      One change to the record reaches every workflow that reads it. That is the
+      whole idea.
+    </p>
+  </div>
+</section>
+
+<style>
+  .workflows-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: 1.5rem clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+
+  .workflows-head .h2 {
+    margin-top: 1.1rem;
+    max-width: 17ch;
+  }
+
+  .workflows-head .lede {
+    padding-bottom: 0.5rem;
+  }
+
+  .context-spine {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .context-spine__core {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--cobalt);
+    white-space: nowrap;
+  }
+
+  .context-spine__core .dot {
+    background: var(--cobalt);
+  }
+
+  .context-spine__line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--cobalt), var(--line) 60%);
+  }
+
+  .context-spine__label {
+    white-space: nowrap;
+  }
+
+  .workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .workflow {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 0.9rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .workflow__index {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+    padding-top: 0.35rem;
+  }
+
+  .workflow h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .workflow p {
+    font-size: 0.87rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 44ch;
+  }
+
+  .workflow__guard {
+    margin-top: 0.55rem;
+    font-size: 0.72rem !important;
+    color: var(--cobalt) !important;
+    letter-spacing: 0.01em;
+  }
+
+  .workflows-foot {
+    margin-top: 1.6rem;
+    max-width: 76ch;
+  }
+
+  @media (max-width: 900px) {
+    .workflows-head {
+      grid-template-columns: 1fr;
+    }
+    .workflows-head .h2 {
+      max-width: none;
+    }
+    .workflow-grid {
+      grid-template-columns: 1fr;
+    }
+    .context-spine__label {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,546 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Character from '../components/ui/Character.astro';
+---
+<BaseLayout
+  title="Contact"
+  description="Start a conversation about Sparovia. Write your message here, then send it to us directly — nothing is submitted or stored by this website."
+  path="/contact"
+>
+  <section class="contact-hero">
+    <div class="shell contact-hero__grid">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__index">Contact</span> Start with your business</p>
+        <h1 class="display">Tell us what you're <em>trying to fix.</em></h1>
+        <p class="lede">
+          A fragmented website, inconsistent content, images that never get
+          revisited, or enquiries that disappear into an inbox. Start there — the
+          product conversation follows.
+        </p>
+      </div>
+      <div class="contact-aside">
+        <div class="contact-character">
+          <Character
+            role="visitor"
+            pose="enquiry"
+            width={168}
+            motion
+            label="Illustration: a visitor preparing to get in touch."
+          />
+        </div>
+        <div class="contact-status">
+          <span class="mono-label">How it works</span>
+          <p>Write your message, then send it to us directly. Nothing is submitted here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="shell contact-grid">
+      <div class="form-card">
+        <div class="form-card__head">
+          <h2 class="h3">Write your message</h2>
+          <span class="chip">Prepared on this page</span>
+        </div>
+        <p class="note form-intro">
+          We check the details and prepare your message so you can send it to us.
+          Nothing is submitted or stored by this page.
+        </p>
+        <noscript>
+          <p class="note note--box">
+            JavaScript is disabled, so the message cannot be prepared automatically.
+            Please write down your details and send them to us directly.
+          </p>
+        </noscript>
+
+        <form novalidate data-contact-form>
+          <div class="field">
+            <label for="name">Your name <span aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+            <p class="field-error" id="name-error" data-error-for="name" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="business">Business name</label>
+            <input id="business" name="business" type="text" autocomplete="organization" aria-describedby="business-error" />
+            <p class="field-error" id="business-error" data-error-for="business" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+            <p class="field-error" id="email-error" data-error-for="email" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="plan">What are you interested in?</label>
+            <select id="plan" name="plan">
+              <option value="general">A general conversation</option>
+              <option value="essential">Essential plan</option>
+              <option value="growth">Growth plan</option>
+              <option value="business-plus">Business Plus plan</option>
+              <option value="not-sure">Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">What would you like to discuss? <span aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="5" required aria-describedby="message-help message-error"></textarea>
+            <p class="field-hint" id="message-help">A sentence or two is enough. Please don't include sensitive information.</p>
+            <p class="field-error" id="message-error" data-error-for="message" hidden></p>
+          </div>
+
+          <button type="submit" class="btn btn--primary">Prepare message</button>
+          <p class="note form-foot">
+            No payment details, account credentials or personal documents are needed
+            to start a conversation.
+          </p>
+        </form>
+
+        <div class="result" data-contact-result hidden>
+          <div class="result__head">
+            <h3 class="h3">Your message is ready</h3>
+            <span class="chip chip--ok">Ready to send</span>
+          </div>
+          <p class="note">
+            Your message is ready. Copy it into your email, or download it as a text
+            file, and send it to us.
+          </p>
+          <label class="sr-only" for="message-output">Prepared message</label>
+          <textarea id="message-output" data-contact-output rows="10" readonly></textarea>
+          <div class="result__actions">
+            <button type="button" class="btn btn--primary btn--sm" data-copy>Copy message</button>
+            <a class="btn btn--ghost btn--sm" data-download download="sparovia-message.txt" href="#">Download .txt</a>
+            <button type="button" class="btn btn--ghost btn--sm" data-reset>Start over</button>
+          </div>
+          <p class="result__status" data-copy-status role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <aside class="contact-info">
+        <div class="info-block">
+          <h2 class="mono-label">What helps</h2>
+          <ul>
+            <li>What your business does, in one sentence.</li>
+            <li>Which parts of your digital presence feel inconsistent.</li>
+            <li>Whether you already have a website and a domain.</li>
+            <li>Any approved facts you would want reflected on the site.</li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h2 class="mono-label">What we won't do</h2>
+          <ul>
+            <li>Invent customer results or references.</li>
+            <li>Claim certifications, awards or partnerships.</li>
+            <li>Publish anything without your explicit approval.</li>
+          </ul>
+        </div>
+        <div class="info-block info-block--note">
+          <h2 class="mono-label">What happens next</h2>
+          <p>
+            Your message is prepared on your device so you can send it when you are
+            ready. It is not stored by this website, and no account is created.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-hero {
+    padding-block: clamp(2.5rem, 1.8rem + 3vw, 4.5rem) clamp(1.5rem, 3vw, 2.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contact-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+  }
+
+  .contact-hero h1 {
+    margin-top: 1.1rem;
+    max-width: 13ch;
+    font-size: clamp(2.5rem, 1.5rem + 4vw, 4.9rem);
+  }
+
+  .contact-hero .lede {
+    margin-top: 1.4rem;
+    font-size: var(--step-0);
+    max-width: 48ch;
+  }
+
+  .contact-aside {
+    position: relative;
+    display: grid;
+    justify-items: end;
+    gap: 0.5rem;
+  }
+
+  .contact-character {
+    width: 168px;
+    margin-right: 1rem;
+  }
+
+  .contact-status {
+    border: 1px solid var(--line);
+    background: var(--mist);
+    border-radius: var(--radius);
+    padding: 0.7rem 0.85rem;
+    max-width: 260px;
+  }
+
+  .contact-status p {
+    margin-top: 0.3rem;
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .form-card {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-l);
+    padding: clamp(1.2rem, 3vw, 2rem);
+    background: #fff;
+    box-shadow: var(--shadow-md);
+  }
+
+  .form-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .form-intro {
+    margin-top: 0.75rem;
+    max-width: 62ch;
+  }
+
+  form {
+    margin-top: 1.2rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .field label {
+    font-size: 0.78rem;
+    font-weight: 550;
+    color: var(--ink);
+  }
+
+  .field label span {
+    color: var(--cobalt);
+  }
+
+  input,
+  textarea,
+  select {
+    width: 100%;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-s);
+    background: #fcfdff;
+    padding: 0.6rem 0.7rem;
+    font-size: 0.88rem;
+    color: var(--ink);
+    transition: border-color 0.18s var(--ease), background 0.18s var(--ease);
+  }
+
+  input:hover,
+  textarea:hover,
+  select:hover {
+    border-color: var(--ink-faint);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.55;
+  }
+
+  input[aria-invalid='true'],
+  textarea[aria-invalid='true'] {
+    border-color: var(--danger);
+    background: #fffafa;
+  }
+
+  .field-hint {
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+  }
+
+  .field-error {
+    font-size: 0.72rem;
+    color: var(--danger);
+  }
+
+  .form-foot {
+    max-width: 60ch;
+  }
+
+  .result {
+    margin-top: 1.4rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .result[hidden] {
+    display: none;
+  }
+
+  .result__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .result .note {
+    margin-top: 0.5rem;
+    max-width: 62ch;
+  }
+
+  #message-output {
+    margin-top: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    line-height: 1.6;
+    background: var(--mist);
+    min-height: 200px;
+  }
+
+  .result__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+
+  .result__status {
+    margin-top: 0.6rem;
+    font-size: 0.76rem;
+    color: var(--success);
+    min-height: 1.3em;
+  }
+
+  .contact-info {
+    display: grid;
+    gap: 1.5rem;
+    padding-top: 0.4rem;
+  }
+
+  .info-block {
+    border-top: 1px solid var(--line-strong);
+    padding-top: 0.9rem;
+  }
+
+  .info-block h2 {
+    margin-bottom: 0.6rem;
+  }
+
+  .info-block ul {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .info-block li {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    padding-left: 0.9rem;
+    position: relative;
+  }
+
+  .info-block li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--cobalt);
+  }
+
+  .info-block--note {
+    background: var(--mist);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.9rem;
+  }
+
+  .info-block--note p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 900px) {
+    .contact-hero__grid,
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+    .contact-aside {
+      justify-items: start;
+      grid-template-columns: auto 1fr;
+      align-items: end;
+      gap: 1rem;
+    }
+    .contact-character {
+      margin-right: 0;
+      width: 128px;
+    }
+    .contact-hero h1 {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .contact-aside {
+      grid-template-columns: 1fr;
+    }
+    .contact-status {
+      max-width: none;
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const result = document.querySelector<HTMLElement>('[data-contact-result]');
+    const output = document.querySelector<HTMLTextAreaElement>('[data-contact-output]');
+    const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy]');
+    const download = document.querySelector<HTMLAnchorElement>('[data-download]');
+    const reset = document.querySelector<HTMLButtonElement>('[data-reset]');
+    const status = document.querySelector<HTMLElement>('[data-copy-status]');
+
+    const field = (id: string) => form.querySelector<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(`#${id}`);
+
+    const showError = (id: string, message: string) => {
+      const input = field(id);
+      const error = form.querySelector<HTMLElement>(`[data-error-for="${id}"]`);
+      if (input) input.setAttribute('aria-invalid', 'true');
+      if (error) {
+        error.textContent = message;
+        error.hidden = false;
+      }
+    };
+
+    const clearErrors = () => {
+      form.querySelectorAll<HTMLElement>('[data-error-for]').forEach((el) => {
+        el.hidden = true;
+        el.textContent = '';
+      });
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    };
+
+    const planSelect = form.querySelector<HTMLSelectElement>('#plan');
+    const params = new URLSearchParams(window.location.search);
+    const plan = params.get('plan');
+    if (plan && planSelect && Array.from(planSelect.options).some((o) => o.value === plan)) {
+      planSelect.value = plan;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      clearErrors();
+      if (status) status.textContent = '';
+
+      const name = field('name')?.value.trim() ?? '';
+      const business = field('business')?.value.trim() ?? '';
+      const email = field('email')?.value.trim() ?? '';
+      const message = field('message')?.value.trim() ?? '';
+      const planValue = planSelect?.value ?? 'general';
+      const planLabel = planSelect?.selectedOptions[0]?.textContent ?? 'A general conversation';
+
+      let firstInvalid: HTMLElement | null = null;
+      if (name.length < 2) {
+        showError('name', 'Please enter your name (at least 2 characters).');
+        firstInvalid = firstInvalid ?? field('name');
+      }
+      if (business.length > 0 && business.length < 2) {
+        showError('business', 'That business name looks too short.');
+        firstInvalid = firstInvalid ?? field('business');
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        showError('email', 'Please enter a valid email address.');
+        firstInvalid = firstInvalid ?? field('email');
+      }
+      if (message.length < 10) {
+        showError('message', 'Please add a little more detail (at least 10 characters).');
+        firstInvalid = firstInvalid ?? field('message');
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      const body = [
+        'Sparovia — website message',
+        '',
+        `Name: ${name}`,
+        `Business: ${business || 'Not provided'}`,
+        `Email: ${email}`,
+        `Interest: ${planLabel} (${planValue})`,
+        '',
+        'Message:',
+        message,
+        '',
+        '---',
+        'Prepared locally on the Sparovia website. Nothing was sent automatically.',
+      ].join('\n');
+
+      if (output) output.value = body;
+      if (result) {
+        result.hidden = false;
+        result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      const blob = new Blob([body], { type: 'text/plain;charset=utf-8' });
+      if (download) {
+        download.href = URL.createObjectURL(blob);
+        download.setAttribute('download', `sparovia-message-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'draft'}.txt`);
+      }
+      if (status) status.textContent = 'Message prepared. Send it to us when you are ready.';
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      if (!output) return;
+      try {
+        await navigator.clipboard.writeText(output.value);
+        if (status) status.textContent = 'Copied. Paste it into your own email client.';
+      } catch {
+        output.select();
+        if (status) status.textContent = 'Select the text above and copy it manually.';
+      }
+    });
+
+    reset?.addEventListener('click', () => {
+      form.reset();
+      clearErrors();
+      if (result) result.hidden = true;
+      if (status) status.textContent = '';
+      field('name')?.focus();
+    });
+  }
+</script>

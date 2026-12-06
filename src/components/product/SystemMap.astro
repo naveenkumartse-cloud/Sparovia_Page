@@ -1,0 +1,221 @@
+---
+/**
+ * The platform at a glance: one approved record, the areas that read it,
+ * and the decisions that keep a person in control. A blueprint, not a screenshot.
+ */
+const phases = [
+  {
+    label: 'Establish',
+    items: ['Business Context', 'Workspace', 'Projects'],
+    note: 'Reviewed by you',
+  },
+  {
+    label: 'Build',
+    items: ['Website Project', 'Landing Page Project', 'Visual Builder', 'Component Library', 'CMS', 'Image Studio'],
+    note: 'Governed structure',
+  },
+  {
+    label: 'Ship',
+    items: ['Publishing', 'Leads', 'Command Center'],
+    note: 'You press publish',
+  },
+];
+---
+<div class="system-map" role="img" aria-label="Platform map: an approved Business Context feeds Website and Landing Page projects, the Visual Builder, Component Library, CMS and Image Studio; publishing, leads and the Command Center follow.">
+  <div class="system-map__head">
+    <span class="mono-label">The platform</span>
+    <span class="system-map__chip">Business Context First</span>
+  </div>
+
+  <ol class="phases">
+    {phases.map((phase, i) => (
+      <li class="phase">
+        <span class="phase__rail" aria-hidden="true"><i></i></span>
+        <div class="phase__body">
+          <div class="phase__top">
+            <span class="phase__label">{phase.label}</span>
+            <span class="phase__note">{phase.note}</span>
+          </div>
+          <ul class="phase__items">
+            {phase.items.map((item) => (
+              <li class:list={['phase__item', i === 2 && 'phase__item--ship']}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <div class="gate">
+    <span class="gate__line" aria-hidden="true"></span>
+    <span class="gate__label">
+      <span class="gate__dot" aria-hidden="true"></span>
+      Human decision
+    </span>
+  </div>
+
+  <p class="system-map__foot">
+    Approved facts flow down the map. A suggestion, a draft and a published page are
+    three different states.
+  </p>
+</div>
+
+<style>
+  .system-map {
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-md);
+    padding: clamp(1rem, 1.4vw, 1.35rem);
+  }
+
+  .system-map__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .system-map__chip {
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    color: var(--cobalt);
+    background: var(--cobalt-tint);
+    border: 1px solid rgba(49, 95, 234, 0.2);
+    border-radius: 999px;
+    padding: 0.14rem 0.45rem;
+    white-space: nowrap;
+  }
+
+  .phases {
+    display: grid;
+    gap: 0;
+    padding-top: 0.35rem;
+  }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .phase__rail {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    padding-top: 0.55rem;
+  }
+
+  .phase__rail::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .phase__rail i {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--cobalt);
+    box-shadow: 0 0 0 3px #fff;
+  }
+
+  .phase__body {
+    padding: 0.45rem 0 0.65rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .phase:last-child .phase__body {
+    border-bottom: 0;
+  }
+
+  .phase__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .phase__label {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+
+  .phase__note {
+    font-size: 0.58rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+
+  .phase__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.45rem;
+  }
+
+  .phase__item {
+    font-size: 0.66rem;
+    color: var(--ink-soft);
+    background: #f8fafd;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0.18rem 0.42rem;
+  }
+
+  .phase__item--ship {
+    background: var(--cobalt-tint);
+    border-color: rgba(49, 95, 234, 0.22);
+    color: var(--cobalt);
+  }
+
+  .gate {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.2rem 0 0 18px;
+    padding-left: 0.6rem;
+  }
+
+  .gate__line {
+    flex: 0 0 42px;
+    height: 1px;
+    background: repeating-linear-gradient(to right, var(--line-strong) 0 4px, transparent 4px 8px);
+  }
+
+  .gate__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--success);
+    white-space: nowrap;
+  }
+
+  .gate__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .system-map__foot {
+    margin-top: 0.7rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.64rem;
+    line-height: 1.5;
+    color: var(--ink-faint);
+  }
+</style>

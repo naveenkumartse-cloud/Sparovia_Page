@@ -1,0 +1,752 @@
+---
+type Movement = {
+  title: string;
+  text: string;
+  scene: string;
+};
+
+const movements: Movement[] = [
+  {
+    title: 'Fragmented Information',
+    text: 'Your business identity scattered across documents, cards, folders and inboxes — each fragment true on its own, yet none tell the full story of your business. Every tool asks you to explain yourself again.',
+    scene: 'The workshop, before',
+  },
+  {
+    title: 'Structured Business Context',
+    text: 'You review your facts once — name, services, area, tone, and the photographs you actually own. They become a single Business Context, the only version that counts for everything downstream. Approved, not assumed.',
+    scene: 'Context, approved',
+  },
+  {
+    title: 'Connected Workflows',
+    text: 'The website, content, images and enquiries all read from that shared record — so they cannot drift apart, shift out of sync, or confuse the customer. One source of truth, many surfaces.',
+    scene: 'One source, many surfaces',
+  },
+  {
+    title: 'Human Review and Control',
+    text: 'AI proposes wording and layout against the approved facts. It never edits the public site. Accepting a suggestion produces a draft that you control — the final decision remains human. Assistance with restraint.',
+    scene: 'A suggestion, reviewed',
+  },
+  {
+    title: 'A Composed Experience',
+    text: 'The visitor reads the live experience, understands the offer and sends a real enquiry. It arrives as a lead with a name and a question — not a click, but a real business opportunity. The loop closes.',
+    scene: 'An enquiry, received',
+  },
+];
+---
+
+<section class="story stage" data-story-stage aria-labelledby="story-title">
+  <div class="shell story-grid">
+    <div class="story-visual">
+      <div class="scene3d" data-scene="1">
+        <div class="scene3d__stage">
+          <div class="scene3d__floor"></div>
+          <div class="scene3d__glow"></div>
+
+          <div class="scene3d__fragments">
+            <div class="frag frag--1">Identity</div>
+            <div class="frag frag--2">Services</div>
+            <div class="frag frag--3">Contact</div>
+            <div class="frag frag--4">Media</div>
+            <div class="frag frag--5">Enquiries</div>
+          </div>
+
+          <div class="scene3d__record">
+            <div class="record__card">
+              <span class="record__label">BUSINESS CONTEXT</span>
+              <span class="record__title">One approved record</span>
+              <span class="record__stamp">Approved</span>
+            </div>
+          </div>
+
+          <div class="scene3d__workflows">
+            <div class="wf wf--site">Website</div>
+            <div class="wf wf--content">Content</div>
+            <div class="wf wf--media">Media</div>
+            <div class="wf wf--enquiry">Enquiry</div>
+          </div>
+
+          <div class="scene3d__gate">
+            <span class="gate__label">PUBLISH</span>
+            <span class="gate__state">Draft → Live</span>
+          </div>
+
+          <div class="scene3d__website">
+            <div class="website__bar"></div>
+            <div class="website__hero"></div>
+            <div class="website__line"></div>
+            <div class="website__line website__line--short"></div>
+            <div class="website__cta"></div>
+          </div>
+
+          <div class="scene3d__enquiry"></div>
+          <div class="scene3d__link scene3d__link--a"></div>
+          <div class="scene3d__link scene3d__link--b"></div>
+          <div class="scene3d__link scene3d__link--c"></div>
+        </div>
+      </div>
+      <p class="story-note">
+        Five fragments, one record. The composition assembles as you read.
+      </p>
+    </div>
+
+    <div class="story-copy">
+      <p class="eyebrow"><span class="eyebrow__index">The whole idea</span> In five movements</p>
+      <h2 id="story-title" class="h2">From notes in five places to a business a customer can act on.</h2>
+
+      <ol class="movements" aria-label="The five movements">
+        {
+          movements.map((m, i) => (
+            <li
+              class:list={['movement', i === 0 && 'is-active']}
+              data-movement={i + 1}
+            >
+              <span class="movement__index" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div class="movement__body">
+                <h3 class="movement__title">{m.title}</h3>
+                <p class="movement__text">{m.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="story-close">
+        That is the whole product: one record, used honestly everywhere.
+        <a href="/product">See the platform in detail <span aria-hidden="true">→</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const initStory = () => {
+    const section = document.querySelector<HTMLElement>('[data-story-stage]');
+    if (!section) return;
+    const scene = section.querySelector<HTMLElement>('[data-scene]');
+    const steps = Array.from(section.querySelectorAll<HTMLElement>('[data-movement]'));
+
+    // Slow reveal on enter
+    if ('IntersectionObserver' in window) {
+      const revealIo = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              section.classList.add('is-revealed');
+            }
+          }
+        },
+        { threshold: 0.15 }
+      );
+      revealIo.observe(section);
+    } else {
+      section.classList.add('is-revealed');
+    }
+
+    let active = 0;
+
+    const apply = (n: number) => {
+      if (!scene || active === n) return;
+      active = n;
+      scene.dataset.scene = String(n);
+      steps.forEach((el, i) => el.classList.toggle('is-active', i === n - 1));
+    };
+
+    let queued = false;
+    const measure = () => {
+      queued = false;
+      const line = window.innerHeight * 0.52;
+      let n = 1;
+      for (const step of steps) {
+        if (step.getBoundingClientRect().top < line) {
+          n = Number(step.dataset.movement);
+        }
+      }
+      apply(n);
+    };
+    const schedule = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(measure);
+    };
+
+    measure();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+
+    section.addEventListener('click', (event) => {
+      const step = (event.target as HTMLElement).closest<HTMLElement>('[data-movement]');
+      if (step) apply(Number(step.dataset.movement));
+    });
+  };
+
+  document.addEventListener('astro:page-load', initStory);
+</script>
+
+<style>
+  .story {
+    background: var(--stage);
+    color: var(--stage-ink);
+    padding-block: var(--section-y);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .story.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: clamp(1.75rem, 3.5vw, 3.5rem);
+    align-items: start;
+  }
+
+  .story-visual {
+    position: sticky;
+    top: calc(50dvh - 280px);
+  }
+
+  /* ---------- 3D scene ---------- */
+  .scene3d {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    perspective: 1100px;
+    perspective-origin: 50% 45%;
+    background: radial-gradient(120% 90% at 50% 30%, #1a2f55 0%, #0a1526 75%);
+    border-radius: var(--radius-l);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    transform-style: preserve-3d;
+  }
+
+  .scene3d__stage {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(14deg) rotateY(-18deg);
+    transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .scene3d__floor {
+    position: absolute;
+    left: 50%;
+    top: 78%;
+    width: 78%;
+    height: 18%;
+    transform: translateX(-50%) rotateX(72deg) translateZ(-40px);
+    transform-origin: 50% 50%;
+    background: linear-gradient(180deg, rgba(125,162,255,0.18), rgba(125,162,255,0.04));
+    border: 1px solid rgba(125,162,255,0.25);
+    border-radius: 12px;
+    box-shadow: 0 0 60px rgba(125,162,255,0.15);
+  }
+
+  .scene3d__glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 60%;
+    height: 60%;
+    transform: translate(-50%, -50%) translateZ(-120px);
+    background: radial-gradient(circle, rgba(125,162,255,0.35) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* fragments: scattered in 3D space */
+  .scene3d__fragments {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+
+  .frag {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 96px;
+    height: 52px;
+    margin: -26px 0 0 -48px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #cfe0ff;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+    border: 1px solid rgba(125,162,255,0.4);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.8s var(--ease);
+    will-change: transform;
+  }
+
+  .frag--1 { transform: translate3d(-170px, -110px, 60px) rotateX(8deg) rotateY(-14deg) rotateZ(-6deg); }
+  .frag--2 { transform: translate3d(150px, -90px, 30px) rotateX(-6deg) rotateY(12deg) rotateZ(4deg); }
+  .frag--3 { transform: translate3d(-120px, 60px, -20px) rotateX(10deg) rotateY(8deg) rotateZ(-3deg); }
+  .frag--4 { transform: translate3d(160px, 70px, -40px) rotateX(-8deg) rotateY(-10deg) rotateZ(5deg); }
+  .frag--5 { transform: translate3d(10px, -30px, 90px) rotateX(4deg) rotateY(4deg) rotateZ(0deg); opacity: 0.7; }
+
+  /* record: hidden initially, assembles in stage 2 */
+  .scene3d__record {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%) translateZ(20px) scale(0.6);
+    transform-style: preserve-3d;
+    opacity: 0;
+    transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.8s var(--ease);
+  }
+
+  .record__card {
+    width: 200px;
+    padding: 16px 18px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.18), rgba(255,255,255,0.06));
+    border: 1px solid rgba(125,162,255,0.6);
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.45), 0 0 0 1px rgba(125,162,255,0.2), inset 0 1px 0 rgba(255,255,255,0.2);
+    transform-style: preserve-3d;
+    text-align: center;
+  }
+
+  .record__label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    color: #8fb0ff;
+    margin-bottom: 6px;
+  }
+
+  .record__title {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #eaf0ff;
+    margin-bottom: 8px;
+  }
+
+  .record__stamp {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(21,128,61,0.25);
+    border: 1px solid rgba(143,224,176,0.6);
+    color: #8fe0b0;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.8s var(--ease), transform 0.8s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  /* workflows: hidden, appear in stage 3 */
+  .scene3d__workflows {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    opacity: 0;
+    transition: opacity 0.8s var(--ease);
+    pointer-events: none;
+  }
+
+  .wf {
+    position: absolute;
+    width: 78px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #cfe0ff;
+    background: linear-gradient(135deg, rgba(49,95,234,0.35), rgba(49,95,234,0.12));
+    border: 1px solid rgba(125,162,255,0.5);
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.8s var(--ease);
+  }
+
+  .wf--site { top: 18%; left: 78%; transform: translateZ(40px) rotateY(-22deg); }
+  .wf--content { top: 34%; left: 82%; transform: translateZ(20px) rotateY(-18deg); }
+  .wf--media { top: 52%; left: 76%; transform: translateZ(0px) rotateY(-14deg); }
+  .wf--enquiry { top: 70%; left: 80%; transform: translateZ(-20px) rotateY(-10deg); }
+
+  /* gate: publish */
+  .scene3d__gate {
+    position: absolute;
+    right: 6%;
+    top: 44%;
+    width: 92px;
+    padding: 10px 8px;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
+    border: 1px solid rgba(240,180,106,0.6);
+    border-radius: 8px;
+    transform: translateZ(60px) rotateY(-28deg);
+    transform-style: preserve-3d;
+    opacity: 0;
+    transition: opacity 0.8s var(--ease), transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+
+  .gate__label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    color: #f0b46a;
+    margin-bottom: 4px;
+  }
+
+  .gate__state {
+    display: block;
+    font-size: 0.62rem;
+    color: #d4c4a0;
+  }
+
+  /* published website icon (stage 5 only) */
+  .scene3d__website {
+    position: absolute;
+    right: 12%;
+    top: 44%;
+    width: 72px;
+    height: 44px;
+    background: linear-gradient(135deg, #1a2f55 0%, #0d1a2e 100%);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    opacity: 0;
+    transform: translateZ(-80px) scale(0.3);
+    transition: opacity 0.8s var(--ease), transform 1.2s cubic-bezier(0.22, 0.61, 0.36, 1);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .website__bar {
+    position: absolute;
+    left: 50%;
+    top: 6px;
+    width: 40px;
+    height: 4px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 2px;
+    margin-left: -20px;
+  }
+
+  .website__hero {
+    position: absolute;
+    left: 6px;
+    top: 12px;
+    width: 8px;
+    height: 20px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 2px;
+  }
+
+  .website__line {
+    position: absolute;
+    left: 6px;
+    top: 30px;
+    width: 52px;
+    height: 2px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 2px;
+  }
+
+  .website__line--short {
+    left: 68px;
+    width: 20px;
+  }
+
+  .website__cta {
+    position: absolute;
+    left: 6px;
+    top: 38px;
+    width: 8px;
+    height: 8px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 50%;
+  }
+
+  /* Stage 5: website appears */
+  .scene3d[data-scene='5'] .scene3d__website {
+    opacity: 1;
+    transform: translateZ(20px) scale(1);
+  }
+
+  /* Slow motion: all transitions stretched */
+  @media (prefers-reduced-motion: reduce) {
+    .scene3d__website,
+    .frag,
+    .scene3d__record,
+    .scene3d__workflows,
+    .scene3d__gate,
+    .scene3d__enquiry,
+    .scene3d__link {
+      transition: none;
+      animation: none;
+    }
+  }
+
+  .scene3d__website * {
+    transition: none !important;
+  }
+
+  /* enquiry particle */
+  .scene3d__enquiry {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #7da2ff 60%, transparent 100%);
+    box-shadow: 0 0 18px rgba(125,162,255,0.9);
+    opacity: 0;
+    transform: translate3d(0,0,0);
+    transition: opacity 0.8s var(--ease);
+  }
+
+  /* 3D link lines */
+  .scene3d__link {
+    position: absolute;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(125,162,255,0.0), rgba(125,162,255,0.7), rgba(125,162,255,0.0));
+    transform-origin: 0 50%;
+    opacity: 0;
+    transition: opacity 0.8s var(--ease);
+  }
+
+  .scene3d__link--a { top: 50%; left: 50%; width: 160px; transform: rotateZ(-20deg) translateZ(10px); }
+  .scene3d__link--b { top: 56%; left: 50%; width: 180px; transform: rotateZ(8deg) translateZ(0px); }
+  .scene3d__link--c { top: 44%; left: 50%; width: 150px; transform: rotateZ(-34deg) translateZ(20px); }
+
+  /* ---------- movement states ---------- */
+
+  /* Stage 1: fragments scattered */
+  .scene3d[data-scene='1'] .frag { opacity: 1; }
+  .scene3d[data-scene='1'] .scene3d__record { opacity: 0; transform: translate(-50%, -50%) translateZ(20px) scale(0.4); }
+  .scene3d[data-scene='1'] .scene3d__workflows { opacity: 0; }
+  .scene3d[data-scene='1'] .scene3d__gate { opacity: 0; }
+  .scene3d[data-scene='1'] .scene3d__link { opacity: 0; }
+
+  /* Stage 2: fragments converge into record */
+  .scene3d[data-scene='2'] .frag--1 { transform: translate3d(-40px, -30px, 10px) rotateX(0) rotateY(0) rotateZ(0) scale(0.7); opacity: 0.35; }
+  .scene3d[data-scene='2'] .frag--2 { transform: translate3d(40px, -20px, 10px) rotateX(0) rotateY(0) rotateZ(0) scale(0.7); opacity: 0.35; }
+  .scene3d[data-scene='2'] .frag--3 { transform: translate3d(-30px, 30px, 10px) rotateX(0) rotateY(0) rotateZ(0) scale(0.7); opacity: 0.35; }
+  .scene3d[data-scene='2'] .frag--4 { transform: translate3d(30px, 20px, 10px) rotateX(0) rotateY(0) rotateZ(0) scale(0.7); opacity: 0.35; }
+  .scene3d[data-scene='2'] .frag--5 { transform: translate3d(0px, 0px, 10px) rotateX(0) rotateY(0) rotateZ(0) scale(0.7); opacity: 0.35; }
+  .scene3d[data-scene='2'] .scene3d__record { opacity: 1; transform: translate(-50%, -50%) translateZ(30px) scale(1); }
+  .scene3d[data-scene='2'] .record__stamp { opacity: 1; transform: scale(1);     transition-delay: 0.8s; }
+  .scene3d[data-scene='2'] .scene3d__workflows { opacity: 0; }
+  .scene3d[data-scene='2'] .scene3d__gate { opacity: 0; }
+  .scene3d[data-scene='2'] .scene3d__link { opacity: 0; }
+
+  /* Stage 3: connected workflows */
+  .scene3d[data-scene='3'] .frag { opacity: 0.15; transform: translate3d(0,0,-80px) scale(0.5); }
+  .scene3d[data-scene='3'] .scene3d__record { opacity: 1; transform: translate(-50%, -50%) translateZ(20px) scale(0.95); }
+  .scene3d[data-scene='3'] .scene3d__workflows { opacity: 1; }
+  .scene3d[data-scene='3'] .scene3d__link { opacity: 1; }
+  .scene3d[data-scene='3'] .scene3d__gate { opacity: 0; }
+
+  /* Stage 4: publish gate */
+  .scene3d[data-scene='4'] .frag { opacity: 0.1; transform: translate3d(0,0,-100px) scale(0.4); }
+  .scene3d[data-scene='4'] .scene3d__record { opacity: 1; transform: translate(-50%, -50%) translateZ(10px) scale(0.9); }
+  .scene3d[data-scene='4'] .scene3d__workflows { opacity: 0.6; }
+  .scene3d[data-scene='4'] .scene3d__link { opacity: 0.4; }
+  .scene3d[data-scene='4'] .scene3d__gate { opacity: 1; transform: translateZ(70px) rotateY(-24deg) scale(1.05); }
+
+  /* Stage 5: enquiry travels */
+  .scene3d[data-scene='5'] .frag { opacity: 0.08; transform: translate3d(0,0,-120px) scale(0.3); }
+  .scene3d[data-scene='5'] .scene3d__record { opacity: 0.85; transform: translate(-50%, -50%) translateZ(0px) scale(0.85); }
+  .scene3d[data-scene='5'] .scene3d__workflows { opacity: 0.9; }
+  .scene3d[data-scene='5'] .scene3d__gate { opacity: 0.7; }
+  .scene3d[data-scene='5'] .scene3d__link { opacity: 0.5; }
+  .scene3d[data-scene='5'] .scene3d__enquiry {
+    opacity: 1;
+    animation: enquiry-travel-3d 3.6s 0.6s cubic-bezier(0.33, 0, 0.2, 1) both;
+  }
+
+  @keyframes enquiry-travel-3d {
+    0% { opacity: 0; transform: translate3d(80px, 60px, 60px); }
+    16% { opacity: 1; }
+    100% { opacity: 1; transform: translate3d(-120px, -40px, 20px); }
+  }
+
+  .story-copy {
+    min-width: 0;
+  }
+
+  .story .h2 {
+    margin-top: 0.7rem;
+    max-width: 24ch;
+    font-size: clamp(1.85rem, 1.2rem + 1.8vw, 2.6rem);
+    color: var(--stage-ink);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .movements {
+    margin-top: 1.6rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .movement {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1rem 0 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    opacity: 0.55;
+    transition: opacity 0.9s var(--ease), transform 0.3s var(--ease);
+    border-radius: var(--radius-s);
+  }
+
+  .movement.is-active {
+    opacity: 1;
+    transform: translateX(4px);
+    background: rgba(125, 162, 255, 0.04);
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+  }
+
+  .movement__index {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: #8fb0ff;
+    padding-top: 0.25rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .movement__title {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--stage-ink);
+    line-height: 1.2;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .movement.is-active .movement__title {
+    clip-path: inset(0 0% 0 0);
+  }
+
+  .movement__text {
+    margin-top: 0.3rem;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: #c3cfe6;
+    max-width: 48ch;
+    letter-spacing: -0.005em;
+    font-weight: 400;
+    opacity: 0.6;
+    transform: translateY(4px);
+    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+  }
+
+  .movement.is-active .movement__text {
+    opacity: 1;
+    transform: translateY(0);
+    color: #eaf0ff;
+  }
+
+  .movement.is-active .movement__text {
+    color: #eaf0ff;
+  }
+
+  .story-close {
+    margin-top: 1.5rem;
+    font-size: 0.88rem;
+    color: #a8b7d4;
+    line-height: 1.5;
+  }
+
+  .story-close a {
+    display: inline-flex;
+    gap: 0.35rem;
+    margin-top: 0.4rem;
+    color: #a9c0ff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(169, 192, 255, 0.4);
+  }
+
+  .story-close a:hover {
+    color: #fff;
+    border-bottom-color: #fff;
+  }
+
+  .story-note {
+    margin-top: 0.75rem;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: #8fa3c4;
+    max-width: 52ch;
+    letter-spacing: -0.005em;
+  }
+
+  @media (max-width: 900px) {
+    .story-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .story-visual {
+      position: sticky;
+      top: calc(var(--header-h) + 6px);
+      z-index: 2;
+      padding-bottom: 0.5rem;
+      background: linear-gradient(180deg, var(--stage) 82%, rgba(8, 21, 45, 0));
+    }
+
+    .story-note {
+      display: none;
+    }
+
+    .story .h2 {
+      font-size: clamp(1.7rem, 1.1rem + 3vw, 2.3rem);
+    }
+
+    .movement {
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 0.6rem;
+      padding-block: 0.85rem;
+    }
+
+    .movement__text {
+      font-size: 0.8rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .movement,
+    .frag,
+    .scene3d__record,
+    .scene3d__workflows,
+    .scene3d__gate,
+    .scene3d__enquiry,
+    .scene3d__link,
+    .movement__title,
+    .movement__text {
+      transition: none;
+      animation: none;
+      opacity: 1 !important;
+      transform: none !important;
+      clip-path: none !important;
+    }
+  }
+</style>

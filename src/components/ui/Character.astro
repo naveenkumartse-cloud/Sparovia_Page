@@ -1,0 +1,46 @@
+---
+/**
+ * Character is the compact API used by the illustrated sections and the cast
+ * list. It renders the shared Actor rig, so every figure on the site is built
+ * the same way and reads as one world.
+ */
+import Actor from './Actor.astro';
+
+interface Props {
+  role: 'owner' | 'team' | 'visitor';
+  pose?: 'idle' | 'point' | 'working' | 'reviewing' | 'approving' | 'discovering' | 'browsing' | 'enquiry' | 'reach' | 'press' | 'walk';
+  gaze?: 'front' | 'left' | 'right' | 'down' | 'up';
+  mood?: 'neutral' | 'focused' | 'pleased' | 'thinking';
+  motion?: boolean;
+  label?: string;
+  width?: number;
+  class?: string;
+}
+
+const {
+  role,
+  pose = 'idle',
+  gaze = 'front',
+  mood = 'neutral',
+  motion = false,
+  label,
+  width = 200,
+  class: className = '',
+} = Astro.props;
+---
+
+<span class:list={['character', className]}>
+  <Actor role={role} pose={pose} look={gaze} mood={mood} motion={motion} label={label} width={width} />
+</span>
+
+<style>
+  .character {
+    display: block;
+    line-height: 0;
+  }
+
+  .character :global(.actor) {
+    width: 100%;
+    height: auto;
+  }
+</style>

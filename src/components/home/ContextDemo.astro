@@ -1,0 +1,428 @@
+---
+import Character from '../ui/Character.astro';
+
+const fragments = [
+  { source: 'A notes app', value: '“We’re a small joinery studio — kitchens, fitted wardrobes, stair work.”' },
+  { source: 'An old website', value: '“Serving homeowners across the district since 2016.”' },
+  { source: 'A phone contact', value: 'One number, two different email addresses.' },
+  { source: 'A photo folder', value: 'Project photographs, plus three edited copies of each.' },
+  { source: 'An enquiry email', value: '“Can you quote for a wardrobe?” — no record of the outcome.' },
+];
+
+const fields = [
+  { label: 'Business name', value: 'As you write it' },
+  { label: 'Business type', value: 'Joinery studio' },
+  { label: 'Services', value: 'Kitchens · Fitted wardrobes · Stair work' },
+  { label: 'Service area', value: 'As you define it' },
+  { label: 'Description', value: 'One approved description, ready to reuse' },
+  { label: 'Claims', value: 'Only what you can support' },
+];
+---
+<section class="section section--mist" id="business-context" aria-labelledby="context-demo-title">
+  <div class="shell">
+    <div class="context-head" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__index">02</span> Business Context</p>
+      <h2 id="context-demo-title" class="h2">One reviewed understanding.<br /><em>Not five versions of the truth.</em></h2>
+      <p class="lede">
+        Business Context is the structured record of who you are, what you offer and
+        how you describe it. You establish it, you review it, and Sparovia reuses it
+        across supported workflows.
+      </p>
+    </div>
+
+    <div class="context-demo" data-context-demo data-state="scattered" data-reveal>
+      <div class="demo-toolbar">
+        <div class="demo-states" role="list">
+          <span class="demo-state is-current" data-stage-label="scattered" role="listitem">Scattered</span>
+          <span class="demo-state" data-stage-label="context" role="listitem">Structured</span>
+          <span class="demo-state" data-stage-label="approved" role="listitem">Approved</span>
+        </div>
+        <p class="note demo-note">Try it. Nothing is saved.</p>
+      </div>
+
+      <div class="demo-body">
+        <div class="demo-pane demo-pane--scattered">
+          <p class="mono-label demo-pane__label">Today</p>
+          <ul class="scraps">
+            {fragments.map((f) => (
+              <li class="scrap">
+                <span class="scrap__source">{f.source}</span>
+                <span class="scrap__value">{f.value}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="demo-pane demo-pane--structured" aria-hidden="true">
+          <div class="context-record">
+            <header class="context-record__head">
+              <span class="mono-label">Business Context</span>
+              <span class="chip chip--ok"><span class="dot" aria-hidden="true"></span> Reviewed by you</span>
+            </header>
+            <dl class="context-fields">
+              {fields.map((f) => (
+                <div class="context-field">
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <footer class="context-record__foot">
+              <span class="mono-label">Used by</span>
+              <span class="context-record__uses">Website · Content · Media · AI · Publishing</span>
+            </footer>
+          </div>
+          <div class="context-character" data-context-character>
+            <Character
+              role="owner"
+              pose="approving"
+              width={150}
+              motion
+              label="Illustration: the business owner approving the structured record."
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-actions">
+        <button type="button" class="btn btn--primary" data-context-toggle aria-pressed="false">
+          Organise into Business Context
+        </button>
+        <p class="demo-status" data-context-status role="status" aria-live="polite">
+          Five disconnected pieces of information.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .context-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    gap: 1rem clamp(2rem, 5vw, 5rem);
+    align-items: end;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .context-head .eyebrow {
+    grid-column: 1 / -1;
+  }
+
+  .context-head .h2 {
+    max-width: 18ch;
+  }
+
+  .context-head .lede {
+    max-width: 44ch;
+    padding-bottom: 0.35rem;
+  }
+
+  .context-demo {
+    border: 1px solid var(--line-strong);
+    background: #fff;
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+
+  .demo-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding: 0.9rem clamp(1rem, 2vw, 1.5rem);
+    border-bottom: 1px solid var(--line);
+    background: #fcfdff;
+  }
+
+  .demo-states {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+  }
+
+  .demo-state {
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink-faint);
+  }
+
+  .demo-state.is-current {
+    border-color: var(--cobalt);
+    background: var(--cobalt-tint);
+    color: var(--cobalt);
+    font-weight: 600;
+  }
+
+  .demo-note {
+    font-size: 0.7rem;
+  }
+
+  .demo-body {
+    position: relative;
+    display: grid;
+    min-height: 380px;
+  }
+
+  .demo-pane {
+    grid-area: 1 / 1;
+    padding: clamp(1.1rem, 2.5vw, 2rem);
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+  }
+
+  .demo-pane__label {
+    margin-bottom: 0.9rem;
+  }
+
+  .demo-pane--scattered {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+
+  .scraps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .scrap {
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-s);
+    padding: 0.8rem 0.9rem;
+    background: #fff;
+    display: grid;
+    gap: 0.3rem;
+    transition: opacity 0.3s var(--ease), transform 0.5s var(--ease);
+  }
+
+  .scrap:nth-child(1) { transform: rotate(-0.8deg); }
+  .scrap:nth-child(2) { transform: rotate(0.6deg); }
+  .scrap:nth-child(3) { transform: rotate(0.9deg); }
+  .scrap:nth-child(4) { transform: rotate(-0.5deg); }
+  .scrap:nth-child(5) { transform: rotate(0.4deg); grid-column: 1 / -1; }
+
+  .scrap__source {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+  }
+
+  .scrap__value {
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .demo-pane--structured {
+    position: relative;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+  }
+
+  .context-character {
+    position: absolute;
+    right: clamp(1rem, 5vw, 4rem);
+    top: 50%;
+    width: 150px;
+    transform: translateY(-42%);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+    pointer-events: none;
+  }
+
+  .context-demo[data-state='approved'] .context-character {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+
+  @media (max-width: 1150px) {
+    .context-character {
+      display: none;
+    }
+  }
+
+  .context-record {
+    width: min(100%, 620px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .context-record__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 1rem;
+    background: var(--mist);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .context-fields {
+    display: grid;
+    margin: 0;
+    padding: 0 1rem;
+  }
+
+  .context-field {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.8rem;
+  }
+
+  .context-field:last-child {
+    border-bottom: 0;
+  }
+
+  .context-field dt {
+    color: var(--ink-faint);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding-top: 0.15rem;
+  }
+
+  .context-field dd {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .context-record__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1rem;
+    border-top: 1px solid var(--line);
+    background: #fcfdff;
+  }
+
+  .context-record__uses {
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+  }
+
+  .demo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding: 1rem clamp(1rem, 2vw, 1.5rem);
+    border-top: 1px solid var(--line);
+    background: #fcfdff;
+  }
+
+  .demo-status {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .context-demo[data-state='context'] .demo-pane--scattered,
+  .context-demo[data-state='approved'] .demo-pane--scattered {
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+  }
+
+  .context-demo[data-state='context'] .demo-pane--structured,
+  .context-demo[data-state='approved'] .demo-pane--structured {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .context-demo[data-state='scattered'] .demo-pane--structured {
+    visibility: hidden;
+  }
+
+  .context-demo[data-state='context'] .scrap,
+  .context-demo[data-state='approved'] .scrap {
+    opacity: 0;
+  }
+
+  @media (max-width: 760px) {
+    .context-head {
+      grid-template-columns: 1fr;
+    }
+    .context-head .h2 {
+      max-width: none;
+    }
+    .scraps {
+      grid-template-columns: 1fr;
+    }
+    .scrap:nth-child(5) {
+      grid-column: auto;
+    }
+    .demo-body {
+      min-height: 0;
+    }
+    .demo-pane {
+      padding-block: 1.1rem;
+    }
+    .demo-pane--scattered {
+      min-height: 300px;
+    }
+    .context-field {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+  }
+</style>
+
+<script>
+  const demo = document.querySelector<HTMLElement>('[data-context-demo]');
+  if (demo) {
+    const toggle = demo.querySelector<HTMLButtonElement>('[data-context-toggle]');
+    const status = demo.querySelector<HTMLElement>('[data-context-status]');
+    const stages = Array.from(demo.querySelectorAll<HTMLElement>('[data-stage-label]'));
+    const structured = demo.querySelector<HTMLElement>('.demo-pane--structured');
+    const figure = demo.querySelector<Element>('[data-context-character] .character');
+    let organised = false;
+
+    const react = () => {
+      if (!figure) return;
+      figure.classList.remove('is-reacting');
+      void figure.getBoundingClientRect();
+      figure.classList.add('is-reacting');
+      window.setTimeout(() => figure.classList.remove('is-reacting'), 900);
+    };
+
+    const paint = () => {
+      demo.dataset.state = organised ? 'approved' : 'scattered';
+      if (toggle) {
+        toggle.setAttribute('aria-pressed', String(organised));
+        toggle.textContent = organised ? 'Show the disconnected version' : 'Organise into Business Context';
+      }
+      if (status) {
+        status.textContent = organised
+          ? 'Five pieces of information, one reviewed record.'
+          : 'Five disconnected pieces of information.';
+      }
+      stages.forEach((el) => {
+        const name = el.dataset.stageLabel;
+        el.classList.toggle('is-current', organised ? name === 'approved' : name === 'scattered');
+      });
+      if (structured) structured.setAttribute('aria-hidden', String(!organised));
+    };
+
+    toggle?.addEventListener('click', () => {
+      organised = !organised;
+      paint();
+      if (organised) react();
+    });
+  }
+</script>

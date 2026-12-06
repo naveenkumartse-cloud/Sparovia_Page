@@ -1,0 +1,49 @@
+---
+/**
+ * Official Sparovia brand lockup.
+ * The supplied asset (public/brand/sparovia-logo.webp) is used untouched:
+ * no recolouring, cropping, stretching or SVG reconstruction.
+ * Clear space comes from the asset's own transparent margin.
+ */
+interface Props {
+  /** Rendered lockup height in px. Width follows the 1600:533 proportion. */
+  height?: number;
+  class?: string;
+}
+
+const { height = 38, class: className = '' } = Astro.props;
+---
+<a class:list={['brand', className]} href="/" aria-label="Sparovia — home" style={`--logo-h:${height}px`}>
+  <img
+    class="brand__logo"
+    src="/brand/sparovia-logo-480.webp"
+    srcset="/brand/sparovia-logo-480.webp 480w, /brand/sparovia-logo-960.webp 960w"
+    sizes="160px"
+    width="1600"
+    height="533"
+    alt=""
+    decoding="async"
+  />
+</a>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    text-decoration: none;
+    line-height: 0;
+  }
+
+  .brand__logo {
+    height: var(--logo-h);
+    width: auto;
+    max-width: none;
+  }
+
+  @media (max-width: 560px) {
+    .brand__logo {
+      height: min(var(--logo-h), 30px);
+    }
+  }
+</style>

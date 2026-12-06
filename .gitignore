@@ -1,0 +1,23 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# environment
+.env
+.env.production
+
+# local reference extracts (not part of the website source)
+.starter_ref/
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.vscode/

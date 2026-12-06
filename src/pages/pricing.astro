@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingTable from '../components/pricing/PricingTable.astro';
+
+const faqs = [
+  {
+    q: 'Is hosting really included?',
+    a: 'Yes. Hosting is part of every plan, along with one custom-domain connection. There are no separate hosting charges.',
+  },
+  {
+    q: 'Do I pay for a domain through Sparovia?',
+    a: 'Your first custom-domain connection is included. Domain registration and renewal are paid separately by you, directly to your registrar.',
+  },
+  {
+    q: 'What counts as an AI suggestion or an image operation?',
+    a: 'One AI suggestion is one wording request. One image operation is one enhancement of one photograph. The monthly allowances are indicative, confirmed when you start.',
+  },
+  {
+    q: 'Can I buy a plan on this website?',
+    a: 'Not yet. There is no checkout and no payment collection here. Start a conversation and the commercial details are confirmed directly.',
+  },
+  {
+    q: 'Is there a free plan or a free trial?',
+    a: 'No. There is no free plan and no free trial.',
+  },
+  {
+    q: 'What about GST, refunds and cancellation?',
+    a: 'Prices are in INR and GST is additional where applicable. Upgrade, downgrade, cancellation and refund terms are confirmed directly before you commit to a plan.',
+  },
+  {
+    q: 'Is business email included?',
+    a: 'No. Business email hosting is not part of any plan.',
+  },
+];
+---
+<BaseLayout
+  title="Pricing"
+  description="Sparovia plans for small businesses: Essential ₹799/month, Growth ₹1,499/month and Business Plus ₹2,499/month, or annually with two months free. Hosting included; GST additional."
+  path="/pricing"
+>
+  <section class="pricing-hero">
+    <div class="shell">
+      <p class="eyebrow"><span class="eyebrow__index">Plans</span> For small businesses</p>
+      <div class="pricing-hero__grid">
+        <h1 class="display">Clear plans.<br /><em>Honest limits.</em></h1>
+        <div>
+          <p class="lede">
+            One website project, one domain connection and hosting in every plan.
+            The difference is how much content, media and assistance you work with
+            each month.
+          </p>
+          <p class="pricing-hero__note note">
+            Prices in INR, plus GST where applicable. Annual billing is two months
+            free. No checkout on this site.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="shell">
+      <PricingTable />
+    </div>
+  </section>
+
+  <section class="section section--mist" aria-labelledby="faq-title">
+    <div class="shell faq-grid">
+      <div class="faq-head">
+        <p class="eyebrow"><span class="eyebrow__index">Questions</span> Commercial clarity</p>
+        <h2 id="faq-title" class="h2">Answers we can <em>actually support.</em></h2>
+        <p class="note">
+          Anything not answered here, ask us directly rather than assuming.
+        </p>
+        <a class="btn btn--ghost btn--sm faq-cta" href="/contact">Ask a question</a>
+      </div>
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <details>
+            <summary>{faq.q}<span class="faq-plus" aria-hidden="true">+</span></summary>
+            <p>{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pricing-hero {
+    padding-block: clamp(3rem, 2rem + 4vw, 5rem) clamp(2rem, 3vw, 3rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pricing-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: end;
+    margin-top: 1.3rem;
+  }
+
+  .pricing-hero h1 {
+    font-size: clamp(2.6rem, 1.6rem + 4vw, 4.8rem);
+  }
+
+  .pricing-hero .lede {
+    font-size: var(--step-0);
+  }
+
+  .pricing-hero__note {
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+    max-width: 48ch;
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .faq-head .h2 {
+    margin-top: 0.9rem;
+    font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.8rem);
+    max-width: 14ch;
+  }
+
+  .faq-head .note {
+    margin-top: 1rem;
+    max-width: 38ch;
+  }
+
+  .faq-cta {
+    margin-top: 1.3rem;
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.9rem;
+    font-weight: 550;
+    color: var(--ink);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-plus {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--cobalt);
+    line-height: 1;
+    transition: transform 0.2s var(--ease);
+    flex: none;
+  }
+
+  details[open] .faq-plus {
+    transform: rotate(45deg);
+  }
+
+  details p {
+    padding: 0 0 1rem;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 62ch;
+  }
+
+  @media (max-width: 900px) {
+    .pricing-hero__grid,
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+    .faq-head .h2 {
+      max-width: none;
+    }
+  }
+</style>

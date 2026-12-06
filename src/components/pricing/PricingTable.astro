@@ -1,0 +1,627 @@
+---
+const plans = [
+  {
+    id: 'essential',
+    name: 'Essential',
+    monthly: '799',
+    annual: '7,990',
+    summary: 'A controlled business website, with the essentials in place.',
+    features: [
+      'One website project',
+      'One custom-domain connection',
+      'Hosting included',
+      '2 GB media storage',
+      '10 AI content suggestions / month',
+      '5 image operations / month',
+      'Self-service onboarding',
+    ],
+    featured: false,
+  },
+  {
+    id: 'growth',
+    name: 'Growth',
+    monthly: '1,499',
+    annual: '14,990',
+    summary: 'More room for content, media and iteration. Recommended for most small businesses.',
+    features: [
+      'Everything in Essential',
+      'One website project',
+      'One custom-domain connection',
+      'Hosting included',
+      '5 GB media storage',
+      '40 AI content suggestions / month',
+      '20 image operations / month',
+      'Self-service onboarding',
+    ],
+    featured: true,
+  },
+  {
+    id: 'business-plus',
+    name: 'Business Plus',
+    monthly: '2,499',
+    annual: '24,990',
+    summary: 'The highest listed plan, for a business working with more content and imagery.',
+    features: [
+      'Everything in Growth',
+      'One website project',
+      'One custom-domain connection',
+      'Hosting included',
+      '10 GB media storage',
+      '100 AI content suggestions / month',
+      '50 image operations / month',
+      'Self-service onboarding',
+    ],
+    featured: false,
+  },
+];
+
+const comparison = [
+  { label: 'Monthly billing', essential: '₹799 / month', growth: '₹1,499 / month', plus: '₹2,499 / month' },
+  { label: 'Annual billing', essential: '₹7,990 / year', growth: '₹14,990 / year', plus: '₹24,990 / year' },
+  { label: 'Media storage', essential: '2 GB', growth: '5 GB', plus: '10 GB', proposed: true },
+  { label: 'AI content suggestions', essential: '10 / month', growth: '40 / month', plus: '100 / month', proposed: true },
+  { label: 'Image operations', essential: '5 / month', growth: '20 / month', plus: '50 / month', proposed: true },
+  { label: 'Website projects', essential: '1', growth: '1', plus: '1' },
+  { label: 'Custom-domain connections', essential: '1', growth: '1', plus: '1' },
+  { label: 'Hosting', essential: 'Included', growth: 'Included', plus: 'Included' },
+  { label: 'Domain registration & renewal', essential: 'Paid separately', growth: 'Paid separately', plus: 'Paid separately' },
+  { label: 'Onboarding', essential: 'Self-service included', growth: 'Self-service included', plus: 'Self-service included' },
+  { label: 'Business email hosting', essential: 'Not included', growth: 'Not included', plus: 'Not included' },
+  { label: 'Per-lead charges', essential: 'None', growth: 'None', plus: 'None' },
+];
+---
+<div class="pricing" data-pricing data-billing="monthly">
+  <div class="billing-row">
+    <div class="billing-toggle" role="group" aria-label="Billing period">
+      <button type="button" class="billing-btn is-active" data-billing-btn="monthly" aria-pressed="true">
+        Monthly
+      </button>
+      <button type="button" class="billing-btn" data-billing-btn="annual" aria-pressed="false">
+        Annual <span>2 months free</span>
+      </button>
+    </div>
+    <p class="billing-note note" data-billing-note>Billed monthly. Prices in INR; GST additional where applicable.</p>
+  </div>
+
+  <div class="plan-grid">
+    {plans.map((plan) => (
+      <article class:list={['plan', plan.featured && 'plan--featured']} aria-labelledby={`plan-${plan.id}`}>
+        {plan.featured && <p class="plan__badge">Recommended</p>}
+        <header class="plan__head">
+          <h2 id={`plan-${plan.id}`}>{plan.name}</h2>
+          <p class="plan__summary">{plan.summary}</p>
+        </header>
+        <div class="plan__price">
+          <span class="plan__currency">₹</span>
+          <span class="plan__amount" data-monthly={plan.monthly} data-annual={plan.annual}>{plan.monthly}</span>
+          <span class="plan__period" data-period>/ month</span>
+        </div>
+        <p class="plan__billing" data-plan-note>Billed monthly</p>
+        <a class:list={['btn', plan.featured ? 'btn--primary' : 'btn--ghost', 'plan__cta']} href={`/contact?plan=${plan.id}`}>
+          Discuss {plan.name}
+        </a>
+        <ul class="plan__features">
+          {plan.features.map((f) => (
+            <li><span aria-hidden="true">✓</span> {f}</li>
+          ))}
+        </ul>
+        <p class="plan__fineprint">Domain registration and renewal are paid separately.</p>
+      </article>
+    ))}
+  </div>
+
+  <p class="pricing-note note">
+    Storage, AI-suggestion and image-operation allowances are indicative monthly limits,
+    confirmed when you start. No plan includes a free tier or business email hosting.
+  </p>
+
+  <section class="comparison" id="comparison" aria-labelledby="comparison-title">
+    <div class="comparison__head">
+      <p class="eyebrow"><span class="eyebrow__index">Compare</span> Plans side by side</p>
+      <h2 id="comparison-title" class="h2">What each plan includes.</h2>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Plan comparison table, scrollable">
+      <table>
+        <caption class="sr-only">Comparison of Essential, Growth and Business Plus plans</caption>
+        <thead>
+          <tr>
+            <th scope="col">Entitlement</th>
+            <th scope="col">Essential</th>
+            <th scope="col" class="is-featured">Growth</th>
+            <th scope="col">Business Plus</th>
+          </tr>
+        </thead>
+        <tbody>
+          {comparison.map((row) => (
+            <tr>
+              <th scope="row">
+                {row.label}
+                {row.proposed && <span class="proposed">Proposed</span>}
+              </th>
+              <td>{row.essential}</td>
+              <td class="is-featured">{row.growth}</td>
+              <td>{row.plus}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="allowances" id="allowances" aria-labelledby="allowances-title">
+    <div class="allowances__copy">
+      <p class="eyebrow"><span class="eyebrow__index">Allowances</span> Honest limits</p>
+      <h2 id="allowances-title" class="h2">Designed to avoid surprise charges.</h2>
+      <p class="lede">
+        AI suggestions and image operations are monthly allowances, not unlimited
+        usage.
+      </p>
+      <p class="note">
+        These monthly allowances are indicative and confirmed when you start.
+      </p>
+    </div>
+    <dl class="allowance-list">
+      <div>
+        <dt>Hosting</dt>
+        <dd>Included in all plans, with no separate hosting charge.</dd>
+      </div>
+      <div>
+        <dt>Custom domain</dt>
+        <dd>One connection per subscription. Domain registration and renewal are paid separately by the customer.</dd>
+      </div>
+      <div>
+        <dt>AI &amp; image usage</dt>
+        <dd>10 / 40 / 100 suggestions and 5 / 20 / 50 image operations per month, Essential to Business Plus.</dd>
+      </div>
+      <div>
+        <dt>Onboarding</dt>
+        <dd>Self-service onboarding is included in every plan.</dd>
+      </div>
+      <div>
+        <dt>Tax</dt>
+        <dd>Prices are in INR. GST is additional where applicable.</dd>
+      </div>
+      <div>
+        <dt>Not included</dt>
+        <dd>Business email hosting, a free plan, unlimited usage, or per-lead charges.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="purchase" aria-labelledby="purchase-title">
+    <div>
+      <h2 id="purchase-title" class="purchase__title">How to start</h2>
+      <p>
+        There is no checkout on this website and no payment is collected here.
+        Availability, onboarding and the commercial terms are confirmed directly
+        before anything is purchased.
+      </p>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--primary" href="/contact">Talk to us about a plan</a>
+      <a class="btn btn--ghost" href="/product">Explore the product</a>
+    </div>
+  </section>
+
+  <p class="note purchase-fineprint">
+    Upgrade, downgrade, cancellation and refund terms are confirmed directly before
+    you commit.
+  </p>
+</div>
+
+<style>
+  .billing-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .billing-toggle {
+    display: inline-flex;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: #fff;
+    padding: 3px;
+  }
+
+  .billing-btn {
+    border: 0;
+    background: transparent;
+    border-radius: 7px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.82rem;
+    font-weight: 550;
+    color: var(--ink-soft);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: background 0.18s var(--ease), color 0.18s var(--ease);
+  }
+
+  .billing-btn span {
+    font-size: 0.62rem;
+    color: var(--success);
+    background: var(--success-tint);
+    padding: 0.12rem 0.35rem;
+    border-radius: 3px;
+  }
+
+  .billing-btn.is-active {
+    background: var(--cobalt);
+    color: #fff;
+  }
+
+  .billing-btn.is-active span {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+  }
+
+  .billing-note {
+    font-size: 0.72rem;
+  }
+
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: clamp(1.2rem, 2vw, 1.6rem);
+  }
+
+  .plan--featured {
+    border-color: var(--cobalt);
+    box-shadow: 0 0 0 1px var(--cobalt), var(--shadow-md);
+  }
+
+  .plan__badge {
+    position: absolute;
+    top: -11px;
+    left: 1.3rem;
+    background: var(--cobalt);
+    color: #fff;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 0.22rem 0.55rem;
+    border-radius: 3px;
+  }
+
+  .plan__head h2 {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.3;
+  }
+
+  .plan__summary {
+    margin-top: 0.45rem;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    min-height: 3.7em;
+  }
+
+  .plan__price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.2rem;
+    margin-top: 1.1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .plan__currency {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .plan__amount {
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 3.4vw, 2.9rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .plan__period {
+    font-size: 0.76rem;
+    color: var(--ink-faint);
+  }
+
+  .plan__billing {
+    margin-top: 0.4rem;
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+    min-height: 1.2em;
+  }
+
+  .plan__cta {
+    width: 100%;
+    margin-top: 1.1rem;
+  }
+
+  .plan__features {
+    margin-top: 1.1rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .plan__features li {
+    display: grid;
+    grid-template-columns: 16px 1fr;
+    gap: 0.45rem;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .plan__features span {
+    color: var(--cobalt);
+    font-size: 0.72rem;
+  }
+
+  .plan__fineprint {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.66rem;
+    color: var(--ink-faint);
+    line-height: 1.5;
+    margin-top: auto;
+  }
+
+  .pricing-note {
+    margin-top: 1.25rem;
+    max-width: 84ch;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    background: var(--mist);
+    border-radius: var(--radius-s);
+  }
+
+  .comparison {
+    margin-top: clamp(3.5rem, 6vw, 5.5rem);
+  }
+
+  .comparison__head .h2 {
+    margin-top: 0.9rem;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+  }
+
+  .table-scroll {
+    margin-top: 1.5rem;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    text-align: left;
+  }
+
+  thead th {
+    background: var(--mist);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-faint);
+    font-weight: 600;
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  thead th.is-featured {
+    color: var(--cobalt);
+    background: var(--cobalt-tint);
+  }
+
+  tbody th,
+  tbody td {
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--line);
+    font-weight: 400;
+    color: var(--ink-soft);
+    vertical-align: top;
+  }
+
+  tbody th {
+    color: var(--ink);
+    font-size: 0.78rem;
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  tbody td.is-featured {
+    background: #f7f9ff;
+    color: var(--ink);
+  }
+
+  .proposed {
+    display: inline-block;
+    margin-left: 0.4rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warning);
+    border: 1px solid rgba(180, 83, 9, 0.3);
+    background: var(--warning-tint);
+    padding: 0.08rem 0.3rem;
+    border-radius: 3px;
+    vertical-align: middle;
+  }
+
+  .allowances {
+    margin-top: clamp(3.5rem, 6vw, 5.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .allowances__copy .h2 {
+    margin-top: 0.9rem;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    max-width: 18ch;
+  }
+
+  .allowances__copy .lede {
+    margin-top: 1rem;
+    font-size: var(--step-0);
+  }
+
+  .allowances__copy .note {
+    margin-top: 1rem;
+  }
+
+  .allowance-list {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .allowance-list > div {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .allowance-list dt {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .allowance-list dd {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .purchase {
+    margin-top: clamp(3rem, 5vw, 4.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.4rem, 3vw, 2rem);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-l);
+    background: var(--mist);
+  }
+
+  .purchase__title {
+    font-family: var(--font-serif);
+    font-size: 1.7rem;
+    font-weight: 400;
+  }
+
+  .purchase p {
+    margin-top: 0.4rem;
+    max-width: 56ch;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  .purchase-fineprint {
+    margin-top: 1rem;
+    max-width: 80ch;
+  }
+
+  @media (max-width: 960px) {
+    .plan-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .plan__summary {
+      min-height: 0;
+    }
+    .allowances {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .billing-btn {
+      padding: 0.45rem 0.65rem;
+      font-size: 0.78rem;
+    }
+    .allowance-list > div {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-pricing]');
+  if (root) {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-billing-btn]'));
+    const amounts = Array.from(root.querySelectorAll<HTMLElement>('[data-monthly]'));
+    const periods = Array.from(root.querySelectorAll<HTMLElement>('[data-period]'));
+    const planNotes = Array.from(root.querySelectorAll<HTMLElement>('[data-plan-note]'));
+    const note = root.querySelector<HTMLElement>('[data-billing-note]');
+
+    const setBilling = (mode: 'monthly' | 'annual') => {
+      root.dataset.billing = mode;
+      buttons.forEach((btn) => {
+        const active = btn.dataset.billingBtn === mode;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      amounts.forEach((el) => {
+        const value = mode === 'monthly' ? el.dataset.monthly : el.dataset.annual;
+        if (value) el.textContent = value;
+      });
+      periods.forEach((el) => {
+        el.textContent = mode === 'monthly' ? '/ month' : '/ year';
+      });
+      planNotes.forEach((el) => {
+        el.textContent =
+          mode === 'monthly'
+            ? 'Billed monthly'
+            : 'Billed annually — two months free versus 12 monthly payments';
+      });
+      if (note) {
+        note.textContent =
+          mode === 'monthly'
+            ? 'Billed monthly. Prices in INR; GST additional where applicable.'
+            : 'Billed annually. Prices in INR; GST additional where applicable.';
+      }
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.billingBtn === 'annual' ? 'annual' : 'monthly';
+        setBilling(mode);
+      });
+    });
+  }
+</script>

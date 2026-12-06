@@ -1,0 +1,261 @@
+---
+import Character from '../ui/Character.astro';
+
+const draftItems = [
+  { label: 'Headline', state: 'Changed' },
+  { label: 'Service description', state: 'Reviewed' },
+  { label: 'Image alt text', state: 'Added' },
+];
+---
+<section class="section section--mist" id="publishing" aria-labelledby="publish-title">
+  <div class="shell publish-grid">
+    <div class="publish-copy" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__index">06</span> Publishing</p>
+      <h2 id="publish-title" class="h2">Draft is not published.<br /><em>Publishing is a decision.</em></h2>
+      <p class="lede">
+        A draft is a place to think. The public site is a promise. Sparovia keeps
+        those states apart, shows you what is about to change, and waits for a
+        person to press publish.
+      </p>
+      <ul class="publish-rules">
+        <li>
+          <span class="publish-rules__num">01</span>
+          <span><strong>Review the actual change.</strong> Not just a summary — the content that will go live.</span>
+        </li>
+        <li>
+          <span class="publish-rules__num">02</span>
+          <span><strong>Keep the gate closed by default.</strong> AI assistance has no publishing authority.</span>
+        </li>
+        <li>
+          <span class="publish-rules__num">03</span>
+          <span><strong>Publish once, deliberately.</strong> The public state changes because someone chose it.</span>
+        </li>
+      </ul>
+      <div class="gate-character">
+        <Character
+          role="team"
+          pose="point"
+          gaze="right"
+          width={126}
+          motion
+          label="Illustration: a team member reviewing changes before publishing."
+        />
+      </div>
+    </div>
+
+    <div class="publish-visual" data-reveal style="--reveal-delay:120ms">
+      <div class="gate-demo" aria-live="off">
+        <div class="gate-panel gate-panel--draft">
+          <header>
+            <span class="mono-label">Draft</span>
+            <span class="chip"><span class="dot" aria-hidden="true"></span> Not public</span>
+          </header>
+          <p class="gate-panel__title">Service description</p>
+          <ul class="gate-list">
+            {draftItems.map((item) => (
+              <li>
+                <span>{item.label}</span>
+                <span class="gate-list__state">{item.state}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="gate-panel__meta">3 reviewed changes · visible only to you</p>
+        </div>
+
+        <div class="gate-divider" aria-hidden="true">
+          <span class="gate-divider__line"></span>
+          <span class="gate-divider__badge">Human gate</span>
+          <span class="gate-divider__line"></span>
+        </div>
+
+        <div class="gate-panel gate-panel--public">
+          <header>
+            <span class="mono-label">Published</span>
+            <span class="chip chip--ok"><span class="dot" aria-hidden="true"></span> Public</span>
+          </header>
+          <p class="gate-panel__title">Business website</p>
+          <p class="gate-panel__body">
+            The service description your visitors read is the approved draft —
+            published explicitly, not automatically.
+          </p>
+          <p class="gate-panel__meta">Visible to visitors · no unpublished content</p>
+        </div>
+
+        <p class="gate-caption note">A sample of the publishing step.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .publish-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .publish-copy .h2 {
+    margin-top: 1.1rem;
+    max-width: 16ch;
+  }
+
+  .publish-copy .lede {
+    margin-top: 1.3rem;
+    font-size: var(--step-0);
+    max-width: 44ch;
+  }
+
+  .publish-rules {
+    margin-top: 1.9rem;
+    display: grid;
+    gap: 1rem;
+    max-width: 50ch;
+  }
+
+  .publish-rules li {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 0.7rem;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .publish-rules strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .publish-rules__num {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--cobalt);
+    padding-top: 0.28rem;
+  }
+
+  .gate-demo {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-l);
+    padding: clamp(1rem, 2.5vw, 1.6rem);
+    box-shadow: var(--shadow-md);
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .gate-panel {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.95rem 1rem;
+  }
+
+  .gate-panel--public {
+    background: #fbfefc;
+    border-color: rgba(21, 128, 61, 0.25);
+  }
+
+  .gate-panel header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .gate-panel__title {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--ink);
+  }
+
+  .gate-panel__body {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+    margin-top: 0.35rem;
+    max-width: 40ch;
+  }
+
+  .gate-list {
+    margin-top: 0.6rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .gate-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+  }
+
+  .gate-list__state {
+    color: var(--warning);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .gate-panel__meta {
+    margin-top: 0.6rem;
+    font-size: 0.68rem;
+    color: var(--ink-faint);
+  }
+
+  .gate-divider {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.7rem;
+    padding-left: 2.5rem;
+  }
+
+  .gate-divider__line {
+    height: 1px;
+    background: var(--line-strong);
+  }
+
+  .gate-divider__badge {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--cobalt);
+    border: 1px solid var(--cobalt);
+    background: var(--cobalt-tint);
+    border-radius: 999px;
+    padding: 0.22rem 0.6rem;
+    white-space: nowrap;
+  }
+
+  .gate-character {
+    width: 126px;
+    margin-top: 1.4rem;
+    margin-left: -0.4rem;
+  }
+
+  .gate-caption {
+    padding-left: 2.5rem;
+    margin-top: 0.2rem;
+  }
+
+  @media (max-width: 1000px) {
+    .gate-divider,
+    .gate-caption {
+      padding-left: 0;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .publish-grid {
+      grid-template-columns: 1fr;
+    }
+    .publish-copy .h2 {
+      max-width: none;
+    }
+  }
+</style>

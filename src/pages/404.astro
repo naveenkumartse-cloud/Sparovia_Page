@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Page not found"
+  description="That page is not part of the Sparovia website. Return to the homepage, product overview or pricing."
+  path="/404"
+  noindex
+>
+  <section class="section not-found">
+    <div class="shell">
+      <p class="eyebrow"><span class="eyebrow__index">404</span> Not found</p>
+      <h1 class="display">This page isn't part of <em>the website.</em></h1>
+      <p class="lede">
+        The address may be mistyped, or the page may not exist yet. These are the
+        pages that do.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/">Homepage</a>
+        <a class="btn btn--ghost" href="/product">Product</a>
+        <a class="btn btn--ghost" href="/pricing">Pricing</a>
+      </div>
+      <p class="note">If you followed a link from elsewhere, that link may be out of date.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: 60vh;
+    display: grid;
+    align-content: center;
+  }
+
+  .not-found h1 {
+    margin-top: 1rem;
+    max-width: 16ch;
+    font-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.4rem);
+  }
+
+  .not-found .lede {
+    margin-top: 1.3rem;
+    max-width: 46ch;
+  }
+
+  .not-found .btn-row {
+    margin-top: 1.8rem;
+  }
+
+  .not-found .note {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    max-width: 48ch;
+  }
+</style>

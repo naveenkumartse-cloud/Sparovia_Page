@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import StoryStage from '../components/home/StoryStage.astro';
+import Fragmentation from '../components/home/Fragmentation.astro';
+import ContextDemo from '../components/home/ContextDemo.astro';
+import Workflows from '../components/home/Workflows.astro';
+import AiDemo from '../components/home/AiDemo.astro';
+import ImageCompare from '../components/home/ImageCompare.astro';
+import PublishGate from '../components/home/PublishGate.astro';
+import EnquiryScene from '../components/home/EnquiryScene.astro';
+import Principles from '../components/home/Principles.astro';
+import ClosingCta from '../components/home/ClosingCta.astro';
+---
+<BaseLayout
+  isHome
+  title="Sparovia — Business Experience Platform"
+  description="Sparovia keeps your approved business context at the centre of your website, content, media and enquiries. Business Context First, human-reviewed AI and deliberate publishing — built for small businesses."
+  path="/"
+>
+  <Hero />
+  <Fragmentation />
+  <ContextDemo />
+  <Workflows />
+  <AiDemo />
+  <ImageCompare />
+  <PublishGate />
+  <EnquiryScene />
+  <StoryStage />
+  <Principles />
+  <ClosingCta />
+</BaseLayout>
