@@ -1,0 +1,757 @@
+---
+/**
+ * Sparovia product experience — hero storyboard.
+ *
+ * Six scenes, one continuous story about a business establishing and improving
+ * its digital presence with Sparovia. No industry-specific environment; the
+ * visual world is a modern business workspace with a laptop, a website
+ * preview, content review, publishing and a genuine enquiry.
+ *
+ * Server-rendered at the final beat so it reads without JavaScript; the script
+ * rewinds and autoplays only when motion is welcome.
+ */
+import Character from '../ui/Character.astro';
+
+const beats = [
+  {
+    n: 1,
+    label: 'Disconnected',
+    caption:
+      'Business information lives in too many places — notes, old pages, folders. Nothing is wrong with the business; the facts just have no shared home.',
+  },
+  {
+    n: 2,
+    label: 'Establish',
+    caption:
+      'The owner uses Sparovia to establish a professional website experience: business details, services, content and imagery, in one place.',
+  },
+  {
+    n: 3,
+    label: 'Improve',
+    caption:
+      'Content and image improvements are suggested. A person reviews them and approves only what should change.',
+  },
+  {
+    n: 4,
+    label: 'Publish',
+    caption:
+      'The owner reviews the website preview and deliberately publishes the approved changes. Publishing is a separate decision.',
+  },
+  {
+    n: 5,
+    label: 'Discover',
+    caption:
+      'A visitor discovers the business, views its services and submits a genuine enquiry with a name and reply address.',
+  },
+  {
+    n: 6,
+    label: 'Visible',
+    caption:
+      'The enquiry arrives in the business workspace — visible, organised and ready to act on. That is what the website was for.',
+  },
+];
+---
+
+<div class="bizstory" data-biz data-beat="6" aria-label="Sparovia product experience story">
+  <div class="bizstory__stage" data-biz-stage>
+    <span class="stage__bg" aria-hidden="true"></span>
+    <span class="stage__desk" aria-hidden="true"></span>
+
+    <!-- laptop / product surface -->
+    <div class="laptop" aria-hidden="true">
+      <span class="laptop__lid">
+        <span class="screen">
+          <!-- scene 1: disconnected -->
+          <span class="screen__disconnected">
+            <span class="screen__bar"><i></i><i></i><i></i><b></b></span>
+            <span class="screen__note screen__note--a"></span>
+            <span class="screen__note screen__note--b"></span>
+            <span class="screen__note screen__note--c"></span>
+            <span class="screen__hint">No shared home yet</span>
+          </span>
+          <!-- scene 2: website preview -->
+          <span class="screen__site">
+            <span class="screen__bar"><i></i><i></i><i></i><b></b></span>
+            <span class="screen__heroimg"></span>
+            <span class="screen__title">Your business, understood</span>
+            <span class="screen__sub">Services · Story · Contact</span>
+            <span class="screen__cta">Enquire</span>
+            <span class="screen__list">
+              <i></i><i></i><i></i>
+            </span>
+          </span>
+          <!-- scene 3: improvement review -->
+          <span class="screen__review">
+            <span class="screen__bar"><i></i><i></i><i></i><b></b></span>
+            <span class="screen__card">
+              <span class="screen__cardimg"></span>
+              <span class="screen__cardline"></span>
+              <span class="screen__cardline screen__cardline--short"></span>
+              <span class="screen__badge">Suggested</span>
+            </span>
+            <span class="screen__actions">
+              <span class="screen__btn screen__btn--ghost">Skip</span>
+              <span class="screen__btn screen__btn--primary">Approve</span>
+            </span>
+          </span>
+          <!-- scene 4: publish -->
+          <span class="screen__publish">
+            <span class="screen__bar"><i></i><i></i><i></i><b></b></span>
+            <span class="screen__preview">
+              <span class="screen__previewimg"></span>
+              <span class="screen__previewline"></span>
+              <span class="screen__previewline screen__previewline--short"></span>
+            </span>
+            <span class="screen__publishbtn">Publish changes</span>
+            <span class="screen__status">Approved · Ready to publish</span>
+          </span>
+          <!-- scene 5: customer view -->
+          <span class="screen__customer">
+            <span class="screen__bar"><i></i><i></i><i></i><b></b></span>
+            <span class="screen__custtitle">Fitted kitchens &amp; more</span>
+            <span class="screen__custline"></span>
+            <span class="screen__custline screen__custline--short"></span>
+            <span class="screen__custcta">Send enquiry</span>
+            <span class="screen__custform">
+              <span></span><span></span>
+            </span>
+          </span>
+          <!-- scene 6: inbox -->
+          <span class="screen__inbox">
+            <span class="screen__bar"><i></i><i></i><i></i><b></b></span>
+            <span class="screen__inboxitem">
+              <span class="screen__avatar"></span>
+              <span class="screen__inboxlines">
+                <span class="screen__inboxname">New enquiry</span>
+                <span class="screen__inboxmeta">Fitted kitchen · 3.4 m run</span>
+              </span>
+              <span class="screen__inboxbadge">New</span>
+            </span>
+            <span class="screen__inboxitem screen__inboxitem--dim">
+              <span class="screen__avatar"></span>
+              <span class="screen__inboxlines">
+                <span class="screen__inboxname">Website published</span>
+                <span class="screen__inboxmeta">Approved changes live</span>
+              </span>
+            </span>
+          </span>
+        </span>
+      </span>
+      <span class="laptop__base"></span>
+    </div>
+
+    <!-- floating status cards -->
+    <span class="fcard fcard--suggest" aria-hidden="true">
+      <span class="fcard__title">Content suggestion</span>
+      <span class="fcard__line"></span>
+      <span class="fcard__line fcard__line--short"></span>
+    </span>
+    <span class="fcard fcard--publish" aria-hidden="true">
+      <span class="fcard__title">Publishing</span>
+      <span class="fcard__status">Approved</span>
+    </span>
+    <span class="fcard fcard--enquiry" aria-hidden="true">
+      <span class="fcard__title">Enquiry received</span>
+      <span class="fcard__meta">Name + reply address</span>
+    </span>
+
+    <!-- characters -->
+    <div class="owner">
+      <Character role="owner" pose="idle" gaze="front" mood="focused" width={150} motion />
+    </div>
+    <div class="teammate">
+      <Character role="team" pose="reviewing" gaze="down" mood="thinking" width={130} motion />
+    </div>
+    <div class="visitor">
+      <Character role="visitor" pose="browsing" gaze="left" mood="neutral" width={130} motion />
+    </div>
+  </div>
+
+  <div class="bizstory__foot">
+    <p class="bizstory__caption" data-biz-caption aria-live="polite">
+      The enquiry arrives in the business workspace — visible, organised and ready to act on. That is what the website was for.
+    </p>
+    <ol class="bizstory__steps" aria-label="Story steps">
+      {beats.map((b) => (
+        <li>
+          <button type="button" class="bizstep" data-biz-step={b.n} aria-pressed="false" aria-label={`Step ${b.n}: ${b.label}`}>
+            <span class="bizstep__n" aria-hidden="true">{String(b.n).padStart(2, '0')}</span>
+            <span aria-hidden="true">{b.label}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>
+
+<script>
+  const setups = [
+    { n: 1, owner: ['idle', 'down', 'focused'], team: null, visitor: null, caption: 'Business information lives in too many places — notes, old pages, folders. Nothing is wrong with the business; the facts just have no shared home.' },
+    { n: 2, owner: ['working', 'down', 'focused'], team: null, visitor: null, caption: 'The owner uses Sparovia to establish a professional website experience: business details, services, content and imagery, in one place.' },
+    { n: 3, owner: ['approving', 'right', 'pleased'], team: ['reviewing', 'down', 'thinking'], visitor: null, caption: 'Content and image improvements are suggested. A person reviews them and approves only what should change.' },
+    { n: 4, owner: ['press', 'down', 'pleased'], team: null, visitor: null, caption: 'The owner reviews the website preview and deliberately publishes the approved changes. Publishing is a separate decision.' },
+    { n: 5, owner: ['idle', 'right', 'neutral'], team: null, visitor: ['discovering', 'left', 'neutral'], caption: 'A visitor discovers the business, views its services and submits a genuine enquiry with a name and reply address.' },
+    { n: 6, owner: ['approving', 'right', 'pleased'], team: null, visitor: null, caption: 'The enquiry arrives in the business workspace — visible, organised and ready to act on. That is what the website was for.' },
+  ];
+
+  type Setup = (typeof setups)[number];
+
+  function dress(actor: Element | null, pose: string, look: string, mood: string) {
+    if (!actor) return;
+    actor.classList.forEach((cls) => {
+      if (/^(pose|look|mood)-/.test(cls)) actor.classList.remove(cls);
+    });
+    actor.classList.add(`pose-${pose}`, `look-${look}`, `mood-${mood}`);
+  }
+
+  function mount(root: HTMLElement) {
+    if (root.dataset.bizReady === 'true') return;
+    root.dataset.bizReady = 'true';
+
+    const steps = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-biz-step]'));
+    const caption = root.querySelector<HTMLElement>('[data-biz-caption]');
+    const stage = root.querySelector<HTMLElement>('[data-biz-stage]');
+    if (!stage) return;
+
+    const owner = stage.querySelector('.owner .actor');
+    const team = stage.querySelector('.teammate .actor');
+    const visitor = stage.querySelector('.visitor .actor');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let current = 1;
+    let timer = 0;
+    let running = false;
+    let inView = false;
+
+    const stop = () => { window.clearTimeout(timer); timer = 0; };
+
+    const show = (n: number) => {
+      const setup = setups[n - 1] as Setup;
+      current = n;
+      root.dataset.beat = String(n);
+      dress(owner, setup.owner[0], setup.owner[1], setup.owner[2]);
+      if (setup.team) dress(team, setup.team[0], setup.team[1], setup.team[2]);
+      if (setup.visitor) dress(visitor, setup.visitor[0], setup.visitor[1], setup.visitor[2]);
+      steps.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(Number(btn.dataset.bizStep) === n));
+      });
+      if (caption) caption.textContent = setup.caption;
+    };
+
+    const advance = () => {
+      if (!running) return;
+      show(current >= setups.length ? 1 : current + 1);
+      timer = window.setTimeout(advance, 4200);
+    };
+
+    const start = () => {
+      if (current >= setups.length) show(1);
+      running = true;
+      timer = window.setTimeout(advance, 2800);
+    };
+
+    steps.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stop();
+        running = false;
+        show(Number(btn.dataset.bizStep));
+        if (inView) start();
+      });
+    });
+
+    if (reduced) { show(6); running = false; return; }
+
+    root.classList.remove('is-ready');
+    show(1);
+    void stage.offsetWidth;
+    root.classList.add('is-ready');
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        inView = entry.isIntersecting;
+        if (inView) { if (!running) start(); }
+        else { stop(); running = false; }
+      });
+    }, { threshold: 0.25 });
+    io.observe(stage);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { stop(); running = false; }
+      else if (inView) { if (!running) start(); }
+    });
+  }
+
+  function boot() {
+    document.querySelectorAll<HTMLElement>('[data-biz]').forEach(mount);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
+</script>
+
+<style>
+  .bizstory {
+    display: grid;
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-l);
+    background: var(--paper);
+    overflow: hidden;
+    container-type: inline-size;
+  }
+
+  .bizstory__stage {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #f4f7fc;
+    isolation: isolate;
+  }
+
+  .bizstory.is-ready .bizstory__stage * {
+    transition-duration: 0.6s;
+    transition-timing-function: var(--ease);
+  }
+
+  .bizstory:not(.is-ready) .bizstory__stage * {
+    transition: none !important;
+  }
+
+  .stage__bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(49, 95, 234, 0.08), transparent 55%),
+      linear-gradient(180deg, #f7f9fd 0%, #eef2f8 100%);
+  }
+
+  .stage__desk {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 18%;
+    background: #e6eaf2;
+    border-top: 1px solid rgba(23, 32, 51, 0.08);
+  }
+
+  .stage__desk::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: rgba(23, 32, 51, 0.06);
+  }
+
+  /* ---------- laptop ---------- */
+  .laptop {
+    position: absolute;
+    left: 26%;
+    bottom: 17%;
+    width: 48%;
+    z-index: 4;
+    line-height: 0;
+  }
+
+  .laptop__lid {
+    display: block;
+    transform-origin: 50% 100%;
+  }
+
+  .laptop__base {
+    display: block;
+    height: 1.6cqw;
+    margin-inline: -4%;
+    background: #d6dce8;
+    border-radius: 0 0 5px 5px;
+    box-shadow: 0 3px 4px -1px rgba(23, 32, 51, 0.24);
+  }
+
+  .screen {
+    position: relative;
+    display: block;
+    aspect-ratio: 1.6;
+    background: #eef2f8;
+    border: 2px solid #b4bfd2;
+    border-radius: 5px 5px 1px 1px;
+    overflow: hidden;
+    box-shadow: 0 10px 18px -14px rgba(23, 32, 51, 0.6);
+  }
+
+  .screen > span {
+    position: absolute;
+    inset: 0;
+    display: none;
+    background: #fff;
+  }
+
+  .screen__bar {
+    position: absolute;
+    inset: 0 0 auto 0;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 11%;
+    padding-inline: 4%;
+    background: #f4f6fa;
+    border-bottom: 1px solid #e6eaf1;
+  }
+
+  .screen__bar i {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #c3ccda;
+  }
+
+  .screen__bar b {
+    margin-left: 4%;
+    width: 34%;
+    height: 2.5px;
+    border-radius: 2px;
+    background: #dbe2ec;
+  }
+
+  /* scene panels */
+  .screen__disconnected { display: block; }
+  .screen__disconnected .screen__note {
+    position: absolute;
+    width: 26%;
+    aspect-ratio: 1 / 1.1;
+    background: #fdf6d9;
+    box-shadow: 0 1px 2px rgba(23, 32, 51, 0.16);
+    border-radius: 2px;
+  }
+  .screen__disconnected .screen__note--a { left: 12%; top: 24%; transform: rotate(-6deg); background: #fdf6d9; }
+  .screen__disconnected .screen__note--b { left: 38%; top: 30%; transform: rotate(4deg); background: #fbe9e6; }
+  .screen__disconnected .screen__note--c { left: 62%; top: 22%; transform: rotate(-3deg); background: #eaf2e3; }
+  .screen__hint {
+    position: absolute;
+    left: 50%;
+    bottom: 14%;
+    transform: translateX(-50%);
+    font-size: max(6px, 1.3cqw);
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+
+  .screen__site { padding-top: 11%; }
+  .screen__heroimg {
+    position: absolute;
+    left: 0; right: 0; top: 11%;
+    height: 34%;
+    background: linear-gradient(135deg, #cfe0f2, #b7c4cf);
+  }
+  .screen__title {
+    position: absolute;
+    left: 6%; top: 50%;
+    font-family: var(--font-serif);
+    font-size: max(7px, 1.9cqw);
+    color: var(--ink);
+    line-height: 1.05;
+  }
+  .screen__sub {
+    position: absolute;
+    left: 6%; top: 62%;
+    font-size: max(5px, 1.05cqw);
+    color: var(--ink-faint);
+  }
+  .screen__cta {
+    position: absolute;
+    left: 6%; top: 72%;
+    font-size: max(5px, 1cqw);
+    font-weight: 600;
+    color: #fff;
+    background: var(--cobalt);
+    border-radius: 2px;
+    padding: 0.5cqw 1.2cqw;
+  }
+  .screen__list {
+    position: absolute;
+    right: 6%; top: 52%;
+    display: grid;
+    gap: 0.6cqw;
+    width: 34%;
+  }
+  .screen__list i {
+    display: block;
+    height: 0.9cqw;
+    background: #e6eaf1;
+    border-radius: 1px;
+  }
+  .screen__list i:nth-child(2) { width: 78%; }
+  .screen__list i:nth-child(3) { width: 62%; }
+
+  .screen__review { padding-top: 11%; background: #fbfcfe; }
+  .screen__card {
+    position: absolute;
+    left: 8%; top: 16%;
+    width: 84%;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 6% 6% 8%;
+    box-shadow: 0 2px 6px -4px rgba(23,32,51,0.25);
+  }
+  .screen__cardimg {
+    display: block;
+    height: 26%;
+    background: linear-gradient(#efe4cf, #d9c6a4);
+    border-radius: 2px;
+    margin-bottom: 6%;
+  }
+  .screen__cardline {
+    display: block;
+    height: 0.9cqw;
+    background: #e6eaf1;
+    border-radius: 1px;
+    margin-bottom: 0.6cqw;
+  }
+  .screen__cardline--short { width: 62%; }
+  .screen__badge {
+    position: absolute;
+    top: 8%; right: 6%;
+    font-size: max(4.5px, 0.85cqw);
+    font-weight: 600;
+    color: var(--cobalt);
+    background: var(--cobalt-tint, #eef2ff);
+    border: 1px solid rgba(49,95,234,0.25);
+    border-radius: 999px;
+    padding: 0.2cqw 0.7cqw;
+  }
+  .screen__actions {
+    position: absolute;
+    left: 8%; right: 8%; bottom: 6%;
+    display: flex;
+    gap: 0.6cqw;
+    justify-content: flex-end;
+  }
+  .screen__btn {
+    font-size: max(5px, 0.95cqw);
+    font-weight: 600;
+    padding: 0.5cqw 1.1cqw;
+    border-radius: 2px;
+  }
+  .screen__btn--ghost { color: var(--ink-soft); background: #f4f6fa; border: 1px solid var(--line); }
+  .screen__btn--primary { color: #fff; background: var(--cobalt); }
+
+  .screen__publish { padding-top: 11%; background: #fbfcfe; }
+  .screen__preview {
+    position: absolute;
+    left: 8%; top: 16%;
+    width: 84%;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 6%;
+  }
+  .screen__previewimg { display: block; height: 22%; background: linear-gradient(#efe4cf,#d9c6a4); border-radius: 2px; margin-bottom: 6%; }
+  .screen__previewline { display: block; height: 0.9cqw; background: #e6eaf1; border-radius: 1px; margin-bottom: 0.5cqw; }
+  .screen__previewline--short { width: 58%; }
+  .screen__publishbtn {
+    position: absolute;
+    left: 8%; bottom: 16%;
+    font-size: max(5px, 0.95cqw);
+    font-weight: 600;
+    color: #fff;
+    background: var(--cobalt);
+    border-radius: 2px;
+    padding: 0.6cqw 1.4cqw;
+  }
+  .screen__status {
+    position: absolute;
+    right: 8%; bottom: 18%;
+    font-size: max(4.5px, 0.85cqw);
+    color: var(--success, #15803d);
+    font-weight: 600;
+  }
+
+  .screen__customer { padding-top: 11%; background: #fff; }
+  .screen__custtitle {
+    position: absolute;
+    left: 6%; top: 14%;
+    font-family: var(--font-serif);
+    font-size: max(7px, 1.8cqw);
+    color: var(--ink);
+  }
+  .screen__custline { position: absolute; left: 6%; width: 52%; height: 0.8cqw; background: #e6eaf1; border-radius: 1px; top: 26%; }
+  .screen__custline--short { width: 38%; top: 32%; }
+  .screen__custcta {
+    position: absolute;
+    left: 6%; top: 40%;
+    font-size: max(5px, 0.95cqw);
+    font-weight: 600;
+    color: #fff;
+    background: var(--cobalt);
+    border-radius: 2px;
+    padding: 0.5cqw 1.2cqw;
+  }
+  .screen__custform {
+    position: absolute;
+    left: 6%; right: 6%; bottom: 8%;
+    display: grid;
+    gap: 0.5cqw;
+  }
+  .screen__custform span {
+    display: block;
+    height: 1.6cqw;
+    background: #fbfcfe;
+    border: 1px solid #dbe2ec;
+    border-radius: 2px;
+  }
+
+  .screen__inbox { padding-top: 11%; background: #fbfcfe; }
+  .screen__inboxitem {
+    position: absolute;
+    left: 6%; right: 6%;
+    top: 16%;
+    display: flex;
+    align-items: center;
+    gap: 1.2cqw;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--cobalt);
+    border-radius: 3px;
+    padding: 1.4cqw 1.6cqw;
+  }
+  .screen__inboxitem--dim { top: 46%; opacity: 0.6; border-left-color: var(--line-strong); }
+  .screen__avatar {
+    width: 3.6cqw; height: 3.6cqw;
+    border-radius: 50%;
+    background: #cfe0f2;
+    flex-shrink: 0;
+  }
+  .screen__inboxlines { display: grid; gap: 0.3cqw; min-width: 0; }
+  .screen__inboxname { font-size: max(5.5px, 1.1cqw); font-weight: 600; color: var(--ink); }
+  .screen__inboxmeta { font-size: max(4.5px, 0.9cqw); color: var(--ink-faint); }
+  .screen__inboxbadge {
+    margin-left: auto;
+    font-size: max(4px, 0.75cqw);
+    font-weight: 700;
+    color: #fff;
+    background: var(--cobalt);
+    border-radius: 999px;
+    padding: 0.15cqw 0.6cqw;
+  }
+
+  /* ---------- floating cards ---------- */
+  .fcard {
+    position: absolute;
+    z-index: 5;
+    display: grid;
+    gap: 0.3cqw;
+    padding: 1cqw 1.2cqw;
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    box-shadow: 0 6px 14px -10px rgba(23,32,51,0.35);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  }
+  .fcard__title { font-size: max(5px, 0.85cqw); font-weight: 600; color: var(--ink); }
+  .fcard__line { height: 0.7cqw; background: #e6eaf1; border-radius: 1px; width: 100%; }
+  .fcard__line--short { width: 62%; }
+  .fcard__status { font-size: max(4.5px, 0.8cqw); font-weight: 700; color: var(--success, #15803d); }
+  .fcard__meta { font-size: max(4px, 0.75cqw); color: var(--ink-faint); }
+
+  .fcard--suggest { left: 4%; top: 14%; width: 22%; }
+  .fcard--publish { right: 4%; top: 22%; width: 20%; }
+  .fcard--enquiry { right: 4%; bottom: 24%; width: 24%; }
+
+  /* ---------- characters ---------- */
+  .owner { position: absolute; left: 2%; bottom: 14%; width: 22%; z-index: 3; line-height: 0; }
+  .teammate { position: absolute; right: 2%; bottom: 14%; width: 19%; z-index: 3; line-height: 0; opacity: 0; transform: translateX(8%); }
+  .visitor { position: absolute; right: 1%; bottom: 12%; width: 20%; z-index: 6; line-height: 0; opacity: 0; transform: translateX(12%); }
+
+  /* ---------- beat states ---------- */
+  /* screen panels */
+  [data-beat='1'] .screen__disconnected { display: block; }
+  [data-beat='2'] .screen__site { display: block; }
+  [data-beat='3'] .screen__review { display: block; }
+  [data-beat='4'] .screen__publish { display: block; }
+  [data-beat='5'] .screen__customer { display: block; }
+  [data-beat='6'] .screen__inbox { display: block; }
+
+  /* floating cards */
+  [data-beat='3'] .fcard--suggest { opacity: 1; transform: none; }
+  [data-beat='4'] .fcard--publish { opacity: 1; transform: none; }
+  [data-beat='6'] .fcard--enquiry { opacity: 1; transform: none; }
+
+  /* characters */
+  [data-beat='3'] .teammate,
+  [data-beat='4'] .teammate { opacity: 1; transform: none; }
+  [data-beat='5'] .visitor,
+  [data-beat='6'] .visitor { opacity: 1; transform: none; }
+  [data-beat='5'] .visitor { transform: translateX(0); }
+
+  /* ---------- foot ---------- */
+  .bizstory__foot {
+    display: grid;
+    gap: 0.7rem;
+    padding: 0.9rem 1rem 1rem;
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .bizstory__caption {
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    min-height: 3.1em;
+    max-width: 66ch;
+  }
+
+  .bizstory__steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.26rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .bizstep {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.26rem;
+    min-height: 32px;
+    padding: 0.24rem 0.46rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-size: 0.68rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.18s var(--ease), color 0.18s var(--ease), border-color 0.18s var(--ease);
+  }
+
+  .bizstep:hover { border-color: var(--ink-faint); color: var(--ink); }
+  .bizstep__n { font-family: var(--font-mono); font-size: 0.48rem; color: var(--ink-faint); }
+  .bizstep[aria-pressed='true'] { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+  .bizstep[aria-pressed='true'] .bizstep__n { color: rgba(255,255,255,0.72); }
+
+  @container (max-width: 520px) {
+    .bizstep { padding: 0.2rem 0.36rem; font-size: 0.64rem; }
+    .bizstep__n { font-size: 0.46rem; }
+  }
+
+  @container (max-width: 400px) {
+    .bizstory__stage { aspect-ratio: 1.4; }
+    .owner { width: 26%; left: 0%; }
+    .teammate { width: 22%; right: 0%; }
+    .visitor { width: 24%; }
+    .laptop { width: 52%; left: 24%; }
+    .fcard { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bizstory__stage * {
+      transition-duration: 0.001ms !important;
+      animation-duration: 0.001ms !important;
+    }
+  }
+</style>

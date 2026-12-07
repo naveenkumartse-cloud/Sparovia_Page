@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AboutDesk from '../components/about/AboutDesk.astro';
 ---
 
 <BaseLayout
@@ -9,7 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 >
   <section class="about-hero" aria-labelledby="about-title">
     <div class="shell about-hero__grid">
-      <div class="about-hero__copy">
+      <div class="about-hero__copy" data-reveal>
         <p class="eyebrow"><span class="eyebrow__index">About</span> Business Experience Platform</p>
         <h1 id="about-title" class="display">
           A business shouldn't have to explain itself to <em>every tool it uses.</em>
@@ -24,24 +25,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
       </div>
 
-      <div class="convergence" data-convergence aria-label="Illustration: scattered fragments of business information assembling into one approved structure" role="img">
-        <div class="convergence__spine" aria-hidden="true"></div>
-        <div class="fragment fragment--paper" aria-hidden="true">
-          <span class="mono-label">A note</span>
-          <span class="fragment__line"></span>
-          <span class="fragment__line fragment__line--short"></span>
-        </div>
-        <div class="fragment fragment--services" aria-hidden="true">
-          <span class="mono-label">Services</span>
-          <span class="fragment__line"></span>
-          <span class="fragment__line"></span>
-        </div>
-        <div class="fragment fragment--photo" aria-hidden="true"></div>
-        <div class="fragment fragment--contact" aria-hidden="true">
-          <span class="mono-label">Contact</span>
-          <span class="fragment__line fragment__line--short"></span>
-        </div>
-        <div class="fragment fragment--rule" aria-hidden="true"></div>
+      <div class="about-hero__visual" data-reveal="image" style="--reveal-delay:120ms">
+        <AboutDesk />
       </div>
     </div>
   </section>
@@ -109,15 +94,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </p>
       </div>
       <ul class="reflect__index" data-reveal style="--reveal-delay:100ms">
-        <li><a href="/product#context">Business Context <span aria-hidden="true">→</span></a></li>
-        <li><a href="/product#review">Human review <span aria-hidden="true">→</span></a></li>
-        <li><a href="/product#publish">Deliberate publishing <span aria-hidden="true">→</span></a></li>
+        <li><a href="/product#business-context">Business Context <span aria-hidden="true">→</span></a></li>
+        <li><a href="/product#ai">Human review <span aria-hidden="true">→</span></a></li>
+        <li><a href="/product#publishing">Deliberate publishing <span aria-hidden="true">→</span></a></li>
       </ul>
     </div>
   </section>
 
   <section class="section section--tight">
-    <div class="shell about-foot">
+    <div class="shell about-foot" data-reveal>
       <div>
         <h2 class="h3">A quieter kind of platform</h2>
         <p>
@@ -132,32 +117,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  const initConvergence = () => {
-    const el = document.querySelector<HTMLElement>('[data-convergence]');
-    if (!el) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      el.classList.add('is-assembled');
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            el.classList.add('is-assembled');
-            io.unobserve(el);
-          }
-        }
-      },
-      { threshold: 0.3 }
-    );
-    io.observe(el);
-    window.setTimeout(() => el.classList.add('is-assembled'), 1800);
-  };
-  document.addEventListener('astro:page-load', initConvergence);
-</script>
 
 <style>
   .about-hero {
@@ -187,184 +146,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     margin-top: 1.35rem;
   }
 
-  /* ---------- convergence composition ---------- */
-  .convergence {
-    position: relative;
-    aspect-ratio: 4 / 5;
-    max-width: 420px;
-    margin-inline: auto;
-    background: var(--mist);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-l);
-    overflow: hidden;
-    isolation: isolate;
-  }
-
-  .convergence__spine {
-    position: absolute;
-    left: 50%;
-    top: 14%;
-    bottom: 14%;
-    width: 2px;
-    transform: translateX(-50%) scaleY(0);
-    transform-origin: top;
-    background: var(--cobalt);
-    transition: transform 1.2s var(--ease-out);
-    z-index: 2;
-  }
-
-  .convergence.is-assembled .convergence__spine {
-    transform: translateX(-50%) scaleY(1);
-  }
-
-  .fragment {
-    position: absolute;
-    background: var(--paper);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-s);
-    box-shadow: var(--shadow-sm);
-    transition: transform 1s var(--ease-out), opacity 0.7s var(--ease-out);
-    z-index: 3;
-  }
-
-  .fragment--paper {
-    width: 42%;
-    height: 16%;
-    top: 16%;
-    left: 12%;
-    padding: 0.5rem 0.6rem;
-    display: grid;
-    gap: 0.3rem;
-  }
-
-  .fragment--paper .mono-label {
-    font-size: 0.55rem;
-  }
-
-  .fragment__line {
-    display: block;
-    height: 6px;
-    background: var(--line-strong);
-    border-radius: 3px;
-  }
-
-  .fragment__line--short {
-    width: 60%;
-  }
-
-  .fragment--services {
-    width: 34%;
-    height: 20%;
-    top: 18%;
-    right: 10%;
-    padding: 0.5rem 0.6rem;
-    display: grid;
-    gap: 0.3rem;
-  }
-
-  .fragment--services .mono-label {
-    font-size: 0.55rem;
-  }
-
-  .fragment--photo {
-    width: 38%;
-    height: 22%;
-    top: 44%;
-    left: 14%;
-    background: linear-gradient(135deg, #d8c7a9 0%, #b79c74 100%);
-  }
-
-  .fragment--contact {
-    width: 34%;
-    height: 14%;
-    top: 46%;
-    right: 12%;
-    padding: 0.5rem 0.6rem;
-    display: grid;
-    gap: 0.3rem;
-  }
-
-  .fragment--contact .mono-label {
-    font-size: 0.55rem;
-  }
-
-  .fragment--rule {
-    width: 60%;
-    height: 2px;
-    bottom: 18%;
-    left: 20%;
-    background: var(--cobalt);
-    border: 0;
-    box-shadow: none;
-  }
-
-  /* unassembled state */
-  .convergence:not(.is-assembled) .fragment--paper {
-    transform: translate(-18px, -12px) rotate(-4deg);
-    opacity: 0.85;
-  }
-  .convergence:not(.is-assembled) .fragment--services {
-    transform: translate(20px, -16px) rotate(3deg);
-    opacity: 0.85;
-  }
-  .convergence:not(.is-assembled) .fragment--photo {
-    transform: translate(-22px, 10px) rotate(-2deg);
-    opacity: 0.85;
-  }
-  .convergence:not(.is-assembled) .fragment--contact {
-    transform: translate(18px, 14px) rotate(2deg);
-    opacity: 0.85;
-  }
-  .convergence:not(.is-assembled) .fragment--rule {
-    transform: translate(0, 18px) scaleX(0.6);
-    opacity: 0.7;
-  }
-
-  /* assembled state */
-  .convergence.is-assembled .fragment--paper {
-    transform: translate(0, 0) rotate(0);
-  }
-  .convergence.is-assembled .fragment--services {
-    transform: translate(0, 0) rotate(0);
-  }
-  .convergence.is-assembled .fragment--photo {
-    transform: translate(0, 0) rotate(0);
-  }
-  .convergence.is-assembled .fragment--contact {
-    transform: translate(0, 0) rotate(0);
-  }
-  .convergence.is-assembled .fragment--rule {
-    transform: translate(0, 0) scaleX(1);
-  }
-
-  /* final composed vertical arrangement */
-  .convergence.is-assembled .fragment--paper {
-    top: 12%;
-    left: 24%;
-  }
-  .convergence.is-assembled .fragment--services {
-    top: 26%;
-    right: 24%;
-  }
-  .convergence.is-assembled .fragment--photo {
-    top: 40%;
-    left: 24%;
-  }
-  .convergence.is-assembled .fragment--contact {
-    top: 54%;
-    right: 24%;
-  }
-  .convergence.is-assembled .fragment--rule {
-    top: 70%;
-    left: 20%;
-  }
-
   @media (max-width: 900px) {
     .about-hero__grid {
       grid-template-columns: 1fr;
-    }
-    .convergence {
-      max-width: 360px;
     }
   }
 
@@ -530,17 +314,5 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .about-foot p {
     color: var(--ink-soft);
     max-width: 46ch;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .convergence .fragment,
-    .convergence__spine {
-      transition: none;
-    }
-    .convergence:not(.is-assembled) .fragment,
-    .convergence:not(.is-assembled) .fragment--rule {
-      transform: none;
-      opacity: 1;
-    }
   }
 </style>

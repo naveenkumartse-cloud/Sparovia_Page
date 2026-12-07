@@ -28,14 +28,15 @@ const notList = [
   <section class="product-hero">
     <div class="shell">
       <div class="product-hero__grid">
-        <div class="product-hero__copy">
+        <div class="product-hero__copy" data-reveal="left">
           <p class="eyebrow"><span class="eyebrow__index">Product</span> Business Experience Platform</p>
           <h1 class="display">
             A platform built around <em>your business.</em> Not around a website builder.
           </h1>
           <p class="lede">
-            One approved record of your business, connected to everything that uses
-            it: your website, content, media, AI assistance, publishing and enquiries.
+            One approved description of your business, used by your website, your
+            content, your photos and the enquiries you receive. The same facts, in
+            each place they appear.
           </p>
           <a class="btn btn--ghost btn--sm" href="#capabilities">Read the chapters <span class="arrow" aria-hidden="true">↓</span></a>
         </div>
@@ -92,7 +93,7 @@ const notList = [
     <Capability
       id="projects"
       index="02"
-      title="Website and Landing Page Projects."
+      title="Your whole website, or one focused page."
       reverse
       lede="Two supported project types: a structured business website and a focused landing page for a service, offer or campaign. Both draw on the same approved context."
       points={[
@@ -123,7 +124,7 @@ const notList = [
     <Capability
       id="builder"
       index="03"
-      title="A Visual Builder with a governed Component Library."
+      title="Build pages from parts that already fit together."
       lede="Build a coherent experience from components designed to work together. Layout rules and responsive behaviour are handled by the platform, so a page stays consistent as it changes."
       points={[
         'Reusable, governed components',
@@ -150,7 +151,7 @@ const notList = [
     <Capability
       id="cms"
       index="04"
-      title="A CMS that maps to what your website actually supports."
+      title="Edit your own words, without touching code."
       lede="Edit the content fields that exist in your connected website — headings, descriptions, service details, contact information and image alternatives — without touching code."
       points={[
         'Fields reflect the meaning and validation of each section',
@@ -182,7 +183,7 @@ const notList = [
     <Capability
       id="media"
       index="05"
-      title="Media and Image Studio, without changing reality."
+      title="Better images, without changing what they show."
       reverse
       lede="Seven approved operations improve how an image reads on the web. Your original is preserved immutably; each enhanced result is a separate derived variant."
       points={[
@@ -270,7 +271,7 @@ const notList = [
     <Capability
       id="leads"
       index="08"
-      title="Genuine enquiries, and an operational view you can trust."
+      title="Enquiries from real people, in one place."
       reverse
       lede="A supported website form submission can create a website lead. Where configured and securely verified, inbound WhatsApp can too. The Command Center shows real state, not decorative charts."
       points={[
@@ -302,7 +303,7 @@ const notList = [
 
   <section class="section section--mist" id="not" aria-labelledby="not-title">
     <div class="shell">
-      <div class="not-head">
+      <div class="not-head" data-reveal="up">
         <p class="eyebrow"><span class="eyebrow__index">Boundaries</span> What Sparovia is not</p>
         <h2 id="not-title" class="h2">Clarity about <em>the edges.</em></h2>
         <p class="lede">
@@ -310,8 +311,8 @@ const notList = [
         </p>
       </div>
       <ul class="not-grid">
-        {notList.map((item) => (
-          <li>
+        {notList.map((item, i) => (
+          <li data-reveal="up" style={`--reveal-delay:${i * 70}ms`}>
             <h3>{item.title}</h3>
             <p>{item.text}</p>
           </li>
@@ -321,7 +322,7 @@ const notList = [
   </section>
 
   <section class="section section--tight">
-    <div class="shell product-foot">
+    <div class="shell product-foot" data-reveal="up">
       <p>
         See what this looks like with your own business, or compare the plans.
       </p>

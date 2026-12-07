@@ -42,8 +42,8 @@ const faqs = [
     <div class="shell">
       <p class="eyebrow"><span class="eyebrow__index">Plans</span> For small businesses</p>
       <div class="pricing-hero__grid">
-        <h1 class="display">Clear plans.<br /><em>Honest limits.</em></h1>
-        <div>
+        <h1 class="display" data-reveal="left">Clear plans.<br /><em>Honest limits.</em></h1>
+        <div data-reveal="up" style="--reveal-delay:100ms">
           <p class="lede">
             One website project, one domain connection and hosting in every plan.
             The difference is how much content, media and assistance you work with
@@ -66,7 +66,7 @@ const faqs = [
 
   <section class="section section--mist" aria-labelledby="faq-title">
     <div class="shell faq-grid">
-      <div class="faq-head">
+      <div class="faq-head" data-reveal="left">
         <p class="eyebrow"><span class="eyebrow__index">Questions</span> Commercial clarity</p>
         <h2 id="faq-title" class="h2">Answers we can <em>actually support.</em></h2>
         <p class="note">
@@ -75,8 +75,8 @@ const faqs = [
         <a class="btn btn--ghost btn--sm faq-cta" href="/contact">Ask a question</a>
       </div>
       <div class="faq-list">
-        {faqs.map((faq) => (
-          <details>
+        {faqs.map((faq, i) => (
+          <details data-reveal="up" style={`--reveal-delay:${Math.min(i, 5) * 60}ms`}>
             <summary>{faq.q}<span class="faq-plus" aria-hidden="true">+</span></summary>
             <p>{faq.a}</p>
           </details>

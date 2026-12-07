@@ -1,0 +1,511 @@
+---
+const beats = [
+  {
+    n: '01',
+    title: 'What you offer',
+    body: 'A plain list of the services you actually do — written once, in your words.',
+    scene: 'list',
+  },
+  {
+    n: '02',
+    title: 'One approved record',
+    body: 'Those services become one reviewed record. You check it before anything else uses it.',
+    scene: 'record',
+  },
+  {
+    n: '03',
+    title: 'A page people read',
+    body: 'The same record becomes the page a customer lands on — clear, current, yours.',
+    scene: 'page',
+  },
+  {
+    n: '04',
+    title: 'A real question',
+    body: 'A visitor reads it and asks a genuine question, in their own words.',
+    scene: 'question',
+  },
+  {
+    n: '05',
+    title: 'A real person',
+    body: 'That question reaches you as an enquiry — a name, a message, a way to reply.',
+    scene: 'enquiry',
+  },
+];
+---
+
+<section class="journey" data-journey aria-label="How a business experience comes together">
+  <div class="journey__rail" role="list">
+    {beats.map((b, i) => (
+      <article class="journey__beat" data-beat={i + 1} role="listitem">
+        <div class="journey__scene" aria-hidden="true">
+          {b.scene === 'list' && (
+            <div class="scene scene--list">
+              <span class="scene__line">Fitted kitchens</span>
+              <span class="scene__line">Fitted wardrobes</span>
+              <span class="scene__line">Stair work</span>
+              <span class="scene__stamp">Approved</span>
+            </div>
+          )}
+          {b.scene === 'record' && (
+            <div class="scene scene--record">
+              <div class="scene__row"><span>Business</span><span>Joinery studio</span></div>
+              <div class="scene__row"><span>Services</span><span>Kitchens · Wardrobes · Stairs</span></div>
+              <div class="scene__row"><span>Area</span><span>As you define it</span></div>
+              <div class="scene__row"><span>Status</span><span class="scene__ok">Reviewed by you</span></div>
+            </div>
+          )}
+          {b.scene === 'page' && (
+            <div class="scene scene--page">
+              <div class="scene__bar"></div>
+              <p class="scene__title">Small Joinery Studio</p>
+              <p class="scene__text">Kitchens, wardrobes and stair work for local homes.</p>
+              <span class="scene__cta">Enquire</span>
+            </div>
+          )}
+          {b.scene === 'question' && (
+            <div class="scene scene--question">
+              <div class="scene__field"><span>Name</span><span>Sam</span></div>
+              <div class="scene__field"><span>Message</span><span>Is the oak finish available?</span></div>
+              <span class="scene__send">Send</span>
+            </div>
+          )}
+          {b.scene === 'enquiry' && (
+            <div class="scene scene--enquiry">
+              <div class="scene__lead">
+                <span class="scene__lead__source">Website form</span>
+                <span class="scene__lead__name">Sam — oak finish?</span>
+                <span class="scene__lead__meta">A real person · a real question</span>
+              </div>
+            </div>
+          )}
+        </div>
+        <div class="journey__copy">
+          <span class="journey__n">{b.n}</span>
+          <h3 class="journey__title">{b.title}</h3>
+          <p class="journey__body">{b.body}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="journey__controls">
+    <button type="button" class="journey__play" data-journey-play aria-pressed="true">
+      <span class="journey__play-icon" aria-hidden="true"></span>
+      <span data-journey-play-label>Pause</span>
+    </button>
+    <div class="journey__dots" role="tablist" aria-label="Journey steps">
+      {beats.map((b, i) => (
+        <button type="button" class="journey__dot" data-journey-dot={i} aria-label={`Step ${b.n}: ${b.title}`} aria-selected={i === 0}></button>
+      ))}
+    </div>
+    <div class="journey__progress" aria-hidden="true">
+      <span class="journey__progress-bar" data-journey-bar></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .journey {
+    width: 100%;
+  }
+
+  .journey__rail {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(0.6rem, 1.2vw, 1rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .journey__beat {
+    display: grid;
+    gap: 0.7rem;
+    min-width: 0;
+  }
+
+  .journey__scene {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: #fff;
+    overflow: hidden;
+    padding: 0.85rem;
+    display: grid;
+    align-content: start;
+    transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+  }
+
+  .journey__beat.is-active .journey__scene {
+    border-color: var(--cobalt);
+    box-shadow: 0 0 0 3px var(--cobalt-tint);
+    transform: translateY(-2px);
+  }
+
+  /* scenes */
+  .scene {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+  }
+
+  .scene--list {
+    gap: 0.35rem;
+    padding-top: 0.4rem;
+  }
+  .scene__line {
+    padding: 0.3rem 0.45rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--mist);
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .scene__stamp {
+    margin-top: 0.5rem;
+    align-self: start;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--success);
+    border: 1px solid rgba(21, 128, 61, 0.3);
+    background: var(--success-tint);
+    border-radius: 999px;
+    padding: 0.18rem 0.5rem;
+    width: fit-content;
+  }
+
+  .scene--record { gap: 0.25rem; }
+  .scene__row {
+    display: grid;
+    grid-template-columns: 58px 1fr;
+    gap: 0.4rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.68rem;
+  }
+  .scene__row span:first-child {
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.6rem;
+  }
+  .scene__row span:last-child {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .scene__ok { color: var(--success); }
+
+  .scene--page {
+    gap: 0.35rem;
+    padding: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fcfdff;
+  }
+  .scene__bar {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--cobalt-tint);
+    margin-bottom: 0.3rem;
+  }
+  .scene__title {
+    font-family: var(--font-serif);
+    font-size: 0.85rem;
+    color: var(--ink);
+    margin: 0;
+  }
+  .scene__text {
+    font-size: 0.66rem;
+    color: var(--ink-soft);
+    line-height: 1.4;
+    margin: 0;
+  }
+  .scene__cta {
+    margin-top: 0.4rem;
+    align-self: start;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--cobalt);
+    border-radius: 4px;
+    padding: 0.22rem 0.5rem;
+    width: fit-content;
+  }
+
+  .scene--question { gap: 0.35rem; }
+  .scene__field {
+    display: grid;
+    grid-template-columns: 58px 1fr;
+    gap: 0.4rem;
+    padding: 0.3rem 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--mist);
+    font-size: 0.68rem;
+  }
+  .scene__field span:first-child {
+    color: var(--ink-faint);
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .scene__field span:last-child {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .scene__send {
+    margin-top: 0.3rem;
+    align-self: end;
+    justify-self: end;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--cobalt);
+    border-radius: 4px;
+    padding: 0.22rem 0.5rem;
+    width: fit-content;
+  }
+
+  .scene--enquiry { display: grid; place-items: center; height: 100%; }
+  .scene__lead {
+    display: grid;
+    gap: 0.3rem;
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid rgba(21, 128, 61, 0.25);
+    background: var(--success-tint);
+    border-radius: 6px;
+  }
+  .scene__lead__source {
+    font-size: 0.58rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--success);
+    font-weight: 600;
+  }
+  .scene__lead__name {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .scene__lead__meta {
+    font-size: 0.62rem;
+    color: var(--ink-soft);
+  }
+
+  .journey__copy {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+  .journey__n {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--cobalt);
+    letter-spacing: 0.08em;
+  }
+  .journey__title {
+    font-family: var(--font-serif);
+    font-size: 0.95rem;
+    line-height: 1.15;
+    color: var(--ink);
+    margin: 0;
+  }
+  .journey__body {
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .journey__controls {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+  }
+  .journey__play {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 0.32rem 0.7rem;
+    cursor: pointer;
+  }
+  .journey__play-icon {
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 5px 0 5px 8px;
+    border-color: transparent transparent transparent currentColor;
+  }
+  .journey__play[aria-pressed='true'] .journey__play-icon {
+    width: 8px;
+    height: 10px;
+    border: 0;
+    border-left: 2.5px solid currentColor;
+    border-right: 2.5px solid currentColor;
+  }
+  .journey__progress {
+    flex: 1 1 120px;
+    height: 3px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+    min-width: 80px;
+    max-width: 260px;
+  }
+  .journey__progress-bar {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--cobalt);
+    transition: width 0.3s linear;
+  }
+
+  .journey__dots {
+    display: none;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .journey__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--line-strong);
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .journey__dot[aria-selected='true'] {
+    background: var(--cobalt);
+    transform: scale(1.25);
+  }
+
+  @media (max-width: 760px) {
+    .journey__rail {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .journey__beat {
+      display: none;
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+    }
+    .journey__beat.is-active {
+      display: grid;
+    }
+    .journey__scene {
+      aspect-ratio: 4 / 3;
+    }
+    .journey__controls {
+      justify-content: flex-start;
+    }
+    .journey__dots {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .journey__beat {
+      grid-template-columns: 1fr;
+    }
+    .journey__scene {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .journey__beat.is-active .journey__scene {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const journey = document.querySelector<HTMLElement>('[data-journey]');
+  if (journey) {
+    const beats = Array.from(journey.querySelectorAll<HTMLElement>('[data-beat]'));
+    const playBtn = journey.querySelector<HTMLButtonElement>('[data-journey-play]');
+    const playLabel = journey.querySelector<HTMLElement>('[data-journey-play-label]');
+    const bar = journey.querySelector<HTMLElement>('[data-journey-bar]');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let active = 0;
+    let playing = !reduced;
+    let timer: number | null = null;
+    const STEP_MS = 2600;
+
+    const dots = Array.from(journey.querySelectorAll<HTMLButtonElement>('[data-journey-dot]'));
+
+    const paint = () => {
+      beats.forEach((b, i) => b.classList.toggle('is-active', i === active));
+      dots.forEach((d, i) => d.setAttribute('aria-selected', String(i === active)));
+      if (bar) bar.style.width = `${((active + 1) / beats.length) * 100}%`;
+    };
+
+    dots.forEach((d, i) => {
+      d.addEventListener('click', () => {
+        active = i;
+        paint();
+        if (playing) { stop(); start(); }
+      });
+    });
+
+    const advance = () => {
+      active = (active + 1) % beats.length;
+      paint();
+    };
+
+    const start = () => {
+      if (timer) window.clearInterval(timer);
+      timer = window.setInterval(advance, STEP_MS);
+    };
+    const stop = () => {
+      if (timer) { window.clearInterval(timer); timer = null; }
+    };
+
+    const syncPlay = () => {
+      if (playBtn) {
+        playBtn.setAttribute('aria-pressed', String(playing));
+        if (playLabel) playLabel.textContent = playing ? 'Pause' : 'Play';
+      }
+    };
+
+    playBtn?.addEventListener('click', () => {
+      playing = !playing;
+      if (playing) start(); else stop();
+      syncPlay();
+    });
+
+    // Pause when off-screen or tab hidden.
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) { stop(); }
+        else if (playing) { start(); }
+      }
+    }, { threshold: 0.2 });
+    io.observe(journey);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else if (playing) start();
+    });
+
+    paint();
+    syncPlay();
+    if (playing) start();
+  }
+</script>

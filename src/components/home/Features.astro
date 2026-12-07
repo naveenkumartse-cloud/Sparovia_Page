@@ -1,0 +1,231 @@
+---
+const features = [
+  {
+    name: 'Websites and landing pages',
+    text: 'A full site for the business, or one focused page for a service or offer — built from the same approved facts.',
+    icon: 'browser',
+  },
+  {
+    name: 'Content, without code',
+    text: 'Edit the words and fields your pages actually use. No code, and no section the site cannot support.',
+    icon: 'text',
+  },
+  {
+    name: 'Photography and images',
+    text: 'Sharper, correctly sized images prepared for each place they appear. The original is always kept.',
+    icon: 'image',
+  },
+  {
+    name: 'Contextual AI',
+    text: 'Wording suggestions grounded in your record. Accept, edit or reject — nothing changes on its own.',
+    icon: 'pen',
+  },
+  {
+    name: 'Publishing',
+    text: 'Drafts stay private. Going live is a separate decision you make, when the work is ready.',
+    icon: 'publish',
+  },
+  {
+    name: 'Enquiries that reach you',
+    text: 'A real enquiry arrives as a lead: a name, a question and a way to reply. A click is not a lead.',
+    icon: 'mail',
+  },
+];
+---
+
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="shell">
+    <div class="features-head" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="eyebrow__index">03</span> What you can use</p>
+        <h2 id="features-title" class="h2">Six approved parts.<br /><em>One business behind them.</em></h2>
+      </div>
+      <p class="lede">
+        Each part below is a different thing you can do with the same approved
+        record — not six separate tools asking you to explain yourself again.
+      </p>
+    </div>
+
+    <ol class="feature-list">
+      {features.map((f, i) => (
+        <li class="feature" data-reveal style={`--reveal-delay:${i * 45}ms`}>
+          <span class="feature__index">{String(i + 1).padStart(2, '0')}</span>
+          <span class="feature__glyph" aria-hidden="true">
+            {f.icon === 'browser' && (
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="3.5" y="5.5" width="25" height="21" rx="2.4" />
+                <path d="M3.5 11h25M9 8.2h.01M12.4 8.2h.01" stroke-linecap="round" />
+                <path d="M8 16h9M8 20h13" stroke-linecap="round" />
+              </svg>
+            )}
+            {f.icon === 'text' && (
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M5 9h22M5 15h22M5 21h13" stroke-linecap="round" />
+                <path d="M20 25.5l7-7 3 3-7 7-4 1 1-4Z" stroke-linejoin="round" />
+              </svg>
+            )}
+            {f.icon === 'image' && (
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="3.5" y="6.5" width="25" height="19" rx="2" />
+                <path d="M3.5 21l7-7 6 6 4-4 6 6" stroke-linejoin="round" />
+                <circle cx="22" cy="12" r="2.1" />
+              </svg>
+            )}
+            {f.icon === 'pen' && (
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M20 5.5l6.5 6.5-12 12L6 26l1.5-8.5 12.5-12Z" stroke-linejoin="round" />
+                <path d="M16.5 9l6.5 6.5" />
+              </svg>
+            )}
+            {f.icon === 'publish' && (
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M16 25V8" stroke-linecap="round" />
+                <path d="M9.5 14.5L16 8l6.5 6.5" stroke-linejoin="round" />
+                <path d="M5.5 28h21" stroke-linecap="round" />
+              </svg>
+            )}
+            {f.icon === 'mail' && (
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="3.5" y="7.5" width="25" height="17" rx="2" />
+                <path d="M4.5 9l11.5 9L27.5 9" stroke-linejoin="round" />
+              </svg>
+            )}
+          </span>
+          <div class="feature__body">
+            <h3>{f.name}</h3>
+            <p>{f.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <p class="features-foot" data-reveal>
+      <span class="mono-label">The difference</span>
+      One change to the approved record updates every part that reads it, so the
+      site, the words and the photos stop disagreeing with each other.
+      <a href="/product">See how each part works <span aria-hidden="true">→</span></a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .features-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
+    gap: 1.5rem clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+
+  .features-head .h2 {
+    margin-top: 1rem;
+    max-width: 18ch;
+  }
+
+  .features-head .lede {
+    padding-bottom: 0.45rem;
+  }
+
+  .feature-list {
+    list-style: none;
+    padding: 0;
+    margin-top: clamp(2.2rem, 4vw, 3.4rem);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .feature {
+    display: grid;
+    grid-template-columns: 2.4rem 2.6rem minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(0.8rem, 2vw, 1.6rem);
+    padding: clamp(1.1rem, 2vw, 1.55rem) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .feature__index {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--ink-faint);
+    padding-top: 0.55rem;
+  }
+
+  .feature__glyph {
+    color: var(--cobalt);
+    padding-top: 0.2rem;
+  }
+
+  .feature__glyph svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .feature__body {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 0.5rem clamp(1rem, 4vw, 3.5rem);
+    align-items: baseline;
+  }
+
+  .feature h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 1.1rem + 0.75vw, 1.85rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .feature p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 58ch;
+  }
+
+  .features-foot {
+    margin-top: 1.5rem;
+    max-width: 78ch;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+  }
+
+  .features-foot .mono-label {
+    display: inline-block;
+    margin-right: 0.55rem;
+  }
+
+  .features-foot a {
+    color: var(--cobalt);
+    text-decoration: none;
+    white-space: nowrap;
+    margin-left: 0.35rem;
+  }
+
+  .features-foot a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .features-head {
+      grid-template-columns: 1fr;
+    }
+
+    .feature__body {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .feature {
+      grid-template-columns: 1.9rem 2.2rem minmax(0, 1fr);
+    }
+
+    .feature__glyph svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .feature__index {
+      font-size: 0.6rem;
+    }
+  }
+</style>

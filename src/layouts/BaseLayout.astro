@@ -58,14 +58,20 @@ const pageTitle = isHome ? title : `${title} — Sparovia`;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <script is:inline>
       document.documentElement.classList.add('js');
-      // Safety net: if the reveal module fails to load, never leave content hidden.
+      // Safety net: anything already on screen is never left hidden, whether or
+      // not the reveal module loaded or its observer fired.
       window.setTimeout(function () {
+        var vh = window.innerHeight || 800;
+        document.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < vh * 0.98 && r.bottom > 0) el.classList.add('is-revealed');
+        });
         if (document.documentElement.dataset.reveal !== 'ready') {
           document.querySelectorAll('[data-reveal]').forEach(function (el) {
             el.classList.add('is-revealed');
           });
         }
-      }, 1200);
+      }, 1500);
     </script>
   </head>
   <body>
@@ -80,13 +86,11 @@ const pageTitle = isHome ? title : `${title} — Sparovia`;
       // Purposeful, native-scroll reveal. Content is always visible without JS.
       // Re-runs on every client-side navigation via astro:page-load.
       let __revealIO: IntersectionObserver | null = null;
-      let __revealScroll: (() => void) | null = null;
       let __headerScroll: (() => void) | null = null;
 
       const initPage = () => {
         // cleanup previous
         if (__revealIO) { __revealIO.disconnect(); __revealIO = null; }
-        if (__revealScroll) { window.removeEventListener('scroll', __revealScroll); __revealScroll = null; }
         if (__headerScroll) { window.removeEventListener('scroll', __headerScroll); __headerScroll = null; }
 
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -95,6 +99,8 @@ const pageTitle = isHome ? title : `${title} — Sparovia`;
         if (reduced.matches || !('IntersectionObserver' in window)) {
           targets.forEach((el) => el.classList.add('is-revealed'));
         } else {
+          // One observer, no scroll handler. An element that has not been revealed
+          // enters from whichever edge it crosses — reading down or reading up.
           const io = new IntersectionObserver(
             (entries) => {
               for (const entry of entries) {
@@ -104,26 +110,21 @@ const pageTitle = isHome ? title : `${title} — Sparovia`;
                 }
               }
             },
-            { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
+            { rootMargin: '0px 0px -8% 0px', threshold: 0 }
           );
-          targets.forEach((el) => io.observe(el));
+          targets.forEach((el) => {
+            // Above the fold: reveal on the first frame instead of waiting for
+            // the observer, so the first screen never depends on a callback.
+            const r = el.getBoundingClientRect();
+            if (r.top < window.innerHeight * 0.98 && r.bottom > 0) {
+              el.classList.add('is-revealed');
+            } else {
+              io.observe(el);
+            }
+          });
           __revealIO = io;
         }
         document.documentElement.dataset.reveal = 'ready';
-
-        const revealInView = () => {
-          targets.forEach((el) => {
-            if (el.classList.contains('is-revealed')) return;
-            const rect = el.getBoundingClientRect();
-            if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
-              el.classList.add('is-revealed');
-            }
-          });
-        };
-        __revealScroll = revealInView;
-        window.addEventListener('scroll', revealInView, { passive: true });
-        window.setTimeout(revealInView, 900);
-        window.setTimeout(revealInView, 2200);
 
         const header = document.querySelector<HTMLElement>('[data-header]');
         if (header) {
@@ -143,6 +144,18 @@ const pageTitle = isHome ? title : `${title} — Sparovia`;
       };
 
       document.addEventListener('astro:page-load', initPage);
+
+      // The router fires astro:page-load on a normal first visit too. If it is
+      // ever unavailable, the first page still initialises from here.
+      const initOnce = () => {
+        if (document.documentElement.dataset.reveal === 'ready') return;
+        initPage();
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initOnce, { once: true });
+      } else {
+        initOnce();
+      }
     </script>
   </body>
 </html>

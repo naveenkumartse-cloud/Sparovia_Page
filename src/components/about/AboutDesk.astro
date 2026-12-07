@@ -1,0 +1,414 @@
+---
+/**
+ * The About page's own visual: a desk seen from above.
+ *
+ * The homepage follows a customer through a shop. About uses a different
+ * metaphor for the same belief — one page the owner has approved, and the copies
+ * that no longer have to be rewritten by hand. No characters, no stage.
+ */
+---
+
+<div
+  class="desk-frame"
+  role="img"
+  aria-label="Illustration: an owner’s desk seen from above. One approved Business Context page sits in the centre, with a printed website page, a content card and a photograph arranged around it as copies of the same facts."
+>
+  <span class="desk-frame__label">The whole idea, on one desk</span>
+
+  <div class="desk">
+    <svg class="desk__thread" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M54 34C66 30 70 34 76 38" />
+      <path d="M56 56C67 58 70 60 76 64" />
+      <path d="M30 68C32 74 34 76 38 80" />
+    </svg>
+
+    <div class="sheet" data-reveal="up">
+      <span class="sheet__kicker">Business Context</span>
+      <strong class="sheet__title">One approved record</strong>
+      <span class="sheet__row">Identity and services</span>
+      <span class="sheet__row">Contact details and areas</span>
+      <span class="sheet__row">Approved images and claims</span>
+      <span class="sheet__stamp">Approved</span>
+      <span class="sheet__sign">Reviewed by you</span>
+    </div>
+
+    <div class="copy copy--site" data-reveal="up" style="--reveal-delay:90ms">
+      <span class="copy__browser"><i></i><i></i><i></i></span>
+      <b>Website</b>
+      <i></i><i></i><i></i>
+      <span class="copy__chip">Live</span>
+    </div>
+
+    <div class="copy copy--post" data-reveal="up" style="--reveal-delay:200ms">
+      <b>Content</b>
+      <i></i><i></i>
+      <span class="copy__chip copy__chip--draft">Draft</span>
+    </div>
+
+    <div class="print" data-reveal="up" style="--reveal-delay:290ms">
+      <span class="print__sky"></span>
+      <span class="print__hill"></span>
+      <span class="print__hill print__hill--two"></span>
+      <span class="print__caption">Media</span>
+    </div>
+
+    <span class="clip" aria-hidden="true"></span>
+    <span class="pencil" aria-hidden="true"></span>
+    <p class="desk__note" data-reveal="fade">
+      One page you approve.<br />Everything else is a copy.
+    </p>
+  </div>
+</div>
+
+<style>
+  .desk-frame {
+    display: grid;
+    gap: 0.55rem;
+    width: 100%;
+    max-width: 448px;
+    margin-inline: auto;
+    container-type: inline-size;
+  }
+
+  .desk-frame__label {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-left: 0.15rem;
+  }
+
+  .desk {
+    position: relative;
+    aspect-ratio: 1 / 1.12;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-l);
+    background-color: #ece3d3;
+    background-image: linear-gradient(115deg, rgba(255, 255, 255, 0.28), transparent 55%);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .desk__thread {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .desk__thread path {
+    fill: none;
+    stroke: var(--cobalt);
+    stroke-width: 0.28;
+    stroke-dasharray: 1.4 1.6;
+    opacity: 0.55;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .sheet {
+    position: absolute;
+    left: 6%;
+    top: 7%;
+    width: 57%;
+    display: grid;
+    gap: 2.1cqw;
+    padding: 4cqw 4.4cqw 10cqw;
+    background: #fffdf8;
+    border: 1px solid rgba(23, 32, 51, 0.16);
+    border-radius: 2px;
+    box-shadow: 0 14px 30px -22px rgba(23, 32, 51, 0.65);
+    transform: rotate(-2.2deg);
+    z-index: 3;
+  }
+
+  .sheet__kicker {
+    font-family: var(--font-mono);
+    font-size: max(7px, 2.1cqw);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .sheet__title {
+    font-family: var(--font-serif);
+    font-size: max(15px, 5.4cqw);
+    line-height: 1.05;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .sheet__row {
+    font-size: max(8px, 2.5cqw);
+    line-height: 1.4;
+    color: var(--ink-soft);
+    padding-left: 3.4cqw;
+    position: relative;
+  }
+
+  .sheet__row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 2cqw;
+    height: 1px;
+    background: var(--cobalt);
+  }
+
+  .sheet__stamp {
+    position: absolute;
+    right: 4cqw;
+    bottom: 3.2cqw;
+    font-family: var(--font-mono);
+    font-size: max(6.5px, 1.9cqw);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--success);
+    border: 1.5px solid rgba(21, 128, 61, 0.5);
+    border-radius: 3px;
+    padding: 0.7cqw 1.5cqw;
+    transform: rotate(-9deg);
+    box-shadow: 0 0 0 1px rgba(21, 128, 61, 0.12);
+    background: rgba(234, 247, 239, 0.7);
+  }
+
+  .sheet__sign {
+    position: absolute;
+    left: 4.4cqw;
+    bottom: 3.6cqw;
+    font-family: var(--font-mono);
+    font-size: max(6px, 1.7cqw);
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+  }
+
+  .copy {
+    position: absolute;
+    display: grid;
+    gap: 1.4cqw;
+    padding: 3cqw;
+    background: #ffffff;
+    border: 1px solid rgba(23, 32, 51, 0.14);
+    border-radius: 3px;
+    box-shadow: 0 12px 24px -20px rgba(23, 32, 51, 0.6);
+    z-index: 2;
+  }
+
+  .copy b {
+    font-size: max(8px, 2.4cqw);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .copy > i {
+    display: block;
+    height: max(2px, 1.2cqw);
+    background: rgba(23, 32, 51, 0.16);
+    border-radius: 1px;
+  }
+
+  .copy > i:nth-of-type(1) {
+    width: 84%;
+  }
+
+  .copy > i:nth-of-type(2) {
+    width: 66%;
+  }
+
+  .copy > i:nth-of-type(3) {
+    width: 74%;
+  }
+
+  .copy--site {
+    right: 3%;
+    top: 13%;
+    width: 32%;
+    transform: rotate(4deg);
+    z-index: 4;
+  }
+
+  .copy--post {
+    right: 4%;
+    bottom: 13%;
+    width: 29%;
+    transform: rotate(-3.4deg);
+    z-index: 2;
+  }
+
+  .copy__browser {
+    display: flex;
+    gap: 1.2cqw;
+    padding-bottom: 1.4cqw;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .copy__browser i {
+    width: max(3px, 1.2cqw);
+    height: max(3px, 1.2cqw);
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .copy__chip {
+    justify-self: start;
+    font-family: var(--font-mono);
+    font-size: max(6px, 1.75cqw);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--success);
+    border: 1px solid rgba(21, 128, 61, 0.3);
+    background: var(--success-tint);
+    border-radius: 999px;
+    padding: 0.4cqw 1.2cqw;
+  }
+
+  .copy__chip--draft {
+    color: var(--ink-faint);
+    border-color: var(--line-strong);
+    background: var(--mist);
+  }
+
+  .print {
+    position: absolute;
+    left: 2%;
+    bottom: 7%;
+    width: 33%;
+    aspect-ratio: 1 / 0.82;
+    background: #ffffff;
+    border: 1px solid rgba(23, 32, 51, 0.14);
+    padding: 5% 5% 12%;
+    box-shadow: 0 14px 26px -22px rgba(23, 32, 51, 0.65);
+    transform: rotate(3.2deg);
+    z-index: 3;
+    overflow: hidden;
+  }
+
+  .print::before {
+    content: '';
+    position: absolute;
+    inset: 5% 5% 12%;
+    background: #dfeaf6;
+  }
+
+  .print__sky {
+    position: absolute;
+    inset: 5% 5% 26%;
+    background: #eaf2fb;
+  }
+
+  .print__hill {
+    position: absolute;
+    left: 4%;
+    right: 18%;
+    bottom: 13%;
+    height: 34%;
+    background: #a9c4a6;
+    clip-path: polygon(0 100%, 38% 18%, 68% 66%, 100% 100%);
+  }
+
+  .print__hill--two {
+    left: 40%;
+    right: 4%;
+    height: 26%;
+    background: #8fae92;
+    clip-path: polygon(0 100%, 42% 34%, 100% 100%);
+  }
+
+  .print__caption {
+    position: absolute;
+    left: 6%;
+    bottom: 3.5%;
+    font-family: var(--font-mono);
+    font-size: max(6px, 1.7cqw);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .clip {
+    position: absolute;
+    left: 43%;
+    top: 2.4%;
+    width: 2.4%;
+    height: 7%;
+    border: 1.5px solid #8d836f;
+    border-radius: 999px;
+    transform: rotate(-12deg);
+    z-index: 5;
+  }
+
+  .clip::after {
+    content: '';
+    position: absolute;
+    inset: 22% 26%;
+    border: 1.5px solid #8d836f;
+    border-radius: 999px;
+  }
+
+  .pencil {
+    position: absolute;
+    right: 16%;
+    bottom: 4.5%;
+    width: 34%;
+    height: max(4px, 1.5cqw);
+    background: #e2b45a;
+    border-radius: 1px;
+    transform: rotate(-32deg);
+    z-index: 5;
+  }
+
+  .pencil::before {
+    content: '';
+    position: absolute;
+    left: -7%;
+    top: 0;
+    height: 100%;
+    width: 8%;
+    background: #f0d7a4;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  .pencil::after {
+    content: '';
+    position: absolute;
+    right: -8%;
+    top: 0;
+    height: 100%;
+    width: 9%;
+    background: #bf8f7c;
+    border-radius: 0 1px 1px 0;
+  }
+
+  .desk__note {
+    position: absolute;
+    left: 35%;
+    top: 71%;
+    font-family: var(--font-serif);
+    font-size: max(11px, 3.4cqw);
+    line-height: 1.18;
+    color: rgba(23, 32, 51, 0.82);
+    z-index: 6;
+    max-width: 29%;
+  }
+
+  @container (max-width: 330px) {
+    .desk__note {
+      display: none;
+    }
+
+    .sheet {
+      width: 64%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .desk > * {
+      transition-duration: 0.001ms !important;
+    }
+  }
+</style>

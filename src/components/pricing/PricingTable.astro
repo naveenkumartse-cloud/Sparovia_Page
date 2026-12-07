@@ -84,8 +84,13 @@ const comparison = [
   </div>
 
   <div class="plan-grid">
-    {plans.map((plan) => (
-      <article class:list={['plan', plan.featured && 'plan--featured']} aria-labelledby={`plan-${plan.id}`}>
+    {plans.map((plan, i) => (
+      <article
+        class:list={['plan', plan.featured && 'plan--featured']}
+        aria-labelledby={`plan-${plan.id}`}
+        data-reveal="up"
+        style={`--reveal-delay:${i * 80}ms`}
+      >
         {plan.featured && <p class="plan__badge">Recommended</p>}
         <header class="plan__head">
           <h2 id={`plan-${plan.id}`}>{plan.name}</h2>
@@ -116,11 +121,11 @@ const comparison = [
   </p>
 
   <section class="comparison" id="comparison" aria-labelledby="comparison-title">
-    <div class="comparison__head">
+    <div class="comparison__head" data-reveal="up">
       <p class="eyebrow"><span class="eyebrow__index">Compare</span> Plans side by side</p>
       <h2 id="comparison-title" class="h2">What each plan includes.</h2>
     </div>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Plan comparison table, scrollable">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Plan comparison table, scrollable" data-reveal="fade" style="--reveal-delay:100ms">
       <table>
         <caption class="sr-only">Comparison of Essential, Growth and Business Plus plans</caption>
         <thead>
@@ -149,7 +154,7 @@ const comparison = [
   </section>
 
   <section class="allowances" id="allowances" aria-labelledby="allowances-title">
-    <div class="allowances__copy">
+    <div class="allowances__copy" data-reveal="left">
       <p class="eyebrow"><span class="eyebrow__index">Allowances</span> Honest limits</p>
       <h2 id="allowances-title" class="h2">Designed to avoid surprise charges.</h2>
       <p class="lede">
@@ -160,7 +165,7 @@ const comparison = [
         These monthly allowances are indicative and confirmed when you start.
       </p>
     </div>
-    <dl class="allowance-list">
+    <dl class="allowance-list" data-reveal="right" style="--reveal-delay:100ms">
       <div>
         <dt>Hosting</dt>
         <dd>Included in all plans, with no separate hosting charge.</dd>
@@ -188,7 +193,7 @@ const comparison = [
     </dl>
   </section>
 
-  <section class="purchase" aria-labelledby="purchase-title">
+  <section class="purchase" aria-labelledby="purchase-title" data-reveal="up">
     <div>
       <h2 id="purchase-title" class="purchase__title">How to start</h2>
       <p>

@@ -9,7 +9,7 @@ import Character from '../components/ui/Character.astro';
 >
   <section class="contact-hero">
     <div class="shell contact-hero__grid">
-      <div>
+      <div data-reveal="left">
         <p class="eyebrow"><span class="eyebrow__index">Contact</span> Start with your business</p>
         <h1 class="display">Tell us what you're <em>trying to fix.</em></h1>
         <p class="lede">
@@ -18,7 +18,7 @@ import Character from '../components/ui/Character.astro';
           product conversation follows.
         </p>
       </div>
-      <div class="contact-aside">
+      <div class="contact-aside" data-reveal="right" style="--reveal-delay:100ms">
         <div class="contact-character">
           <Character
             role="visitor"
@@ -38,7 +38,7 @@ import Character from '../components/ui/Character.astro';
 
   <section class="section section--tight">
     <div class="shell contact-grid">
-      <div class="form-card">
+      <div class="form-card" data-reveal="up">
         <div class="form-card__head">
           <h2 class="h3">Write your message</h2>
           <span class="chip">Prepared on this page</span>
@@ -118,7 +118,7 @@ import Character from '../components/ui/Character.astro';
         </div>
       </div>
 
-      <aside class="contact-info">
+      <aside class="contact-info" data-reveal="up" style="--reveal-delay:120ms">
         <div class="info-block">
           <h2 class="mono-label">What helps</h2>
           <ul>
